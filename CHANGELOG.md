@@ -2,6 +2,10 @@
 
 ## v0.2.2 candidate — 2026-11-28
 
+- 2026-11-29 最终门禁补修：中文紧邻 POSIX 路径也脱敏；完整投影后再分页，避免公共包装器再次解释 URL/JSON 片段而改变内容与 offset/total_chars。
+- 发现快照损坏、源根身份变化或快照发布失败时，记录 scope=discovery 错误并停止未知来源发现，已登记聊天仍可同步。文件名命中不是登记授权，解析出的未知聊天不会借此导入。
+- 新增 10 项持续回归与 14 项独立门禁检查，均纳入三平台 CI；本机真实课程验收仍须由用户生成课程后完成。
+
 - A14: public MCP projections redact internal paths (including nested audit JSON and paginated text); framework validation errors no longer echo arguments. Original internal evidence is retained.
 - A12: count and delimit each Zstandard frame before bounded decoding; remove the second decompression pass. Preserve byte/output/window/ratio limits and valid multi-frame input.
 - A13: replace ctime-based discovery with a persistent inventory and birthtime checks. Sources without reliable birthtime require explicit registration. Keep registered-course priority and exclusions; reject incomplete inventories.

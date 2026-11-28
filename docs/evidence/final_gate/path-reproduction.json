@@ -1,0 +1,9 @@
+{
+  "input": "文件位于/home/gate-private/secret.txt",
+  "preferences_response": "{\"ok\":true,\"data\":{\"status\":\"custom\",\"source\":\"file\",\"text\":\"文件位于/home/gate-private/secret.txt\"}}",
+  "reassembled_history": "文件位于[local-path:0edc9f9353b677fb]e/gate-private/secret.txt",
+  "total_chars": [
+    33
+  ],
+  "raw_message_preserved": true
+}

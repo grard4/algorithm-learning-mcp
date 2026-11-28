@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="14" time="6.416" timestamp="2026-11-29T07:31:20.453907+08:00" hostname="DESKTOP-HKCL821"><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a12_independent_decoder_differential" time="0.019" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a12_skippable_budget_and_truncation" time="0.002" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a13_atomic_failure_retry_and_concurrent_publish" time="0.098" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a13_native_rename_hardlink_root_replacement" time="0.024" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a13_simulated_inode_reuse_is_conservative" time="0.013" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a13_manual_registration_clears_candidate" time="0.129" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a14_other_paths_nested_json_and_noise" time="0.123" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a13_corrupt_snapshot_does_not_block_registered_sync" time="0.200"><failure message="kb.KBError: 发现快照无效；保留现场并显式登记">self = &lt;discovery.Boundary object at 0x0000027043BC1940&gt;
+config = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-of-a/pytest-178/test_a13_corrupt_snapshot_does0/config')
+home = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-of-a/pytest-178/test_a13_corrupt_snapshot_does0/home')
+paths = [WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-of-a/pytest-178/test_a13_corrupt_snapshot_does0/home/sessions/rollout-known.jsonl')]
+cutoff = 1795908681.0142434
+
+    def __init__(self, config, home, paths, cutoff):
+        home = home.resolve()
+        root_id = identity(home.stat())
+        if not root_id:
+            raise KBError('INVALID_DISCOVERY_BOUNDARY', '无法确认发现目录身份；需显式登记')
+        self.path = config / ('discovery-baseline-' + digest(str(home)) + '.json')
+        if not self.path.exists():
+            started = time.time()
+            names, identities = set(), set()
+            for p in paths:
+                if len(names) &gt;= MAX_FILES:
+                    raise KBError('TOO_LARGE', '发现文件清单超过预算')
+                names.add(digest(str(p.resolve())))
+                try:
+                    key = identity(p.stat())
+                except FileNotFoundError:
+                    key = None  # Retain the name tombstone for a vanished source.
+                except OSError as exc:
+                    # A partial initial inventory cannot prove which files are old.
+                    raise KBError('INVALID_DISCOVERY_BOUNDARY', '初始发现清单不可完整读取') from exc
+                if key:
+                    identities.add(key)
+            raw = json.dumps({'version': 1, 'root': root_id, 'since': max(cutoff, started),
+                              'paths': sorted(names), 'identities': sorted(identities)}).encode()
+            if len(raw) &gt; MAX_BYTES:
+                raise KBError('TOO_LARGE', '发现清单超过字节预算')
+            config.mkdir(parents=True, exist_ok=True)
+            fd, temp = tempfile.mkstemp(prefix='.discovery-', dir=config)
+            try:
+                with os.fdopen(fd, 'wb') as stream:
+                    stream.write(raw)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                try:
+                    os.link(temp, self.path)
+                except FileExistsError:
+                    pass  # Concurrent initializer wins; read its complete snapshot.
+            finally:
+                os.unlink(temp)
+        try:
+            with self.path.open('rb') as stream:
+                raw = stream.read(MAX_BYTES + 1)
+            if len(raw) &gt; MAX_BYTES:
+                raise ValueError('oversized')
+&gt;           data = json.loads(raw)
+                   ^^^^^^^^^^^^^^^
+
+discovery.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+&lt;user-home&gt;\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;user-home&gt;\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;json.decoder.JSONDecoder object at 0x0000027040C22A50&gt;, s = '{broken'
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+&gt;           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+&lt;user-home&gt;\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py:361: JSONDecodeError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-of-a/pytest-178/test_a13_corrupt_snapshot_does0')
+
+    def test_a13_corrupt_snapshot_does_not_block_registered_sync(tmp_path):
+        home = tmp_path/'home'
+        (home/'sessions').mkdir(parents=True)
+        p = home/'sessions'/'rollout-known.jsonl'
+        p.write_text(json.dumps({'type':'session_meta','payload':{'id':'known'}})+'\n')
+        kb = KB()
+        kb.register('Gate', '', 'known', 'Gate')
+        sync.run(kb, home, discover=True)
+        snap = next((tmp_path/'config').glob('discovery-baseline-*'))
+        snap.write_text('{broken')
+        with p.open('a', encoding='utf-8') as f:
+            f.write(json.dumps({'type':'response_item','timestamp':'2026-11-29T00:00:00Z',
+                'payload':{'type':'message','role':'user','content':[{'type':'text','text':'pending registered message'}]}})+'\n')
+        # Registered conversations should remain recoverable during discovery failure.
+        sync._scanned.clear()
+        try:
+&gt;           result = sync.run(kb, home, discover=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+docs\evidence\final_gate\test_independent_gate.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sync.py:294: in run
+    boundary=Boundary(ROOT/'config', home, paths, cutoff) if discover else None
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;discovery.Boundary object at 0x0000027043BC1940&gt;
+config = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-of-a/pytest-178/test_a13_corrupt_snapshot_does0/config')
+home = WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-of-a/pytest-178/test_a13_corrupt_snapshot_does0/home')
+paths = [WindowsPath('&lt;user-home&gt;/AppData/Local/Temp/pytest-of-a/pytest-178/test_a13_corrupt_snapshot_does0/home/sessions/rollout-known.jsonl')]
+cutoff = 1795908681.0142434
+
+    def __init__(self, config, home, paths, cutoff):
+        home = home.resolve()
+        root_id = identity(home.stat())
+        if not root_id:
+            raise KBError('INVALID_DISCOVERY_BOUNDARY', '无法确认发现目录身份；需显式登记')
+        self.path = config / ('discovery-baseline-' + digest(str(home)) + '.json')
+        if not self.path.exists():
+            started = time.time()
+            names, identities = set(), set()
+            for p in paths:
+                if len(names) &gt;= MAX_FILES:
+                    raise KBError('TOO_LARGE', '发现文件清单超过预算')
+                names.add(digest(str(p.resolve())))
+                try:
+                    key = identity(p.stat())
+                except FileNotFoundError:
+                    key = None  # Retain the name tombstone for a vanished source.
+                except OSError as exc:
+                    # A partial initial inventory cannot prove which files are old.
+                    raise KBError('INVALID_DISCOVERY_BOUNDARY', '初始发现清单不可完整读取') from exc
+                if key:
+                    identities.add(key)
+            raw = json.dumps({'version': 1, 'root': root_id, 'since': max(cutoff, started),
+                              'paths': sorted(names), 'identities': sorted(identities)}).encode()
+            if len(raw) &gt; MAX_BYTES:
+                raise KBError('TOO_LARGE', '发现清单超过字节预算')
+            config.mkdir(parents=True, exist_ok=True)
+            fd, temp = tempfile.mkstemp(prefix='.discovery-', dir=config)
+            try:
+                with os.fdopen(fd, 'wb') as stream:
+                    stream.write(raw)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                try:
+                    os.link(temp, self.path)
+                except FileExistsError:
+                    pass  # Concurrent initializer wins; read its complete snapshot.
+            finally:
+                os.unlink(temp)
+        try:
+            with self.path.open('rb') as stream:
+                raw = stream.read(MAX_BYTES + 1)
+            if len(raw) &gt; MAX_BYTES:
+                raise ValueError('oversized')
+            data = json.loads(raw)
+            if data['version'] != 1 or data['root'] != root_id:
+                raise ValueError('identity')
+            self.since = data['since']
+            if not math.isfinite(self.since) or self.since &lt; 0:
+                raise ValueError('timestamp')
+            for field in ('paths', 'identities'):
+                values = data[field]
+                if not isinstance(values, list) or len(values) &gt; MAX_FILES or any(
+                    not isinstance(x, str) or len(x) != 64 or any(c not in '0123456789abcdef' for c in x)
+                    for x in values):
+                    raise ValueError('inventory')
+            self.paths, self.identities = set(data['paths']), set(data['identities'])
+        except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+&gt;           raise KBError('INVALID_DISCOVERY_BOUNDARY', '发现快照无效；保留现场并显式登记') from exc
+E           kb.KBError: 发现快照无效；保留现场并显式登记
+
+discovery.py:86: KBError</failure></testcase><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a14_adjacent_chinese_prose[\u6587\u4ef6\u4f4d\u4e8e/home/gate-private/secret.txt]" time="0.002"><failure message="assert 'gate-private' not in '{&quot;body&quot;: &quot;文...secret.txt&quot;}'&#10;  &#10;  'gate-private' is contained here:&#10;    {&quot;body&quot;: &quot;文件位于/home/gate-private/secret.txt&quot;}&#10;  ?                     ++++++++++++">text = '文件位于/home/gate-private/secret.txt'
+
+    @pytest.mark.parametrize('text', [
+        '文件位于/home/gate-private/secret.txt',
+        '保存至/Users/gate-private/course.md',
+        '配置在/etc/gate-private/settings.json',
+    ])
+    def test_a14_adjacent_chinese_prose(text):
+        projected = public_response({'body': text})
+&gt;       assert 'gate-private' not in json.dumps(projected, ensure_ascii=False)
+E       assert 'gate-private' not in '{"body": "文...secret.txt"}'
+E         
+E         'gate-private' is contained here:
+E           {"body": "文件位于/home/gate-private/secret.txt"}
+E         ?                     ++++++++++++
+
+docs\evidence\final_gate\test_independent_gate.py:227: AssertionError</failure></testcase><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a14_adjacent_chinese_prose[\u4fdd\u5b58\u81f3/Users/gate-private/course.md]" time="0.001"><failure message="assert 'gate-private' not in '{&quot;body&quot;: &quot;保.../course.md&quot;}'&#10;  &#10;  'gate-private' is contained here:&#10;    {&quot;body&quot;: &quot;保存至/Users/gate-private/course.md&quot;}&#10;  ?                     ++++++++++++">text = '保存至/Users/gate-private/course.md'
+
+    @pytest.mark.parametrize('text', [
+        '文件位于/home/gate-private/secret.txt',
+        '保存至/Users/gate-private/course.md',
+        '配置在/etc/gate-private/settings.json',
+    ])
+    def test_a14_adjacent_chinese_prose(text):
+        projected = public_response({'body': text})
+&gt;       assert 'gate-private' not in json.dumps(projected, ensure_ascii=False)
+E       assert 'gate-private' not in '{"body": "保.../course.md"}'
+E         
+E         'gate-private' is contained here:
+E           {"body": "保存至/Users/gate-private/course.md"}
+E         ?                     ++++++++++++
+
+docs\evidence\final_gate\test_independent_gate.py:227: AssertionError</failure></testcase><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a14_adjacent_chinese_prose[\u914d\u7f6e\u5728/etc/gate-private/settings.json]" time="0.001"><failure message="assert 'gate-private' not in '{&quot;body&quot;: &quot;配...tings.json&quot;}'&#10;  &#10;  'gate-private' is contained here:&#10;    {&quot;body&quot;: &quot;配置在/etc/gate-private/settings.json&quot;}&#10;  ?                   ++++++++++++">text = '配置在/etc/gate-private/settings.json'
+
+    @pytest.mark.parametrize('text', [
+        '文件位于/home/gate-private/secret.txt',
+        '保存至/Users/gate-private/course.md',
+        '配置在/etc/gate-private/settings.json',
+    ])
+    def test_a14_adjacent_chinese_prose(text):
+        projected = public_response({'body': text})
+&gt;       assert 'gate-private' not in json.dumps(projected, ensure_ascii=False)
+E       assert 'gate-private' not in '{"body": "配...tings.json"}'
+E         
+E         'gate-private' is contained here:
+E           {"body": "配置在/etc/gate-private/settings.json"}
+E         ?                   ++++++++++++
+
+docs\evidence\final_gate\test_independent_gate.py:227: AssertionError</failure></testcase><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_a14_real_stdio_and_pagination" time="2.108"><failure message="AssertionError('assert (\'gate-private\' not in \'{&quot;ok&quot;:true,...ecret.txt&quot;}}\'\n  \n  \'gate-private\' is contained here:\n    文件位于/home/gate-private/secret.txt&quot;}}\n  ?           ++++++++++++)') [single exception in ExceptionGroup]">+ Exception Group Traceback (most recent call last):
+  |   File "&lt;candidate&gt;\docs\evidence\final_gate\test_independent_gate.py", line 267, in test_a14_real_stdio_and_pagination
+  |     asyncio.run(run())
+  |     ~~~~~~~~~~~^^^^^^^
+  |   File "&lt;user-home&gt;\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 205, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "&lt;user-home&gt;\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 128, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "&lt;user-home&gt;\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 720, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "&lt;candidate&gt;\docs\evidence\final_gate\test_independent_gate.py", line 246, in run
+  |     async with stdio_client(params) as (read, write):
+  |                ~~~~~~~~~~~~^^^^^^^^
+  |   File "&lt;user-home&gt;\AppData\Local\Python\pythoncore-3.14-64\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "&lt;candidate&gt;\.release-audit\v022-install\Lib\site-packages\mcp\client\stdio\__init__.py", line 183, in stdio_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "&lt;candidate&gt;\.release-audit\v022-install\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "&lt;candidate&gt;\docs\evidence\final_gate\test_independent_gate.py", line 247, in run
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "&lt;candidate&gt;\.release-audit\v022-install\Lib\site-packages\mcp\shared\session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "&lt;candidate&gt;\.release-audit\v022-install\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "&lt;candidate&gt;\docs\evidence\final_gate\test_independent_gate.py", line 265, in run
+      |     assert 'gate-private' not in preference_text and 'gate-private' not in combined
+      | AssertionError: assert ('gate-private' not in '{"ok":true,...ecret.txt"}}'
+      |   
+      |   'gate-private' is contained here:
+      |     文件位于/home/gate-private/secret.txt"}}
+      |   ?           ++++++++++++)
+      +------------------------------------</failure></testcase><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_upgrade_backup_restore_failure_retry" time="0.729" /><testcase classname="docs.evidence.final_gate.test_independent_gate" name="test_synthetic_course_worker_and_mcp_restarts" time="2.738" /></testsuite></testsuites>

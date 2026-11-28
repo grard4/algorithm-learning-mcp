@@ -1,0 +1,2277 @@
+{
+  "run": {
+    "id": 46156367669,
+    "name": "Isolated quality checks",
+    "node_id": "WFR_kwLOV9qTDs8AAAAKvyJHNQ",
+    "head_branch": "release-candidate/v0.2.2",
+    "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+    "path": ".github/workflows/quality.yml",
+    "display_title": "test: verify actual permission transitions in native discovery regres\u2026",
+    "run_number": 29,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 432452543,
+    "check_suite_id": 124862304498,
+    "check_suite_node_id": "CS_kwDOV9qTDs8AAAAdEl-Q8g",
+    "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+    "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+    "pull_requests": [],
+    "created_at": "2026-11-28T14:46:21Z",
+    "updated_at": "2026-11-28T14:49:15Z",
+    "actor": {
+      "login": "grard4",
+      "id": 174119695,
+      "node_id": "U_kgDOCmDbDw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/174119695?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/grard4",
+      "html_url": "https://github.com/grard4",
+      "followers_url": "https://api.github.com/users/grard4/followers",
+      "following_url": "https://api.github.com/users/grard4/following{/other_user}",
+      "gists_url": "https://api.github.com/users/grard4/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/grard4/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/grard4/subscriptions",
+      "organizations_url": "https://api.github.com/users/grard4/orgs",
+      "repos_url": "https://api.github.com/users/grard4/repos",
+      "events_url": "https://api.github.com/users/grard4/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/grard4/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-11-28T14:46:21Z",
+    "triggering_actor": {
+      "login": "grard4",
+      "id": 174119695,
+      "node_id": "U_kgDOCmDbDw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/174119695?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/grard4",
+      "html_url": "https://github.com/grard4",
+      "followers_url": "https://api.github.com/users/grard4/followers",
+      "following_url": "https://api.github.com/users/grard4/following{/other_user}",
+      "gists_url": "https://api.github.com/users/grard4/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/grard4/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/grard4/subscriptions",
+      "organizations_url": "https://api.github.com/users/grard4/orgs",
+      "repos_url": "https://api.github.com/users/grard4/repos",
+      "events_url": "https://api.github.com/users/grard4/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/grard4/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669/jobs",
+    "logs_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669/logs",
+    "check_suite_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-suites/124862304498",
+    "artifacts_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669/artifacts",
+    "cancel_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669/cancel",
+    "rerun_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/workflows/432452543",
+    "head_commit": {
+      "id": "ab15fa4abddae7467b414c7033979fceb08ca148",
+      "tree_id": "097fb4035162173130cf09d85f64e0036a63bfcd",
+      "message": "test: verify actual permission transitions in native discovery regression",
+      "timestamp": "2026-11-28T14:46:16Z",
+      "author": {
+        "name": "grard4",
+        "email": "174119695+grard4@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "grard4",
+        "email": "174119695+grard4@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1473942286,
+      "node_id": "R_kgDOV9qTDg",
+      "name": "algorithm-learning-mcp",
+      "full_name": "grard4/algorithm-learning-mcp",
+      "private": false,
+      "owner": {
+        "login": "grard4",
+        "id": 174119695,
+        "node_id": "U_kgDOCmDbDw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/174119695?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/grard4",
+        "html_url": "https://github.com/grard4",
+        "followers_url": "https://api.github.com/users/grard4/followers",
+        "following_url": "https://api.github.com/users/grard4/following{/other_user}",
+        "gists_url": "https://api.github.com/users/grard4/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/grard4/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/grard4/subscriptions",
+        "organizations_url": "https://api.github.com/users/grard4/orgs",
+        "repos_url": "https://api.github.com/users/grard4/repos",
+        "events_url": "https://api.github.com/users/grard4/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/grard4/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/grard4/algorithm-learning-mcp",
+      "description": "\u9762\u5411\u7b97\u6cd5\u7ade\u8d5b\u5b66\u4e60\u7684\u5171\u4eab\u4e0a\u4e0b\u6587 MCP \u670d\u52a1\uff1a\u4e13\u9898\u8fdb\u5ea6\u3001\u77e5\u8bc6\u68c0\u7d22\u4e0e\u5ba1\u8ba1\uff1bPolyForm Noncommercial \u975e\u5546\u4e1a\u8bb8\u53ef\u3002",
+      "fork": false,
+      "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp",
+      "forks_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/forks",
+      "keys_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/teams",
+      "hooks_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/hooks",
+      "issue_events_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/events",
+      "assignees_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/tags",
+      "blobs_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/languages",
+      "stargazers_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/stargazers",
+      "contributors_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/contributors",
+      "subscribers_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/subscribers",
+      "subscription_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/subscription",
+      "commits_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/merges",
+      "archive_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/downloads",
+      "issues_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/labels{/name}",
+      "releases_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/deployments"
+    },
+    "head_repository": {
+      "id": 1473942286,
+      "node_id": "R_kgDOV9qTDg",
+      "name": "algorithm-learning-mcp",
+      "full_name": "grard4/algorithm-learning-mcp",
+      "private": false,
+      "owner": {
+        "login": "grard4",
+        "id": 174119695,
+        "node_id": "U_kgDOCmDbDw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/174119695?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/grard4",
+        "html_url": "https://github.com/grard4",
+        "followers_url": "https://api.github.com/users/grard4/followers",
+        "following_url": "https://api.github.com/users/grard4/following{/other_user}",
+        "gists_url": "https://api.github.com/users/grard4/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/grard4/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/grard4/subscriptions",
+        "organizations_url": "https://api.github.com/users/grard4/orgs",
+        "repos_url": "https://api.github.com/users/grard4/repos",
+        "events_url": "https://api.github.com/users/grard4/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/grard4/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/grard4/algorithm-learning-mcp",
+      "description": "\u9762\u5411\u7b97\u6cd5\u7ade\u8d5b\u5b66\u4e60\u7684\u5171\u4eab\u4e0a\u4e0b\u6587 MCP \u670d\u52a1\uff1a\u4e13\u9898\u8fdb\u5ea6\u3001\u77e5\u8bc6\u68c0\u7d22\u4e0e\u5ba1\u8ba1\uff1bPolyForm Noncommercial \u975e\u5546\u4e1a\u8bb8\u53ef\u3002",
+      "fork": false,
+      "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp",
+      "forks_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/forks",
+      "keys_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/teams",
+      "hooks_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/hooks",
+      "issue_events_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/events",
+      "assignees_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/tags",
+      "blobs_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/languages",
+      "stargazers_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/stargazers",
+      "contributors_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/contributors",
+      "subscribers_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/subscribers",
+      "subscription_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/subscription",
+      "commits_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/merges",
+      "archive_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/downloads",
+      "issues_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/labels{/name}",
+      "releases_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/deployments"
+    }
+  },
+  "jobs": {
+    "total_count": 13,
+    "jobs": [
+      {
+        "id": 141013798127,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPM7w",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798127",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798127",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:46:44Z",
+        "name": "dependencies",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:26Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:26Z",
+            "completed_at": "2026-11-28T14:46:26Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:26Z",
+            "completed_at": "2026-11-28T14:46:39Z"
+          },
+          {
+            "name": "Run python -m pip_audit --progress-spinner off --format json --output dependency-audit.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:39Z",
+            "completed_at": "2026-11-28T14:46:41Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:41Z",
+            "completed_at": "2026-11-28T14:46:42Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:46:42Z",
+            "completed_at": "2026-11-28T14:46:42Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-11-28T14:46:42Z",
+            "completed_at": "2026-11-28T14:46:42Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-11-28T14:46:42Z",
+            "completed_at": "2026-11-28T14:46:42Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798127",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000000364,
+        "runner_name": "GitHub Actions 1000000364",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798290,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPNkg",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798290",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798290",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:47:39Z",
+        "name": "test (macos-latest, 3.11)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:27Z",
+            "completed_at": "2026-11-28T14:46:29Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:29Z",
+            "completed_at": "2026-11-28T14:46:37Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:37Z",
+            "completed_at": "2026-11-28T14:46:37Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:37Z",
+            "completed_at": "2026-11-28T14:46:37Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:37Z",
+            "completed_at": "2026-11-28T14:47:20Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:47:20Z",
+            "completed_at": "2026-11-28T14:47:27Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:47:27Z",
+            "completed_at": "2026-11-28T14:47:33Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:47:33Z",
+            "completed_at": "2026-11-28T14:47:35Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:47:35Z",
+            "completed_at": "2026-11-28T14:47:36Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:47:36Z",
+            "completed_at": "2026-11-28T14:47:36Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:47:36Z",
+            "completed_at": "2026-11-28T14:47:36Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:47:36Z",
+            "completed_at": "2026-11-28T14:47:37Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798290",
+        "labels": [
+          "macos-latest"
+        ],
+        "runner_id": 1000000365,
+        "runner_name": "GitHub Actions 1000000365",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798338,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPNwg",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798338",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798338",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:24Z",
+        "completed_at": "2026-11-28T14:47:17Z",
+        "name": "test (macos-latest, 3.14)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:23Z",
+            "completed_at": "2026-11-28T14:46:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:26Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:26Z",
+            "completed_at": "2026-11-28T14:46:27Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:27Z",
+            "completed_at": "2026-11-28T14:46:34Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:34Z",
+            "completed_at": "2026-11-28T14:46:34Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:34Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:47:04Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:47:04Z",
+            "completed_at": "2026-11-28T14:47:08Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:47:08Z",
+            "completed_at": "2026-11-28T14:47:12Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:47:12Z",
+            "completed_at": "2026-11-28T14:47:13Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:47:13Z",
+            "completed_at": "2026-11-28T14:47:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:47:14Z",
+            "completed_at": "2026-11-28T14:47:14Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:47:14Z",
+            "completed_at": "2026-11-28T14:47:15Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:47:15Z",
+            "completed_at": "2026-11-28T14:47:15Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798338",
+        "labels": [
+          "macos-latest"
+        ],
+        "runner_id": 1000000366,
+        "runner_name": "GitHub Actions 1000000366",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798346,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPNyg",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798346",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798346",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:49:08Z",
+        "name": "test (windows-latest, 3.13)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:31Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:31Z",
+            "completed_at": "2026-11-28T14:46:36Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:36Z",
+            "completed_at": "2026-11-28T14:47:02Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:47:02Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:48:38Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:48:38Z",
+            "completed_at": "2026-11-28T14:48:47Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:48:47Z",
+            "completed_at": "2026-11-28T14:48:59Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:48:59Z",
+            "completed_at": "2026-11-28T14:49:03Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:49:03Z",
+            "completed_at": "2026-11-28T14:49:04Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:49:04Z",
+            "completed_at": "2026-11-28T14:49:04Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:49:04Z",
+            "completed_at": "2026-11-28T14:49:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:49:06Z",
+            "completed_at": "2026-11-28T14:49:06Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798346",
+        "labels": [
+          "windows-latest"
+        ],
+        "runner_id": 1000000368,
+        "runner_name": "GitHub Actions 1000000368",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798355,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPN0w",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798355",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798355",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:49:10Z",
+        "name": "test (windows-latest, 3.11)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:30Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:30Z",
+            "completed_at": "2026-11-28T14:46:34Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:34Z",
+            "completed_at": "2026-11-28T14:46:57Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:57Z",
+            "completed_at": "2026-11-28T14:46:58Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:58Z",
+            "completed_at": "2026-11-28T14:46:58Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:58Z",
+            "completed_at": "2026-11-28T14:48:27Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:48:27Z",
+            "completed_at": "2026-11-28T14:48:38Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:48:38Z",
+            "completed_at": "2026-11-28T14:49:01Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:49:01Z",
+            "completed_at": "2026-11-28T14:49:05Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:49:05Z",
+            "completed_at": "2026-11-28T14:49:06Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:49:06Z",
+            "completed_at": "2026-11-28T14:49:06Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:49:06Z",
+            "completed_at": "2026-11-28T14:49:08Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:49:08Z",
+            "completed_at": "2026-11-28T14:49:08Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798355",
+        "labels": [
+          "windows-latest"
+        ],
+        "runner_id": 1000000367,
+        "runner_name": "GitHub Actions 1000000367",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798367,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPN3w",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798367",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798367",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:47:31Z",
+        "name": "test (ubuntu-latest, 3.13)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:23Z",
+            "completed_at": "2026-11-28T14:46:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:27Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:27Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:47:16Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:47:16Z",
+            "completed_at": "2026-11-28T14:47:21Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:47:21Z",
+            "completed_at": "2026-11-28T14:47:26Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:47:26Z",
+            "completed_at": "2026-11-28T14:47:28Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:47:28Z",
+            "completed_at": "2026-11-28T14:47:29Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:47:29Z",
+            "completed_at": "2026-11-28T14:47:29Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:47:29Z",
+            "completed_at": "2026-11-28T14:47:29Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:47:29Z",
+            "completed_at": "2026-11-28T14:47:29Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798367",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000000371,
+        "runner_name": "GitHub Actions 1000000371",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798378,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPN6g",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798378",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798378",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:47:06Z",
+        "name": "test (macos-latest, 3.13)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:23Z",
+            "completed_at": "2026-11-28T14:46:23Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:23Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:26Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:26Z",
+            "completed_at": "2026-11-28T14:46:30Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:30Z",
+            "completed_at": "2026-11-28T14:46:31Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:31Z",
+            "completed_at": "2026-11-28T14:46:31Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:31Z",
+            "completed_at": "2026-11-28T14:46:54Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:46:54Z",
+            "completed_at": "2026-11-28T14:46:57Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:46:57Z",
+            "completed_at": "2026-11-28T14:47:01Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:47:01Z",
+            "completed_at": "2026-11-28T14:47:02Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:47:02Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:47:04Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798378",
+        "labels": [
+          "macos-latest"
+        ],
+        "runner_id": 1000000375,
+        "runner_name": "GitHub Actions 1000000375",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798396,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPN_A",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798396",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798396",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:48:50Z",
+        "name": "test (windows-latest, 3.14)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:30Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:30Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:47:02Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:47:02Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:48:20Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:48:20Z",
+            "completed_at": "2026-11-28T14:48:29Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:48:29Z",
+            "completed_at": "2026-11-28T14:48:41Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:48:41Z",
+            "completed_at": "2026-11-28T14:48:45Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:48:45Z",
+            "completed_at": "2026-11-28T14:48:46Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:48:46Z",
+            "completed_at": "2026-11-28T14:48:46Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:48:46Z",
+            "completed_at": "2026-11-28T14:48:48Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:48:48Z",
+            "completed_at": "2026-11-28T14:48:48Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798396",
+        "labels": [
+          "windows-latest"
+        ],
+        "runner_id": 1000000369,
+        "runner_name": "GitHub Actions 1000000369",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798404,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPOBA",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798404",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798404",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:47:55Z",
+        "name": "test (ubuntu-latest, 3.12)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:23Z",
+            "completed_at": "2026-11-28T14:46:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:26Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:26Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:46:35Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:35Z",
+            "completed_at": "2026-11-28T14:47:37Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:47:37Z",
+            "completed_at": "2026-11-28T14:47:44Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:47:44Z",
+            "completed_at": "2026-11-28T14:47:50Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:47:50Z",
+            "completed_at": "2026-11-28T14:47:52Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:47:52Z",
+            "completed_at": "2026-11-28T14:47:53Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:47:53Z",
+            "completed_at": "2026-11-28T14:47:53Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:47:53Z",
+            "completed_at": "2026-11-28T14:47:53Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:47:53Z",
+            "completed_at": "2026-11-28T14:47:53Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798404",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000000372,
+        "runner_name": "GitHub Actions 1000000372",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798411,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPOCw",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798411",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798411",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:47:37Z",
+        "name": "test (ubuntu-latest, 3.14)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:23Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:28Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:28Z",
+            "completed_at": "2026-11-28T14:46:31Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:31Z",
+            "completed_at": "2026-11-28T14:46:42Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:42Z",
+            "completed_at": "2026-11-28T14:46:42Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:42Z",
+            "completed_at": "2026-11-28T14:46:42Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:42Z",
+            "completed_at": "2026-11-28T14:47:21Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:47:21Z",
+            "completed_at": "2026-11-28T14:47:27Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:47:27Z",
+            "completed_at": "2026-11-28T14:47:32Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:47:32Z",
+            "completed_at": "2026-11-28T14:47:34Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:47:34Z",
+            "completed_at": "2026-11-28T14:47:35Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:47:35Z",
+            "completed_at": "2026-11-28T14:47:35Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:47:35Z",
+            "completed_at": "2026-11-28T14:47:35Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:47:35Z",
+            "completed_at": "2026-11-28T14:47:35Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798411",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000000373,
+        "runner_name": "GitHub Actions 1000000373",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798413,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPODQ",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798413",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798413",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:49:15Z",
+        "name": "test (windows-latest, 3.12)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:29Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:29Z",
+            "completed_at": "2026-11-28T14:46:34Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:34Z",
+            "completed_at": "2026-11-28T14:46:59Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:59Z",
+            "completed_at": "2026-11-28T14:46:59Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:59Z",
+            "completed_at": "2026-11-28T14:47:00Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:47:00Z",
+            "completed_at": "2026-11-28T14:48:41Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:48:41Z",
+            "completed_at": "2026-11-28T14:48:50Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:48:50Z",
+            "completed_at": "2026-11-28T14:49:07Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:49:07Z",
+            "completed_at": "2026-11-28T14:49:10Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:49:10Z",
+            "completed_at": "2026-11-28T14:49:11Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:49:11Z",
+            "completed_at": "2026-11-28T14:49:11Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:49:11Z",
+            "completed_at": "2026-11-28T14:49:13Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:49:13Z",
+            "completed_at": "2026-11-28T14:49:13Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798413",
+        "labels": [
+          "windows-latest"
+        ],
+        "runner_id": 1000000370,
+        "runner_name": "GitHub Actions 1000000370",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798430,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPOHg",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798430",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798430",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:23Z",
+        "completed_at": "2026-11-28T14:47:14Z",
+        "name": "test (ubuntu-latest, 3.11)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:23Z",
+            "completed_at": "2026-11-28T14:46:24Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:24Z",
+            "completed_at": "2026-11-28T14:46:25Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:25Z",
+            "completed_at": "2026-11-28T14:46:27Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:27Z",
+            "completed_at": "2026-11-28T14:46:34Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:46:34Z",
+            "completed_at": "2026-11-28T14:46:34Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:46:34Z",
+            "completed_at": "2026-11-28T14:46:34Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:46:34Z",
+            "completed_at": "2026-11-28T14:47:03Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:47:03Z",
+            "completed_at": "2026-11-28T14:47:07Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:47:07Z",
+            "completed_at": "2026-11-28T14:47:10Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:47:10Z",
+            "completed_at": "2026-11-28T14:47:12Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:47:12Z",
+            "completed_at": "2026-11-28T14:47:13Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:47:13Z",
+            "completed_at": "2026-11-28T14:47:13Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:47:13Z",
+            "completed_at": "2026-11-28T14:47:13Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:47:13Z",
+            "completed_at": "2026-11-28T14:47:13Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798430",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000000374,
+        "runner_name": "GitHub Actions 1000000374",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 141013798522,
+        "run_id": 46156367669,
+        "workflow_name": "Isolated quality checks",
+        "head_branch": "release-candidate/v0.2.2",
+        "run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV9qTDs8AAAAg1RPOeg",
+        "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/jobs/141013798522",
+        "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669/job/141013798522",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-28T14:46:21Z",
+        "started_at": "2026-11-28T14:46:46Z",
+        "completed_at": "2026-11-28T14:48:25Z",
+        "name": "test (macos-latest, 3.12)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-28T14:46:47Z",
+            "completed_at": "2026-11-28T14:46:48Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-28T14:46:48Z",
+            "completed_at": "2026-11-28T14:46:51Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-28T14:46:51Z",
+            "completed_at": "2026-11-28T14:46:53Z"
+          },
+          {
+            "name": "Run python -m pip install -r requirements-dev.txt -r requirements-quality.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-28T14:46:53Z",
+            "completed_at": "2026-11-28T14:47:01Z"
+          },
+          {
+            "name": "Run python -m compileall -q -x \"[\\\\/]\\.\" .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-28T14:47:01Z",
+            "completed_at": "2026-11-28T14:47:02Z"
+          },
+          {
+            "name": "Run python -m ruff check --select E9,F63,F7,F82 .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-28T14:47:02Z",
+            "completed_at": "2026-11-28T14:47:02Z"
+          },
+          {
+            "name": "Run python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-28T14:47:02Z",
+            "completed_at": "2026-11-28T14:47:59Z"
+          },
+          {
+            "name": "Run python scripts/round2_resource_probe.py --output resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-28T14:47:59Z",
+            "completed_at": "2026-11-28T14:48:08Z"
+          },
+          {
+            "name": "Run python scripts/v022_resource_probe.py --output v022-resource-probe.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-28T14:48:08Z",
+            "completed_at": "2026-11-28T14:48:17Z"
+          },
+          {
+            "name": "Run python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-28T14:48:17Z",
+            "completed_at": "2026-11-28T14:48:20Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-28T14:48:20Z",
+            "completed_at": "2026-11-28T14:48:21Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-11-28T14:48:21Z",
+            "completed_at": "2026-11-28T14:48:21Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-11-28T14:48:21Z",
+            "completed_at": "2026-11-28T14:48:22Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-11-28T14:48:22Z",
+            "completed_at": "2026-11-28T14:48:23Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/check-runs/141013798522",
+        "labels": [
+          "macos-latest"
+        ],
+        "runner_id": 1000000376,
+        "runner_name": "GitHub Actions 1000000376",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "artifacts": {
+    "total_count": 13,
+    "artifacts": [
+      {
+        "id": 15268235246,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2ODIzNTI0Ng==",
+        "name": "dependency-audit",
+        "size_in_bytes": 915,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15268235246",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15268235246/zip",
+        "expired": false,
+        "digest": "sha256:cad6a95e5cdd8ef9a16719af6349f5fa52baadd353db98af2ee82f747396eb4e",
+        "created_at": "2026-11-28T14:46:42Z",
+        "updated_at": "2026-11-28T14:46:42Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15268205643,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2ODIwNTY0Mw==",
+        "name": "results-windows-latest-3.13",
+        "size_in_bytes": 11787,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15268205643",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15268205643/zip",
+        "expired": false,
+        "digest": "sha256:1725e20f1cb4d74414a7fda429af5be65620762f4f429cb546847fbdb67b64df",
+        "created_at": "2026-11-28T14:49:04Z",
+        "updated_at": "2026-11-28T14:49:04Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15268190266,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2ODE5MDI2Ng==",
+        "name": "results-windows-latest-3.12",
+        "size_in_bytes": 11738,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15268190266",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15268190266/zip",
+        "expired": false,
+        "digest": "sha256:1aad72df4c0977a6f06aa272de60025cafbf7e7171fc4f8237336fc9b407a797",
+        "created_at": "2026-11-28T14:49:11Z",
+        "updated_at": "2026-11-28T14:49:11Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267897204,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2Nzg5NzIwNA==",
+        "name": "results-macos-latest-3.11",
+        "size_in_bytes": 11843,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267897204",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267897204/zip",
+        "expired": false,
+        "digest": "sha256:0f747361573aa9dae2cd78702dc7ddb4699f67dc116201703113f92bda40129f",
+        "created_at": "2026-11-28T14:47:36Z",
+        "updated_at": "2026-11-28T14:47:36Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267802391,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2NzgwMjM5MQ==",
+        "name": "results-ubuntu-latest-3.12",
+        "size_in_bytes": 11663,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267802391",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267802391/zip",
+        "expired": false,
+        "digest": "sha256:0e721b6986636a796beca2fc3b454f62587eaa2bc989b33b14cd5b8dd25d8947",
+        "created_at": "2026-11-28T14:47:53Z",
+        "updated_at": "2026-11-28T14:47:53Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267613293,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2NzYxMzI5Mw==",
+        "name": "results-windows-latest-3.11",
+        "size_in_bytes": 11754,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267613293",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267613293/zip",
+        "expired": false,
+        "digest": "sha256:1e689198ae94b4a8490c37d9e8374ad500dbca33c98b7e174b54d9873f93a2aa",
+        "created_at": "2026-11-28T14:49:05Z",
+        "updated_at": "2026-11-28T14:49:05Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267424963,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2NzQyNDk2Mw==",
+        "name": "results-ubuntu-latest-3.11",
+        "size_in_bytes": 11673,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267424963",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267424963/zip",
+        "expired": false,
+        "digest": "sha256:482e13cb5fa21dbb352ae1ac8b78eec584042a25627078acf93367f5c69e6211",
+        "created_at": "2026-11-28T14:47:12Z",
+        "updated_at": "2026-11-28T14:47:12Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267338707,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2NzMzODcwNw==",
+        "name": "results-ubuntu-latest-3.13",
+        "size_in_bytes": 11738,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267338707",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267338707/zip",
+        "expired": false,
+        "digest": "sha256:628de8c53c36979f94e9191801f1021c69a236d43a11566157a430d18f2b5fca",
+        "created_at": "2026-11-28T14:47:29Z",
+        "updated_at": "2026-11-28T14:47:29Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267209097,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2NzIwOTA5Nw==",
+        "name": "results-macos-latest-3.14",
+        "size_in_bytes": 11721,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267209097",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267209097/zip",
+        "expired": false,
+        "digest": "sha256:d980540ce210d84fb1b0bf0f651b55c73ae7735a39f5f35b422dac9f4911620e",
+        "created_at": "2026-11-28T14:47:15Z",
+        "updated_at": "2026-11-28T14:47:15Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267084566,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2NzA4NDU2Ng==",
+        "name": "results-windows-latest-3.14",
+        "size_in_bytes": 11785,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267084566",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267084566/zip",
+        "expired": false,
+        "digest": "sha256:94f609f07049a0651ba305a2cac26642c8260c71ac4d34ab02ea78cfd800dfd5",
+        "created_at": "2026-11-28T14:48:46Z",
+        "updated_at": "2026-11-28T14:48:46Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15267029448,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2NzAyOTQ0OA==",
+        "name": "results-macos-latest-3.12",
+        "size_in_bytes": 11869,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267029448",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15267029448/zip",
+        "expired": false,
+        "digest": "sha256:515e0528f6cb5c30452a29bddd212e2ddf9a9bff651731ddba57d9a5203c99a7",
+        "created_at": "2026-11-28T14:48:21Z",
+        "updated_at": "2026-11-28T14:48:21Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15266979712,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2Njk3OTcxMg==",
+        "name": "results-macos-latest-3.13",
+        "size_in_bytes": 11690,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15266979712",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15266979712/zip",
+        "expired": false,
+        "digest": "sha256:4ba21adb77ca62fb1d954a65ca05b6056c1c1edcd92a176eb10c1e106277296b",
+        "created_at": "2026-11-28T14:47:03Z",
+        "updated_at": "2026-11-28T14:47:03Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      },
+      {
+        "id": 15266789745,
+        "node_id": "MDg6QXJ0aWZhY3QxNTI2Njc4OTc0NQ==",
+        "name": "results-ubuntu-latest-3.14",
+        "size_in_bytes": 11690,
+        "url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15266789745",
+        "archive_download_url": "https://api.github.com/repos/grard4/algorithm-learning-mcp/actions/artifacts/15266789745/zip",
+        "expired": false,
+        "digest": "sha256:1189cc0528d3bc7e4867686a1943eda346dcaeef3482cb9ba06293a26362e194",
+        "created_at": "2026-11-28T14:47:34Z",
+        "updated_at": "2026-11-28T14:47:34Z",
+        "expires_at": "2027-02-26T14:46:21Z",
+        "workflow_run": {
+          "id": 46156367669,
+          "repository_id": 1473942286,
+          "head_repository_id": 1473942286,
+          "head_branch": "release-candidate/v0.2.2",
+          "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+        }
+      }
+    ]
+  },
+  "branch_sha": "ab15fa4abddae7467b414c7033979fceb08ca148"
+}

@@ -1,0 +1,9 @@
+{
+  "head": "ab15fa4abddae7467b414c7033979fceb08ca148",
+  "status": "# branch.oid ab15fa4abddae7467b414c7033979fceb08ca148\n# branch.head release-candidate/v0.2.2\n# branch.upstream origin/release-candidate/v0.2.2\n# branch.ab +0 -0\n? V0_2_2_FINAL_RELEASE_GATE_REPORT.md\n? docs/evidence/final_gate/\n",
+  "tracked_diff": "",
+  "staged_diff": "",
+  "report_sha256": "cb3b3bbebca3f53b29994720042279c1615d7ffb790322f01cacaa9deaba0801",
+  "decision": "NOT_READY",
+  "production_update": "NOT_STARTED"
+}

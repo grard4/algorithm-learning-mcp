@@ -1,0 +1,7 @@
+{
+  "worker_error": "INVALID_DISCOVERY_BOUNDARY",
+  "pending_source_messages": 1,
+  "messages_after_failed_scan": 0,
+  "messages_after_direct_explicit_sync": 1,
+  "corrupt_snapshot_preserved": true
+}

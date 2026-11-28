@@ -23,6 +23,9 @@ jobs:
       - run: python -m compileall -q -x "[\\/]\." .
       - run: python -m ruff check --select E9,F63,F7,F82 .
       - run: python -m pytest -ra --cov=. --cov-report=term-missing --cov-report=xml --junitxml=test-results.xml
+      - run: python -m pytest scripts/gate_checks/test_independent_gate.py -ra --junitxml=independent-results.xml
+        env:
+          GATE_EVIDENCE_DIR: ${{ runner.temp }}/algorithm-gate-evidence
       - run: python scripts/round2_resource_probe.py --output resource-probe.json
       - run: python scripts/v022_resource_probe.py --output v022-resource-probe.json
       - run: python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json
@@ -32,6 +35,7 @@ jobs:
           name: results-${{ matrix.os }}-${{ matrix.python }}
           path: |
             test-results.xml
+            independent-results.xml
             coverage.xml
             resource-probe.json
             v022-resource-probe.json

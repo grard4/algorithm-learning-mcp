@@ -283,15 +283,21 @@ def report(kb):
 def run(kb,home,discover=False,initial=False):
     paths=sources(home); results=[]
     initial_rows=json.loads((ROOT/'config'/'initial_threads.json').read_text(encoding='utf-8')) if initial else []
-    cutoff=discovery_cutoff() if discover else None
     for t in initial_rows:
         matches=[p for p in paths if t['id'] in p.name]
         if len(matches)!=1: raise KBError('SOURCE_AMBIGUOUS',t['id'])
         name=t.get('name') or t['title']
         results.append(sync_file(kb,matches[0],t['title'],name,t.get('canonical')))
     known={r['id'] for r in kb.rows('SELECT id FROM conversations')}
-    excluded=discovery_exclusions() if discover else set()
-    boundary=Boundary(ROOT/'config', home, paths, cutoff) if discover else None
+    excluded=set(); boundary=None
+    if discover:
+        try:
+            excluded=discovery_exclusions()
+            boundary=Boundary(ROOT/'config', home, paths, discovery_cutoff())
+        except (KBError, OSError) as exc:
+            # Fail closed for unknown sources without stopping registered chats.
+            # Preserve the broken snapshot and emit a visible discovery error.
+            results.append({**error_response(exc), 'scope':'discovery'})
     for p in paths:
         # 未来发现只处理系统安装之后的新文件；不扩大到其他历史聊天。
         is_known=any(cid in p.name for cid in known)
@@ -302,7 +308,7 @@ def run(kb,home,discover=False,initial=False):
         if not is_known and not discover: continue
         try:
             stat=p.stat(); signature=(stat.st_size,stat.st_mtime_ns,is_known)
-            if not is_known and (not discover or not boundary.allows(p,stat)): continue
+            if not is_known and (boundary is None or not boundary.allows(p,stat)): continue
             if _scanned.get(str(p))==signature:continue
             if not is_known and not hasattr(stat,'st_birthtime'):
                 # A new inode might be an old file moved from outside the initial
@@ -315,7 +321,9 @@ def run(kb,home,discover=False,initial=False):
                 results.append({'source_id':digest(str(p)),'needs_registration':True})
                 _scanned[str(p)]=signature
                 continue
-            result=sync_file(kb,p,allow_new=discover)
+            # Filename matching is only a scan hint. The parsed session must
+            # already be registered when taking the known-source bypass.
+            result=sync_file(kb,p,allow_new=discover and not is_known and boundary is not None)
             results.append(result)
             if result.get('conversation_id'):
                 with kb.connect() as c:

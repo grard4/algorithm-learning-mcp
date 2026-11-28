@@ -1,0 +1,970 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "head": "ab15fa4abddae7467b414c7033979fceb08ca148",
+  "platform": "Windows",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "zstandard": "0.25.0",
+    "mcp": "1.30.0",
+    "pytest": "9.2.0"
+  },
+  "suites": {
+    "independent": {
+      "tests": 14,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_a12_independent_decoder_differential",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a12_skippable_budget_and_truncation",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a13_atomic_failure_retry_and_concurrent_publish",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a13_native_rename_hardlink_root_replacement",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a13_simulated_inode_reuse_is_conservative",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a13_manual_registration_clears_candidate",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a14_other_paths_nested_json_and_noise",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a13_corrupt_snapshot_does_not_block_registered_sync",
+          "status": "FAILED"
+        },
+        {
+          "name": "test_a14_adjacent_chinese_prose[\\u6587\\u4ef6\\u4f4d\\u4e8e/home/gate-private/secret.txt]",
+          "status": "FAILED"
+        },
+        {
+          "name": "test_a14_adjacent_chinese_prose[\\u4fdd\\u5b58\\u81f3/Users/gate-private/course.md]",
+          "status": "FAILED"
+        },
+        {
+          "name": "test_a14_adjacent_chinese_prose[\\u914d\\u7f6e\\u5728/etc/gate-private/settings.json]",
+          "status": "FAILED"
+        },
+        {
+          "name": "test_a14_real_stdio_and_pagination",
+          "status": "FAILED"
+        },
+        {
+          "name": "test_upgrade_backup_restore_failure_retry",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_synthetic_course_worker_and_mcp_restarts",
+          "status": "PASSED"
+        }
+      ]
+    },
+    "existing-suite": {
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_backup_never_overwrites_destination_created_after_check",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_initialization_failure_is_atomic",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_unknown_schema_refused_without_changes",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_legacy_schema_drift_refused",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_migration_checksum_and_repeat_start",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_populated_legacy_copy_preserves_all_existing_rows",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_core_v1_upgrade_backfills_sync_source_from_cursor_archive",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_core_v1_upgrade_refuses_sync_cursor_without_archive_atomically",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_restore_rotates_epoch[None]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_restore_rotates_epoch[cp1252]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_restore_rotates_epoch[ascii]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rollback_conflicts_and_latest_rollback",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_lock_excludes_other_process_then_releases",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_native_old_metadata_changes_new_file_and_restart",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_simulated_new_without_birthtime_requires_registration",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_simulated_no_birthtime_old_rename_and_uncertain_identity",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_simulated_birthtime_rejects_old_or_future",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_known_file_does_not_need_creation_time",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_simulated_posix_ctime_change_does_not_discover_old",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_corrupt_snapshot_fails_closed",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_incomplete_inventory_fails_closed",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_excluded_unregistered_source_is_not_opened",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_registered_course_takes_precedence",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_exclusion_is_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_failed_source_has_opaque_identity",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_existing_message_mutation_rejected[timestamp-changed]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_existing_message_mutation_rejected[content-changed]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_existing_message_mutation_rejected[role-assistant]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_incomplete_tail_does_not_advance",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_truncated_and_replay",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_source_id_cannot_escape_archive_root",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_compressed_truncation_and_valid_frames",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_failure_inside_sync_rolls_back_and_retries",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_message_reordering_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_process_death_during_sync_recovers",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_extraction_resumes_after_committed_archive",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_unchanged_sync_checks_archive_corruption",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_unchanged_sync_recovers_missing_archive",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_sequential_rollout_shards_keep_messages_distinct_and_retryable",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rollout_sources_are_processed_in_filename_order",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rewritten_or_truncated_shard_is_rejected_without_advancing_ledger",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_non_message_event_rewrite_in_existing_shard_is_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a02_wrong_topic_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a03_implicit_external_evidence_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a03_forged_source_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_same_topic_cross_chat_allowed",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_explicit_external_reference_allowed",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_forged_external_locator_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cross_topic_relation_remains_allowed",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_dedup_preserves_valid_external_sources[False]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_dedup_preserves_valid_external_sources[True]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retract_non_link_fails_closed[create]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retract_non_link_fails_closed[alias]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retract_non_link_fails_closed[retract]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_valid_link_retraction_and_duplicate_constraint",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_missing_retract_target_reported",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_unsafe_remote_startup_rejected[0.0.0.0]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_unsafe_remote_startup_rejected[::]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_unsafe_remote_startup_rejected[192.0.2.1]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_all_public_reads_redact_paths_over_stdio",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_paginated_text_redacted_before_slicing",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_separator_noise_has_no_quadratic_backtracking",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_normalized_import_cannot_escape_archive_directory",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_normalized_import_rejects_non_text_and_replays",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_private_path_not_returned",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_same_size_mtime_replacement_reloads",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_stat_permission_error_is_sanitized",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_safe_errors_and_diagnostics[exc0-SOURCE_UNAVAILABLE]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_safe_errors_and_diagnostics[exc1-PERMISSION_DENIED]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_safe_errors_and_diagnostics[exc2-STORAGE_UNAVAILABLE]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_safe_errors_and_diagnostics[exc3-DATABASE]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_safe_errors_and_diagnostics[exc4-CONSTRAINT]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_safe_errors_and_diagnostics[exc5-INVALID_INPUT]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_safe_errors_and_diagnostics[exc6-INTERNAL_ERROR]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_tool_storage_failure",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_error_no_traceback[backup]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_error_no_traceback[restore]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_error_no_traceback[call]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_startup_storage_error_no_traceback",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_sync_worker_errors_hide_source_path",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retired_write_all_entry_points[update_topic_progress]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retired_write_all_entry_points[add_knowledge]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retired_write_all_entry_points[update_knowledge]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retired_write_all_entry_points[record_learning_task]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retired_write_all_entry_points[record_learning_result]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_retired_write_all_entry_points[add_knowledge_relation]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_legacy_discovery_and_direct_transport_rejection",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[empty]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[count]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[bytes]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[multibyte]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[total]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[escaped_total]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[nested]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[identifier]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rejected_input_is_atomic[timestamp]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[time]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[2026-01-01]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[2026-01-01T00:00:00]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[0000-01-01T00:00:00Z]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[2026-01-01T00:00:60Z]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[2026-01-01T00:00:00+00:60]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_timestamps[2026-01-01T00:00:00+24:00]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_valid_boundaries_and_idempotency",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_exact_serialized_request_boundary",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_publish_failure_rolls_back",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_replay_checks_and_recovers_archive",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a01_legacy_wrong_topic",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a01_legacy_external_evidence",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a02_oserror_path",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a03_normalized_limits[timestamp]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a03_normalized_limits[message_bytes]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a03_normalized_limits[message_count]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a03_normalized_limits[nested]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a04_compression_ratio",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_a07_rejected_idempotency_leaves_no_archive",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[source]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[decoded]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[ratio]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[events]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[line]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[message]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[depth]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[nodes]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[truncated]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[corrupt]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_limits_preserve_state_and_retry[timestamp]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_multiframe_and_exact_source_boundary",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_changed_source_does_not_publish_or_advance",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_window_budget[22]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_window_budget[23]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_window_budget[24]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_window_budget[27]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_frame_count_budget",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_exact_decoded_event_and_message_boundaries",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[success-None]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[business-NOT_FOUND]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[unknown-INVALID_INPUT]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[missing-SOURCE_UNAVAILABLE]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[json-INVALID_INPUT]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[arguments-INVALID_INPUT]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[database-STORAGE_UNAVAILABLE]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[schema-UNKNOWN_SCHEMA_VERSION]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[unexpected-INTERNAL_ERROR]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cli_status[plain_success-None]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_public_errors_real_cli_and_mcp[identifier-C:\\\\Users\\\\private\\\\learning.sqlite3]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_public_errors_real_cli_and_mcp[identifier-/home/private/learning.sqlite3]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_public_errors_real_cli_and_mcp[validation-C:\\\\Users\\\\private\\\\learning.sqlite3]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_public_errors_real_cli_and_mcp[validation-/home/private/learning.sqlite3]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_business_diagnostics",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_transport_system_errors[PermissionError(13, r'C:\\\\Users\\\\private\\\\db')-PERMISSION_DENIED-PermissionError]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_transport_system_errors[FileNotFoundError(2, '/home/private/db')-SOURCE_UNAVAILABLE-FileNotFoundError]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_transport_system_errors[sqlite3.OperationalError('/tmp/private/db')-DATABASE-OperationalError]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_transport_system_errors[RuntimeError('/tmp/private/data')-INTERNAL_ERROR-RuntimeError]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_stops_before_decoding_excess_frames[]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_stops_before_decoding_excess_frames[x]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_legal_frame_boundary[1]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_legal_frame_boundary[2]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_legal_frame_boundary[3]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_and_resource_boundaries[truncated]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_and_resource_boundaries[invalid]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_and_resource_boundaries[mixed]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_and_resource_boundaries[output]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_and_resource_boundaries[skippable]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_and_resource_boundaries[truncated_skip]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[True-0]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[True-1]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[True-255]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[True-256]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[True-131072]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[True-300000]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[False-0]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[False-1]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[False-255]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[False-256]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[False-131072]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_actual_025_frame_encodings[False-300000]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_every_truncation_and_corrupt_checksum",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_multiprocess_same_request_is_idempotent",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_process_death_rolls_back_transaction",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_knowledge_cap_is_disclosed_and_topic_filter_recovers",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_history_cap_disclosed_and_batch_limits_are_independent",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cursor_stale_and_malicious_query",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_restore_epoch_invalidates_search_cursor",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_progress_evidence_rechecked_next_snapshot",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_preferences_cannot_change_builtin_policy[missing]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_preferences_cannot_change_builtin_policy[empty]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_preferences_cannot_change_builtin_policy[invalid]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_preferences_cannot_change_builtin_policy[oversize]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_preferences_cannot_change_builtin_policy[override]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_preferences_cannot_change_builtin_policy[directory]",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_policy_is_versioned_and_return_values_are_detached",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_explicit_conditions_survive_policy_extraction",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_rule_tool_has_no_write_parameters",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_blank_database_and_r3_journal",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_concurrent_independent_topic_writes",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_registration_idempotency_and_backup_restore",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_streamable_http_initialization_and_tools",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_stdio_initialization_discovery_preferences_and_updates",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_missing_empty_invalid_and_reload",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_aggregate_validation_and_no_partial_data",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_missing_evidence_rejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_update_replay_conflict_and_persistence",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_mid_transaction_failure_rolls_back",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_existing_mapping_reuse_and_conflict",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_preference_size_boundary",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_unselected_rollout_is_not_imported",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_base_schema_upgrade_preserves_existing_topic",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_discovery_cutoff_is_persisted_once",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_invalid_discovery_cutoff_fails_closed",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_cache_hit_ttl_and_copy",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_source_mutations_invalidate_cached_proofs[UPDATE knowledge_items SET version=version+1 WHERE id='k']",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_source_mutations_invalidate_cached_proofs[UPDATE messages SET content='changed' WHERE id='msg']",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_source_mutations_invalidate_cached_proofs[DELETE FROM knowledge_items WHERE id='k']",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_source_mutations_invalidate_cached_proofs[DELETE FROM messages WHERE id='msg']",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_schema_tamper_fails_on_cache_hit",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_lru_capacity_and_bytes",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_notice_cursor_epoch_and_tampering",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_archive_delete_notice_and_cache_invalidation",
+          "status": "PASSED"
+        },
+        {
+          "name": "test_writer_process_invalidates_reader_cache",
+          "status": "PASSED"
+        }
+      ]
+    }
+  }
+}

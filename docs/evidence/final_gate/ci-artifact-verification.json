@@ -1,0 +1,1612 @@
+{
+  "run_id": 46156367669,
+  "head_sha": "ab15fa4abddae7467b414c7033979fceb08ca148",
+  "conclusion": "success",
+  "job_count": 13,
+  "skipped_jobs": 0,
+  "all_steps_success": true,
+  "html_url": "https://github.com/grard4/algorithm-learning-mcp/actions/runs/46156367669",
+  "artifacts": [
+    {
+      "artifact": "dependency-audit",
+      "dependencies": 62,
+      "vulnerabilities": 0
+    },
+    {
+      "artifact": "results-windows-latest-3.13",
+      "platform": "win32",
+      "python": "3.13.17",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.08556670000001532,
+          "peak_rss_bytes": 36364288,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:48.262331+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.08449080000002596,
+          "peak_rss_bytes": 36581376,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:48.587790+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092657,
+          "units": 34603008,
+          "elapsed_seconds": 0.06833990000001222,
+          "peak_rss_bytes": 104570880,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:48.907456+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.9344097000000033,
+          "peak_rss_bytes": 65077248,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:50.081367+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680162,
+          "units": 5000,
+          "elapsed_seconds": 4.582844299999977,
+          "peak_rss_bytes": 50282496,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 1.473605799999973,
+              "peak_rss_bytes": 50282496
+            },
+            {
+              "seconds": 0.7837524000000258,
+              "peak_rss_bytes": 50282496
+            },
+            {
+              "seconds": 0.776538300000027,
+              "peak_rss_bytes": 50282496
+            },
+            {
+              "seconds": 0.7700280000000248,
+              "peak_rss_bytes": 50282496
+            },
+            {
+              "seconds": 0.776460400000019,
+              "peak_rss_bytes": 50282496
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:56.475968+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 1.600399800000048,
+          "peak_rss_bytes": 68390912,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:59.437424+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.022807300000010855,
+          "peak_rss_bytes": 33730560,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:59.800030+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-windows-latest-3.12",
+      "platform": "win32",
+      "python": "3.12.10",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.09434770000001436,
+          "peak_rss_bytes": 35840000,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:51.506710+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.1156268999999952,
+          "peak_rss_bytes": 36409344,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:51.875318+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092998,
+          "units": 34603008,
+          "elapsed_seconds": 0.07706200000001218,
+          "peak_rss_bytes": 103976960,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:52.217631+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.9921185000000037,
+          "peak_rss_bytes": 64249856,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:53.470584+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680162,
+          "units": 5000,
+          "elapsed_seconds": 7.5850729000000285,
+          "peak_rss_bytes": 49491968,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 2.4267814999999757,
+              "peak_rss_bytes": 49491968
+            },
+            {
+              "seconds": 1.2865348000000267,
+              "peak_rss_bytes": 49491968
+            },
+            {
+              "seconds": 1.2963053999999943,
+              "peak_rss_bytes": 49491968
+            },
+            {
+              "seconds": 1.292565800000034,
+              "peak_rss_bytes": 49491968
+            },
+            {
+              "seconds": 1.2806188000000134,
+              "peak_rss_bytes": 49491968
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:49:03.144425+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 1.8561240999999882,
+          "peak_rss_bytes": 66568192,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:49:06.515301+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.031045600000027207,
+          "peak_rss_bytes": 33398784,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:49:06.862998+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-macos-latest-3.11",
+      "platform": "darwin",
+      "python": "3.11.9",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.09193675000000212,
+          "peak_rss_bytes": 42106880,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:27.693280+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.06468716699998822,
+          "peak_rss_bytes": 41943040,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:27.957185+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092998,
+          "units": 34603008,
+          "elapsed_seconds": 0.019349416000011388,
+          "peak_rss_bytes": 93962240,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:28.185442+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.36199775000000045,
+          "peak_rss_bytes": 90718208,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:28.749040+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680162,
+          "units": 5000,
+          "elapsed_seconds": 2.018535125000028,
+          "peak_rss_bytes": 49381376,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.4706932920000213,
+              "peak_rss_bytes": 48234496
+            },
+            {
+              "seconds": 0.2541292500000054,
+              "peak_rss_bytes": 48234496
+            },
+            {
+              "seconds": 0.3987718340000015,
+              "peak_rss_bytes": 48234496
+            },
+            {
+              "seconds": 0.4638963330000365,
+              "peak_rss_bytes": 48234496
+            },
+            {
+              "seconds": 0.4296819159999927,
+              "peak_rss_bytes": 49119232
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:31.155940+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 1.1779114580000396,
+          "peak_rss_bytes": 70352896,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:33.031298+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.02610841599999958,
+          "peak_rss_bytes": 36143104,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:33.222742+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-ubuntu-latest-3.12",
+      "platform": "linux",
+      "python": "3.12.16",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.0991879980000192,
+          "peak_rss_bytes": 40804352,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:44.718955+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.11559888400000773,
+          "peak_rss_bytes": 41029632,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:44.989897+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1091942,
+          "units": 34603008,
+          "elapsed_seconds": 0.027351089999996248,
+          "peak_rss_bytes": 80666624,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:45.206849+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.4709310820000212,
+          "peak_rss_bytes": 68124672,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:45.847120+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680163,
+          "units": 5000,
+          "elapsed_seconds": 1.9044643189999988,
+          "peak_rss_bytes": 45916160,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.5645904620000124,
+              "peak_rss_bytes": 45916160
+            },
+            {
+              "seconds": 0.3332444579999958,
+              "peak_rss_bytes": 45916160
+            },
+            {
+              "seconds": 0.3339693130000114,
+              "peak_rss_bytes": 45916160
+            },
+            {
+              "seconds": 0.33721151599999644,
+              "peak_rss_bytes": 45916160
+            },
+            {
+              "seconds": 0.3348212559999979,
+              "peak_rss_bytes": 45916160
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:48.151417+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 1.5320906789999924,
+          "peak_rss_bytes": 66514944,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:49.982399+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.02793588899999122,
+          "peak_rss_bytes": 37441536,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:50.238735+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-windows-latest-3.11",
+      "platform": "win32",
+      "python": "3.11.9",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.1469647999999779,
+          "peak_rss_bytes": 34459648,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:39.193486+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.1106853000000001,
+          "peak_rss_bytes": 34971648,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:39.608065+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1093350,
+          "units": 34603008,
+          "elapsed_seconds": 0.08118439999998373,
+          "peak_rss_bytes": 102600704,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:39.993166+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.7331113000000187,
+          "peak_rss_bytes": 63672320,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:41.026358+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680164,
+          "units": 5000,
+          "elapsed_seconds": 10.852927899999997,
+          "peak_rss_bytes": 50003968,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 4.4017023999999765,
+              "peak_rss_bytes": 50003968
+            },
+            {
+              "seconds": 1.5982261999999992,
+              "peak_rss_bytes": 50003968
+            },
+            {
+              "seconds": 1.638580300000001,
+              "peak_rss_bytes": 50003968
+            },
+            {
+              "seconds": 1.6137992000000168,
+              "peak_rss_bytes": 50003968
+            },
+            {
+              "seconds": 1.5982625999999982,
+              "peak_rss_bytes": 50003968
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:56.837497+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 2.063286299999959,
+          "peak_rss_bytes": 66023424,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:49:00.599412+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.03177210000001196,
+          "peak_rss_bytes": 32231424,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:49:00.981928+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-ubuntu-latest-3.11",
+      "platform": "linux",
+      "python": "3.11.18",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.0460567469999944,
+          "peak_rss_bytes": 39976960,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:07.693517+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.052992236999998,
+          "peak_rss_bytes": 40484864,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:07.838997+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092646,
+          "units": 34603008,
+          "elapsed_seconds": 0.018193294999996112,
+          "peak_rss_bytes": 79953920,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:07.995244+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.2948621700000018,
+          "peak_rss_bytes": 67342336,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:08.406887+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680164,
+          "units": 5000,
+          "elapsed_seconds": 0.9561484130000011,
+          "peak_rss_bytes": 45031424,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.30147958300000255,
+              "peak_rss_bytes": 45031424
+            },
+            {
+              "seconds": 0.16067037599999878,
+              "peak_rss_bytes": 45031424
+            },
+            {
+              "seconds": 0.16080061299999926,
+              "peak_rss_bytes": 45031424
+            },
+            {
+              "seconds": 0.16917896700000057,
+              "peak_rss_bytes": 45031424
+            },
+            {
+              "seconds": 0.16357507600000076,
+              "peak_rss_bytes": 45031424
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:09.589712+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 0.8281644409999984,
+          "peak_rss_bytes": 66879488,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:10.647144+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.012933596999999963,
+          "peak_rss_bytes": 36765696,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:10.789410+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-ubuntu-latest-3.13",
+      "platform": "linux",
+      "python": "3.13.18",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.0824997240000016,
+          "peak_rss_bytes": 40620032,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:22.014295+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.07947576499999798,
+          "peak_rss_bytes": 40775680,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:22.277548+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092316,
+          "units": 34603008,
+          "elapsed_seconds": 0.02147756399999423,
+          "peak_rss_bytes": 79097856,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:22.495358+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.562230301999989,
+          "peak_rss_bytes": 67981312,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:23.195567+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680164,
+          "units": 5000,
+          "elapsed_seconds": 1.3199708970000046,
+          "peak_rss_bytes": 45821952,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.4571231609999984,
+              "peak_rss_bytes": 45821952
+            },
+            {
+              "seconds": 0.21407079499999782,
+              "peak_rss_bytes": 45821952
+            },
+            {
+              "seconds": 0.21456538799999691,
+              "peak_rss_bytes": 45821952
+            },
+            {
+              "seconds": 0.2156500349999959,
+              "peak_rss_bytes": 45821952
+            },
+            {
+              "seconds": 0.2180835289999976,
+              "peak_rss_bytes": 45821952
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:24.804052+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 1.190066330999997,
+          "peak_rss_bytes": 66781184,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:26.260260+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.023172085000013,
+          "peak_rss_bytes": 37376000,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:26.476431+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-macos-latest-3.14",
+      "platform": "darwin",
+      "python": "3.14.10",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.043417208000008145,
+          "peak_rss_bytes": 44236800,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:08.500010+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.05223866599999383,
+          "peak_rss_bytes": 44646400,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:08.663015+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092998,
+          "units": 34603008,
+          "elapsed_seconds": 0.007210291999996343,
+          "peak_rss_bytes": 116768768,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:08.796313+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.3608420829999943,
+          "peak_rss_bytes": 89800704,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:09.273674+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680162,
+          "units": 5000,
+          "elapsed_seconds": 1.2125759580000022,
+          "peak_rss_bytes": 52969472,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.36790166600000873,
+              "peak_rss_bytes": 52969472
+            },
+            {
+              "seconds": 0.20881758399998773,
+              "peak_rss_bytes": 52969472
+            },
+            {
+              "seconds": 0.20937345900000537,
+              "peak_rss_bytes": 52969472
+            },
+            {
+              "seconds": 0.21392441599999756,
+              "peak_rss_bytes": 52969472
+            },
+            {
+              "seconds": 0.21144487499999798,
+              "peak_rss_bytes": 52969472
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:10.815529+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 0.8892071249999987,
+          "peak_rss_bytes": 77709312,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:12.011267+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.02449945800000819,
+          "peak_rss_bytes": 40796160,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:12.195626+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-windows-latest-3.14",
+      "platform": "win32",
+      "python": "3.14.10",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.0722069999999917,
+          "peak_rss_bytes": 38699008,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:29.677778+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.08516149999999811,
+          "peak_rss_bytes": 38830080,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:30.026039+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1091590,
+          "units": 34603008,
+          "elapsed_seconds": 0.07177139999998872,
+          "peak_rss_bytes": 106151936,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:30.668955+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.861142899999976,
+          "peak_rss_bytes": 66846720,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:32.650997+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680164,
+          "units": 5000,
+          "elapsed_seconds": 4.381894399999993,
+          "peak_rss_bytes": 53297152,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 1.4333527999999944,
+              "peak_rss_bytes": 53297152
+            },
+            {
+              "seconds": 0.7393277000000182,
+              "peak_rss_bytes": 53297152
+            },
+            {
+              "seconds": 0.7378571000000136,
+              "peak_rss_bytes": 53297152
+            },
+            {
+              "seconds": 0.7323381999999867,
+              "peak_rss_bytes": 53297152
+            },
+            {
+              "seconds": 0.7363881999999933,
+              "peak_rss_bytes": 53297152
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:38.824310+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 1.4751847999999939,
+          "peak_rss_bytes": 74346496,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:41.478242+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.024742099999997436,
+          "peak_rss_bytes": 35995648,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:41.795662+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-macos-latest-3.12",
+      "platform": "darwin",
+      "python": "3.12.10",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.08753450000000385,
+          "peak_rss_bytes": 39878656,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:09.097706+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.11993358300000523,
+          "peak_rss_bytes": 42156032,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:09.487524+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092294,
+          "units": 34603008,
+          "elapsed_seconds": 0.020071124999986978,
+          "peak_rss_bytes": 112263168,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:09.798101+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.6131814169999927,
+          "peak_rss_bytes": 90210304,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:10.609455+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680162,
+          "units": 5000,
+          "elapsed_seconds": 2.740979999999979,
+          "peak_rss_bytes": 51249152,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.7961272500000405,
+              "peak_rss_bytes": 49037312
+            },
+            {
+              "seconds": 0.47685820799995327,
+              "peak_rss_bytes": 49741824
+            },
+            {
+              "seconds": 0.5081487079999647,
+              "peak_rss_bytes": 50266112
+            },
+            {
+              "seconds": 0.4249056669999618,
+              "peak_rss_bytes": 51249152
+            },
+            {
+              "seconds": 0.5308827079999787,
+              "peak_rss_bytes": 51249152
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:14.113183+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 2.0396623749999776,
+          "peak_rss_bytes": 71827456,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:16.847366+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.03319316700003583,
+          "peak_rss_bytes": 36896768,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:48:17.186708+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-macos-latest-3.13",
+      "platform": "darwin",
+      "python": "3.13.17",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.04123466600003667,
+          "peak_rss_bytes": 42090496,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:46:58.026007+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.04954716700001427,
+          "peak_rss_bytes": 42516480,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:46:58.168324+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092294,
+          "units": 34603008,
+          "elapsed_seconds": 0.0071142079999617636,
+          "peak_rss_bytes": 114819072,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:46:58.284793+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.6388898339999969,
+          "peak_rss_bytes": 87818240,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:46:59.029574+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680162,
+          "units": 5000,
+          "elapsed_seconds": 1.09718112500002,
+          "peak_rss_bytes": 52822016,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.33172608300003503,
+              "peak_rss_bytes": 49971200
+            },
+            {
+              "seconds": 0.19105162500000006,
+              "peak_rss_bytes": 49971200
+            },
+            {
+              "seconds": 0.19117708299995684,
+              "peak_rss_bytes": 52592640
+            },
+            {
+              "seconds": 0.19051645900003678,
+              "peak_rss_bytes": 52592640
+            },
+            {
+              "seconds": 0.19171000000005733,
+              "peak_rss_bytes": 52592640
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:00.438754+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 0.7712573339999835,
+          "peak_rss_bytes": 71696384,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:01.472550+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.024434124999970663,
+          "peak_rss_bytes": 38797312,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:01.620856+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    },
+    {
+      "artifact": "results-ubuntu-latest-3.14",
+      "platform": "linux",
+      "python": "3.14.10",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "critical_cases_executed": true,
+      "resource_cases": 17,
+      "upgrade_from_actual_v021": true,
+      "resources": [
+        {
+          "case": "empty_frames",
+          "input_bytes": 1800000,
+          "units": 200000,
+          "elapsed_seconds": 0.07452336599999398,
+          "peak_rss_bytes": 42577920,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:27.598680+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "small_frames",
+          "input_bytes": 2000000,
+          "units": 200000,
+          "elapsed_seconds": 0.07747944399999085,
+          "peak_rss_bytes": 42762240,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:27.831657+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_output",
+          "input_bytes": 1092646,
+          "units": 34603008,
+          "elapsed_seconds": 0.022527955000001043,
+          "peak_rss_bytes": 80912384,
+          "status": "TOO_LARGE",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:28.026644+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "large_sync",
+          "input_bytes": 15070557,
+          "units": 1500,
+          "elapsed_seconds": 0.6491608559999946,
+          "peak_rss_bytes": 69468160,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:28.824983+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "discovery",
+          "input_bytes": 680163,
+          "units": 5000,
+          "elapsed_seconds": 1.1724301290000056,
+          "peak_rss_bytes": 47943680,
+          "status": "accepted",
+          "repeated_scans": [
+            {
+              "seconds": 0.35614162200000976,
+              "peak_rss_bytes": 47943680
+            },
+            {
+              "seconds": 0.21312296099999628,
+              "peak_rss_bytes": 47943680
+            },
+            {
+              "seconds": 0.2016886029999938,
+              "peak_rss_bytes": 47943680
+            },
+            {
+              "seconds": 0.19998456499999406,
+              "peak_rss_bytes": 47943680
+            },
+            {
+              "seconds": 0.20102005899998687,
+              "peak_rss_bytes": 47943680
+            }
+          ],
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:30.291331+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "history",
+          "input_bytes": 3105000,
+          "units": 5000,
+          "elapsed_seconds": 1.2679515230000078,
+          "peak_rss_bytes": 72630272,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:31.835104+00:00",
+          "temporary_directory_removed": true
+        },
+        {
+          "case": "redaction_noise",
+          "input_bytes": 500000,
+          "units": 500000,
+          "elapsed_seconds": 0.021912581999998793,
+          "peak_rss_bytes": 39067648,
+          "status": "accepted",
+          "repeated_scans": null,
+          "integrity": "ok",
+          "foreign_key_errors": 0,
+          "pending_files": 0,
+          "measured_at": "2026-11-28T14:47:32.103253+00:00",
+          "temporary_directory_removed": true
+        }
+      ]
+    }
+  ]
+}
