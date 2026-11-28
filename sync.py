@@ -367,7 +367,7 @@ def main():
             result=run(kb,Path(a.home),a.discover,a.initial)
             log=kb.path.parent/'sync.jsonl'
             with log.open('a',encoding='utf-8') as f: f.write(dump({'time':now(),'results':result})+'\n')
-            if not a.watch: print(dump(result))
+            if not a.watch: print(json.dumps(result,ensure_ascii=True,sort_keys=True))
         except Exception as e:
             with (kb.path.parent/'sync.jsonl').open('a',encoding='utf-8') as f: f.write(dump({'time':now(),**error_response(e)})+'\n')
             if not a.watch: return 1
@@ -377,4 +377,4 @@ if __name__=='__main__':
     import sys
     try: sys.exit(main())
     except Exception as exc:
-        print(dump(error_response(exc))); sys.exit(1)
+        print(json.dumps(error_response(exc),ensure_ascii=True,sort_keys=True)); sys.exit(1)

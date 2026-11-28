@@ -1,6 +1,8 @@
 """Discovery failure must block unknown sources, not registered sync."""
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
@@ -67,3 +69,18 @@ def test_native_snapshot_rename_hardlink_and_concurrent_initializers(tmp_path):
     for b in boundaries:
         assert not b.allows(renamed, renamed.stat())
         assert not b.allows(alias, alias.stat())
+
+
+def test_worker_error_json_survives_ascii_stdout(tmp_path):
+    home=tmp_path/'home'
+    (home/'sessions').mkdir(parents=True)
+    kb=KB(tmp_path/'worker.sqlite3')
+    kb.register('Gate','','known','Gate')
+    (home/'sessions'/'rollout-known.jsonl').write_bytes(b'{incomplete')
+    env={**os.environ,'ALGORITHM_KB':str(kb.path),'PYTHONIOENCODING':'ascii'}
+    result=subprocess.run([sys.executable,str(Path(sync.__file__)),'--home',str(home)],
+        env=env,capture_output=True,timeout=30)
+    assert result.returncode==0,result.stderr
+    data=json.loads(result.stdout)
+    assert any(r.get('error',{}).get('code')=='INCOMPLETE_LOG' for r in data)
+    assert not kb.rows('SELECT * FROM messages')
