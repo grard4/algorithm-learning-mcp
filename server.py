@@ -134,9 +134,12 @@ def get_concept_changes(cursor: str|None=None, limit: int=10) -> dict:
 
 @tool
 
-def get_learning_preferences() -> dict:
-    """Read editable preferences, not built-in course rules; missing files use defaults."""
-    return read_preferences()
+def get_learning_preferences(requested_language: str | None = None, confirmed_language: str | None = None,
+                             comment_language: str | None = None) -> dict:
+    """Resolve course output: explicit request, applicable confirmed course/handoff, saved preference, then zh-Hans. Tags only. comment_language is an explicit exception. Read-only; does not save requests."""
+    from course_language import resolve
+    prefs = read_preferences()
+    return {**prefs, "course_output": resolve(prefs, requested_language, confirmed_language, comment_language)}
 
 @tool
 def get_course_rules() -> dict:

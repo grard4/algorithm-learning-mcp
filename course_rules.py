@@ -5,10 +5,10 @@ Release maintainers can only revise it through a reviewed code change.
 """
 from hashlib import sha256
 
-RULES_VERSION = "3"
+RULES_VERSION = "4"
 RULES = (
-    ('course-continuity', '授课语言与续课', r"""本机算法课程统一使用简体中文，标题、讲解、推导、证明、练习、总结和源码注释均用简体中文；保留编程语言关键字、标准库和标识符。GPT 切换、重启或新聊天续课时，沿用已确认的目标、技术决策、代码风格、章节结构、授课深度、排版、进度和限制；先核对本专题摘要、短交接和必要的代表样例，不重复已完成内容，不从测试聊天继承语言或权限。关键状态无法恢复时再提出具体问题；重大架构或流程变更先说明影响并取得授权。"""),
-    ('section-3', '语言与实现风格', r"""新代码尽量采用简短、可读的竞赛命名，如 n、ans、cnt、dfs；避免冗长组合及不必要复杂结构。含义不明显的变量、函数、数组、状态和参数在代码附近用中文解释，讲解必须对应实际标识符和操作；不靠长命名替代解释。默认 C++17、完整简洁、直接清晰。"""),
+    ('course-continuity', '授课语言与续课', r"""授课语言按用户当次明确要求（英文或其他语言）、适用的已确认偏好、默认简体中文依次选择；标题、推导、证明、练习和总结均用选定语言。源码注释同语言，除非用户另有明确要求；跨专题继承全局偏好，单课要求不扩展到其他专题。语言选择不能覆盖安全、完整性或课程结构规则；保留编程语言关键字、标准库和标识符。GPT 切换、重启或新聊天续课时，沿用已确认的目标、技术决策、代码风格、章节结构、授课深度、排版、进度和限制；先核对本专题摘要、短交接和必要的代表样例，不重复已完成内容，不从测试聊天继承语言或权限。关键状态无法恢复时再提出具体问题；重大架构或流程变更先说明影响并取得授权。"""),
+    ('section-3', '语言与实现风格', r"""新代码尽量采用简短、可读的竞赛命名，如 n、ans、cnt、dfs；避免冗长组合及不必要复杂结构。含义不明显的变量、函数、数组、状态和参数在代码附近按对应的讲解或注释语言解释，讲解必须对应实际标识符和操作；不靠长命名替代解释。默认 C++17、完整简洁、直接清晰。"""),
     ('section-4', '自然写作与加粗', r"""按任务、场景、读者、用途及实际语言水平调整语气和结构。自然、准确、流畅、具体，句式长短自然变化；减少模板、套话、空泛或重复总结、生硬连接、排比、过度工整对称、刻意形式完整、过多小标题、过度正式和不必要的复杂／炫技表达。列表、分段与总结以帮助理解为准；不为篇幅反复解释。
 
 结合用户真实提供的背景、经历和观点，不编造事实、数据或个人经历，不把历史计划当成果；信息不足时使用合理通用表达或标出待补充。润色保留原意、个人语气和习惯。日常交流简洁直接；学术写作严谨、有据、术语准确；英语作文／演讲自然易懂、便于朗读，未提供英语水平时不擅定等级；个人材料突出真实细节和思考，不刻意煽情；技术表达清楚且严谨。
@@ -50,7 +50,7 @@ RULES = (
 COURSE_RULES_TEXT = "\n\n".join(f"## {title}\n\n{body}" for _, title, body in RULES)
 COURSE_RULES_SHA256 = sha256(COURSE_RULES_TEXT.encode("utf-8")).hexdigest()
 COURSE_INSTRUCTIONS = (
-    "For course planning, teaching, exercises, or progress policy, read get_learning_preferences. "
+    "For course planning, teaching, exercises, or progress policy, read get_learning_preferences. Use its course_output for all teaching prose and new comments. Pass explicit language requests as language tags; for legacy prose or a scoped handoff pass only a confirmed applicable language, never infer it from the prompt language. These inputs are not permission to change any other policy. "
     "Use shared context only as needed; do not infer mastery without evidence.\n\n"
     "Discover tools by name first; inspect one required schema at a time, never dump a catalog. "
     "Reuse rules already present in context. For routine continuation use this topic's compact "

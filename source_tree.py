@@ -21,6 +21,12 @@ def identity(s):
     return digest([s.st_dev, s.st_ino])
 
 
+def generation(s):
+    # Only compare immutable metadata within one scan. Never use mtime/ctime
+    # (ordinary appends must remain valid), or change existing snapshot hashes.
+    return getattr(s, 'st_gen', None), getattr(s, 'st_birthtime_ns', None)
+
+
 def ordinary(s, directory):
     if os.name == 'nt':
         attrs = getattr(s, 'st_file_attributes', None)
@@ -83,6 +89,7 @@ class SourceTree(list):
         self.anchor = (self.home if os.name == 'nt' else
                        self.home.parent.resolve(strict=True) / self.home.name)
         self.dirs = {}
+        self.generations = {}
         self.files = {}
         self.roots = {}
         with self.chain(()) as (base, parent):
@@ -101,6 +108,7 @@ class SourceTree(list):
                 if not ordinary(s, True):
                     raise denied()
                 self.roots[name] = self.dirs[(name,)] = identity(s)
+                self.generations[(name,)] = generation(s)
                 self.walk((name,))
         self.sort(key=lambda p: (p.name.casefold(), str(p).casefold()))
         self.validate_roots()
@@ -122,12 +130,15 @@ class SourceTree(list):
                 base = base / name
                 fd, s = stack.enter_context(opened(base, fd, True))
             home_id = identity(s)
-            if self.dirs.setdefault((), home_id) != home_id:
+            if (self.dirs.setdefault((), home_id) != home_id or
+                    self.generations.setdefault((), generation(s)) != generation(s)):
                 raise denied()
             for i, name in enumerate(parts, 1):
                 component(name)
                 base = base / name
-                fd, _ = stack.enter_context(opened(base, fd, True, self.dirs[parts[:i]]))
+                fd, current = stack.enter_context(opened(base, fd, True, self.dirs[parts[:i]]))
+                if generation(current) != self.generations[parts[:i]]:
+                    raise denied()
             yield base, fd
 
     def validate_roots(self):
@@ -139,7 +150,8 @@ class SourceTree(list):
                     if expected is None:
                         continue
                     raise denied()
-                if not ordinary(s, True) or identity(s) != expected:
+                if (not ordinary(s, True) or identity(s) != expected or
+                        generation(s) != self.generations[(name,)]):
                     raise denied()
 
     def walk(self, root):
@@ -156,6 +168,7 @@ class SourceTree(list):
                             if len(self.dirs) >= MAX_FILES:
                                 raise KBError('TOO_LARGE', '发现目录清单超过预算')
                             self.dirs[child] = identity(s)
+                            self.generations[child] = generation(s)
                             pending.append(child)
                         elif ordinary(s, False) and fnmatch.fnmatchcase(name, 'rollout-*.jsonl*'):
                             p = self.home.joinpath(*parts, name)
@@ -184,7 +197,8 @@ class SourceTree(list):
             raise denied()
         with self.chain(parts[:-1]) as (base, parent):
             current = self.inspect(base, parent, parts[-1])
-            if not ordinary(current, False) or identity(current) != identity(expected):
+            if (not ordinary(current, False) or identity(current) != identity(expected) or
+                    generation(current) != generation(expected)):
                 raise denied()
             return current
 
@@ -193,7 +207,9 @@ class SourceTree(list):
         parts = self.parts(path)
         expected = self.check(path)
         with self.chain(parts[:-1]) as (base, parent):
-            with opened(base / parts[-1], parent, False, identity(expected)) as (fd, _):
+            with opened(base / parts[-1], parent, False, identity(expected)) as (fd, current):
+                if generation(current) != generation(expected):
+                    raise denied()
                 with os.fdopen(fd, 'rb', closefd=False) as stream:
                     yield stream
                     self.check(path)

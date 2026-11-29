@@ -1,5 +1,9 @@
 # Learning preferences
 
+<!-- course-language: zh-Hans -->
+
+The optional marker above stores a confirmed personal default across topics and restarts. Use a language tag such as en or ja. To request a persistent exception for comments, add a separate `comment-language` marker with the same syntax. Old free-form preferences are still read verbatim.
+
 Edit this file in your own installation. It is read on demand through the
 `get_learning_preferences` MCP tool and freshly read on every call.
 Keep private preferences out of shared/public repositories. Fixed course rules
@@ -16,7 +20,7 @@ are shipped in code and delivered separately; do not copy them into this file.
 
 ## Code
 - Language/version: C++17
-- Comment language: Simplified Chinese, consistent with the built-in course rules
+- Comment language: same as the selected teaching language unless explicitly specified
 
 ## Practice and review
 - Describe preferred difficulty, hint policy, review cadence, and progress-recording preferences.

@@ -1,5 +1,7 @@
 # Algorithm Learning MCP
 
+This development branch uses policy version `4`: Simplified Chinese is the fallback, and explicit requests or confirmed preferences select the course language. The published v0.2.3 tag below still uses version 3.
+
 Release **v0.2.3** ships Chinese course instruction and comments, GPT course handoff rules, and F-01 discovery hardening. Trusted local single-user use only. No database migration; legacy discovery snapshots require manual verification before automatic discovery resumes. Existing registered courses can still sync from verified directories. See the [release notes](docs/V0_2_3_RELEASE.md).
 
 [简体中文（默认）](README.md) | English
@@ -16,7 +18,7 @@ A model-independent MCP server for algorithm and programming-contest learning. O
 - Layered context reads (manifest, current topic, relevant search, targeted history) and versioned deltas.
 - Evidence-backed, idempotent learning updates with optimistic version checks and audit history.
 - Incremental import of Codex rollout files as an optional Codex-specific adapter; it is disabled unless explicitly invoked. Other agents use the standard registration and update tools. See [sync and discovery limits](docs/SYNC_AND_DISCOVERY.md).
-- Built-in course rules, version `3`, delivered at initialization, separately from user-editable preferences read on demand.
+- Built-in course rules on this branch, version `4`, delivered at initialization, separately from user-editable preferences read on demand.
 - SQLite backup/restore/verification commands.
 - Standard MCP tools over stdio and Streamable HTTP; no model provider is required by the server.
 

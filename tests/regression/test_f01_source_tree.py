@@ -32,14 +32,17 @@ def test_root_link_denied(layout, tmp_path, name):
     base = layout/name
     base.rmdir()
     link(base, tmp_path, True)
+    if os.name == 'nt':
+        assert base.lstat().st_reparse_tag == 0xA000000C  # native symlink, not a junction
     with pytest.raises((KBError, OSError)):
         SourceTree(layout)
 
 
 @pytest.mark.skipif(os.name != 'nt', reason='Windows junction')
-def test_T03_native_junction(layout, tmp_path):
+@pytest.mark.parametrize('name', ROOTS)
+def test_T03_native_junction(layout, tmp_path, name):
     import _winapi
-    base = layout/'archived_sessions'
+    base = layout/name
     base.rmdir()
     _winapi.CreateJunction(str(tmp_path), str(base))
     try:
@@ -107,6 +110,40 @@ def test_read_rejects_stale_scan_ticket(layout, parent):
     path.touch()
     with pytest.raises((KBError, OSError)):
         sync.read_bytes(path, tree)
+
+
+def test_reader_revalidates_after_successful_first_check(layout, tmp_path, monkeypatch):
+    """A real directory identity changes after the precheck releases its handles."""
+    folder = layout/'sessions'/'unit'
+    folder.mkdir()
+    path = folder/'rollout-fixture.jsonl'
+    path.touch()
+    tree = SourceTree(layout)
+    original = tree.check
+    checks = []
+    replacement = tmp_path/'new-directory'
+    replacement.mkdir()
+    (replacement/path.name).write_bytes(b'synthetic fixture')
+
+    def checkpoint(p):
+        observed = original(p)
+        checks.append(observed)
+        folder.rename(tmp_path/'original-directory')
+        replacement.rename(folder)
+        return observed
+
+    monkeypatch.setattr(tree, 'check', checkpoint)
+    entered = False
+    with pytest.raises((KBError, OSError)):
+        with tree.reader(path):
+            entered = True
+    assert len(checks) == 1 and not entered
+    # The ticket works again once the original directory is restored.
+    folder.rename(replacement)
+    (tmp_path/'original-directory').rename(folder)
+    monkeypatch.setattr(tree, 'check', original)
+    with tree.reader(path) as stream:
+        assert stream.read() == b''
 
 
 @pytest.mark.parametrize('name', ROOTS, ids=['T15-T18-sessions', 'T15-T18-archive'])
