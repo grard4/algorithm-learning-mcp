@@ -345,7 +345,7 @@ def search(cx,query='',topic_id=None,limit=None,related_to=None,since_version=No
 
    else:groups=page
 
-  result={'groups':groups} if batch else {'items':groups}
+  result: dict[str, object] = {'groups':groups} if batch else {'items':groups}
 
   token=None
 

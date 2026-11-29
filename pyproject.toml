@@ -3,14 +3,13 @@ target-version = "py311"
 extend-exclude = ["docs/evidence", ".release-audit"]
 
 [tool.ruff.lint]
-select = ["E9", "F", "B006", "B008", "B012", "B014", "B015", "B016", "B018", "B020", "B023"]
+select = ["E9", "E72", "F", "B006", "B008", "B011", "B012", "B014", "B015", "B016", "B018", "B019", "B020", "B023", "B025", "B033", "B034"]
 
 [tool.mypy]
 python_version = "3.11"
 platform = "linux"
-files = ["source_tree.py", "discovery.py", "discovery_snapshot.py", "input_limits.py", "zstd_frames.py", "sync.py", "course_language.py", "kb.py", "server.py"]
+files = ["*.py"]
 check_untyped_defs = true
-follow_imports = "silent"
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]

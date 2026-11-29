@@ -39,7 +39,7 @@ def search(c, concepts, limit=2, topic_ids=None, cursor=None, known_versions=Non
         core.need(isinstance(raw_cursor,str) and bool(raw_cursor),'INVALID_CURSOR')
         versions=envelope.get('held');versions_valid(versions)
     raw=core.query(c,concepts,limit=limit,topic_ids=topic_ids,cursor=raw_cursor,detail='compact')
-    groups=[];sources=[];source_lookup={};has_more=False
+    groups=[];sources: list[dict[str, str | None]]=[];source_lookup={};has_more=False
     for g in raw['groups']:
         if g['status']!='indexed':
             out={k:g[k] for k in ('query','status','concept_ids')}

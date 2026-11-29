@@ -127,12 +127,13 @@ def project(c, concept):
     removed = [x['target_seq'] for x in events if x['kind'] == 'retract']
     need(len(removed)==len(set(removed)), 'INVALID_RETRACTION')
     links = [inspect_link(c, x) for x in events if x['kind'] == 'link' and x['seq'] not in removed]
-    duplicates = {}
-    for item in links:
-        duplicates.setdefault(item['knowledge_id'], []).append(item)
+    duplicates: dict[str, list[int]] = {}
+    for index, item in enumerate(links):
+        duplicates.setdefault(item['knowledge_id'], []).append(index)
     for group in duplicates.values():
         if len(group) > 1:
-            for item in group:
+            for index in group:
+                item = links[index]
                 item['issues'].append('MULTIPLE_ACTIVE_LINKS_REVIEW');item['reusable'] = False
     # Assertions/scopes are intentionally NOT projected into learning state in
     # the link-only milestone, including user reports or teacher conclusions.

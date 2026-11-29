@@ -1,26 +1,25 @@
-# 开发检查和发布签名
+# 开发检查与发布
 
-安装 `requirements-dev.txt` 和 `requirements-quality.txt`。执行 `python -m ruff check .` 和 `python -m mypy`。Ruff 检查维护中的源码、脚本和测试，规则见 `pyproject.toml`。历史证据和本地审计产物独立保存。项目保留原格式。mypy 使用 Python 3.11、Linux 平台类型模型，检查列出的九个模块的函数体，要求 Zstd 解析器完整标注。其他导入保留类型推导，其自身诊断留待下一阶段扩面。mypy 可直接复用本项目的 Python 依赖环境和库提供的类型声明。
+使用 `requirements-dev.txt` 和 `requirements-quality.txt` 安装测试依赖。执行 `python -m ruff check .`、`python -m mypy`、`python -m pytest --cov=. --cov-report=json`、`python scripts/check_branch_coverage.py coverage.json`。mypy 在 Python 3.11/Linux 类型模型下检查全部顶层模块，Zstd 强制函数签名，第三方 JSON Schema 使用版本固定的 stub。Ruff 规则见 `pyproject.toml`。项目沿用原格式。覆盖率从仓库根运行，脚本核对生产文件清单、分支分项之和和 69% 下限。CI 为 12 个平台与版本组合分别上传 JUnit 与覆盖率。
 
-运行 `python -m pytest --cov=. --cov-report=json --cov-report=xml`，随后执行 `python scripts/check_branch_coverage.py coverage.json`。基于现有生产模块统计口径，分支命中数除以分支总数须达到 69%。`.coveragerc` 沿用对测试、工具脚本、旧服务器和本地环境的排除。CI 的每个平台分别验收，上传 JSON、XML 和 JUnit。逐步补齐低覆盖的事务失败及系统异常路径后，按最低平台实测值提高门槛。
+## 维护者设置
 
-## SSH 签名
+| GitHub 设置位置 | 具体配置及核验 |
+| --- | --- |
+| Settings → Rules → Rulesets | 对 `main`、发布用维护分支启用 Active 分支规则。要求 PR、独立审批、关键文件的 code owner 审查、最新提交获批、禁止强推与删除。将 `static`、`dependencies` 及 12 个 `test` 检查设为 required，指定 GitHub Actions 应用。分别检查普通贡献者和管理员的 bypass 列表 |
+| Settings → Rules → Rulesets → Tag | 对 `v*` 启用创建、更新和删除限制。分离创建规则和不可移动规则，仅授权的发布身份可创建，更新和删除规则的绕过名单留空。用隔离仓库验证重指向和删除均被拒绝 |
+| Settings → Environments | 创建 `release-verification` 和 `release-publish`，指定独立审核人、防止自审，禁止管理员绕过。发布环境仅允许受保护 `main`。配置完成后从部署记录核验审批人、运行 ID 和批准的对象 |
+| Settings → Collaborators / GitHub Apps | 审计拥有 Contents 写及管理员权限的身份、PAT、应用和部署密钥。将实际写权限收敛到受控发布身份，开发者通过 fork/PR 工作。管理员属于外部信任边界。用隔离仓库验证开发者通过 API 和 UI 创建 Release 的请求均被拒绝 |
+| Settings → Actions | 默认 token 为只读。仅 `release-publish` 环境持有 `RELEASE_PUBLISH_TOKEN`，使用限仓库的短期发布凭据，核对写操作日志与批准的 run |
 
-发布者控制私钥。仓库维护者通过独立渠道核对发布者身份以及 `ssh-keygen -lf signing.pub` 的 SHA256 指纹，再把公钥作为 signing key 登记到相应 GitHub 账户。GitHub 使用账户登记的签名公钥验证提交和标签。项目发布验证另外使用受保护环境中的公钥名单。GPG 也支持签名，SSH 方案可用 Git 与 OpenSSH 直接验证。
+正式维护者独立核对 SSH 公钥归属、`ssh-keygen -lf signing.pub` 指纹并留存审核记录。私钥由维护者控制，GitHub 账户登记 signing key。维护者可设置仓库本地 `gpg.format=ssh`、`user.signingkey`、`commit.gpgsign=true`、`tag.gpgSign=true`。未来发布提交和 annotated tag 分别签名。轮换时核对新指纹、记录启用时间并撤销旧授权。泄露时冻结发布并审计签署对象。
 
-签名者自行在目标仓库执行以下配置，将 `PATH_TO_SIGNING_PUBLIC_KEY` 指向自己确认的公钥，私钥由本人的 SSH agent 管理。后续发布候选提交和所有正式版本标签均须签名。
+验证环境保存 `RELEASE_PRINCIPAL`、`RELEASE_KEY_FINGERPRINT`、`RELEASE_ALLOWED_SIGNERS`。名单仅容一行 `principal namespaces="git" ssh-ed25519 BASE64`。根据独立批准记录设置 `APPROVED_RELEASE_COMMIT` 和 `APPROVED_TAG_OBJECT` 为完整对象 SHA。公共信任信息及 SHA 的授权依赖受控环境、审核人和仓库管理员。
+
+从受保护的 `main` 使用 Actions 手动选择 `release_tag`，运行的 SHA 必须等于已批准提交。资格作业在质量矩阵通过后核对标签、签名和提交并上传 `release-receipt`。发布作业在第二个环境获批后核对实时标签对象、各作业结论和收据，再以收据作为 Release 附件。版本标签的普通推送只参与资格检查。发布前对象复查到 API 操作之间的时间窗口依赖远端不可移动标签规则。
+
+第三方离线核对命令如下。
 
 ```sh
-git config --local gpg.format ssh
-git config --local user.signingkey PATH_TO_SIGNING_PUBLIC_KEY
-git config --local commit.gpgsign true
-git config --local tag.gpgSign true
-git config --local gpg.ssh.allowedSignersFile PATH_TO_TRUSTED_ALLOWED_SIGNERS
-git verify-commit APPROVED_COMMIT
-git tag -s VERSION APPROVED_COMMIT -m VERSION
-python scripts/verify_release.py VERSION APPROVED_COMMIT PATH_TO_TRUSTED_ALLOWED_SIGNERS
+python scripts/verify_release.py VERSION COMMIT ALLOWED_SIGNERS PRINCIPAL SHA256_FINGERPRINT TAG_OBJECT
 ```
-
-未来启用发布前，维护者须将经过审核的验证器置于受保护默认分支，限制 `v*` 标签创建和修改，限制 Release 写权限，并给 `release-verification` 环境配置审核人。环境变量 `RELEASE_ALLOWED_SIGNERS` 每行采用 OpenSSH allowed_signers 格式，例如 `maintainer namespaces="git" ssh-ed25519 PUBLIC_KEY`。`APPROVED_RELEASE_COMMIT` 必须是独立审核的完整提交 SHA。验证器核对标签类型、内部名称、直接目标、标签和提交的 SSH 签名。未来发布作业须依赖 `release-eligibility` 成功才取得写权限。当前工作流只读，管理员通过界面或 API 发布仍受仓库外权限管理约束。
-
-轮换时先通过独立渠道核对新指纹，登记新公钥并记录启用时间，再从活动名单删除旧公钥。泄露时立即冻结发布，撤销密钥和发布凭据，核对最后可信提交并重新授权。把历史公钥、信任有效期、签名对象 SHA 和核验记录保存在独立只读位置，供第三方离线复查。

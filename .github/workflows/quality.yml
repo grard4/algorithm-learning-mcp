@@ -1,5 +1,12 @@
 name: Isolated quality checks
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Approved release version (empty runs quality checks only)
+        required: false
 permissions:
   contents: read
 jobs:
@@ -93,23 +100,67 @@ jobs:
           name: dependency-audit
           path: dependency-audit.json
   release-eligibility:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.release_tag != '')
     needs: [static, test, dependencies]
     runs-on: ubuntu-latest
     environment: release-verification
+    outputs:
+      commit: ${{ steps.verify.outputs.commit }}
+      tag_oid: ${{ steps.verify.outputs.tag_oid }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.repository.default_branch }}
           fetch-depth: 0
           persist-credentials: false
       - name: Verify approved commit and tag using protected public trust data
+        id: verify
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
           APPROVED: ${{ vars.APPROVED_RELEASE_COMMIT }}
+          OID: ${{ vars.APPROVED_TAG_OBJECT }}
+          PRINCIPAL: ${{ vars.RELEASE_PRINCIPAL }}
+          FINGERPRINT: ${{ vars.RELEASE_KEY_FINGERPRINT }}
           SIGNERS: ${{ vars.RELEASE_ALLOWED_SIGNERS }}
         run: |
           set -eu
           test -n "$SIGNERS"
+          test "$APPROVED" = "$GITHUB_SHA"
           printf '%s\n' "$SIGNERS" > "$RUNNER_TEMP/release-signers"
-          python scripts/verify_release.py "$TAG" "$APPROVED" "$RUNNER_TEMP/release-signers"
+          python scripts/verify_release.py "$TAG" "$APPROVED" "$RUNNER_TEMP/release-signers" "$PRINCIPAL" "$FINGERPRINT" "$OID" > receipt.json
+          cat receipt.json
+          printf 'commit=%s\ntag_oid=%s\n' "$APPROVED" "$OID" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-receipt
+          path: receipt.json
+  publish:
+    needs: [static, test, dependencies, release-eligibility]
+    if: success() && needs.release-eligibility.result == 'success' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    environment: release-publish
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-receipt
+      - name: Publish the approved immutable tag
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_TOKEN }}
+          TAG: ${{ inputs.release_tag }}
+          COMMIT: ${{ needs.release-eligibility.outputs.commit }}
+          OID: ${{ needs.release-eligibility.outputs.tag_oid }}
+          STATIC: ${{ needs.static.result }}
+          TESTS: ${{ needs.test.result }}
+          AUDIT: ${{ needs.dependencies.result }}
+          VERIFIED: ${{ needs.release-eligibility.result }}
+        run: |
+          set -eu
+          test -n "$GH_TOKEN"
+          test "$COMMIT" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '.object.sha')" = "$OID"
+          python scripts/check_release_receipt.py receipt.json "$TAG" "$COMMIT" "$OID" "$STATIC" "$TESTS" "$AUDIT" "$VERIFIED"
+          gh release create "$TAG" receipt.json --repo "$GITHUB_REPOSITORY" --verify-tag --target "$COMMIT" --title "$TAG" --generate-notes

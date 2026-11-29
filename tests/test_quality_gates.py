@@ -1,11 +1,38 @@
 from pathlib import Path
 import os
+import json
 import subprocess
 import sys
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize('code,rule', [('assert False\n','B011'),('try:\n    pass\nexcept:\n    pass\n','E722')])
+def test_added_lints(tmp_path, code, rule):
+    pytest.importorskip('ruff')
+    sample = tmp_path/'fixture.py'
+    sample.write_text(code)
+    result = subprocess.run([sys.executable,'-m','ruff','check','--config',str(ROOT/'pyproject.toml'),
+                             str(sample)],capture_output=True)
+    assert result.returncode == 1 and rule.encode() in result.stdout
+
+
+@pytest.mark.parametrize('case',['missing','corrupt','flag','zero','boolean','excluded','inconsistent'])
+def test_bad_coverage_fails(tmp_path,case):
+    (tmp_path/'core.py').touch()
+    counts = dict(covered_branches=1,num_branches=1)
+    report = dict(meta=dict(branch_coverage=True),totals=counts.copy(),files={'core.py':{'summary':counts}})
+    if case == 'flag': report['meta']['branch_coverage']='false'
+    if case == 'zero': report['totals']['num_branches']=0
+    if case == 'boolean': report['totals']['covered_branches']=True
+    if case == 'excluded': report['files']={}
+    if case == 'inconsistent': counts['covered_branches']=0
+    if case != 'missing':
+        (tmp_path/'coverage.json').write_text('{' if case=='corrupt' else json.dumps(report))
+    assert subprocess.run([sys.executable,str(ROOT/'scripts/check_branch_coverage.py'),'coverage.json'],
+                          cwd=tmp_path,capture_output=True).returncode != 0
 
 
 @pytest.mark.parametrize('tool,code', [('ruff','import math\n'),('mypy','answer: int = "bad"\n')])

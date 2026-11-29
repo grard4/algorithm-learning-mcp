@@ -19,11 +19,6 @@ def need(value,code):
 def digest(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
-def checked_path(path):
-    from sandbox import checked
-    return checked(path)
-
-
 def q(name):return '"'+name.replace('"','""')+'"'
 
 def schema_hash(c):
