@@ -1,6 +1,6 @@
 # Claude Code 接入说明
 
-> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.3. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
 
 状态：理论兼容，待验证。本机未安装 Claude Code，版本、握手、工具调用、进度写入与偏好读取均未实测。
 
@@ -14,7 +14,7 @@
 
 ## 验证流程
 
-配置完成后依次验证初始化（确认完整固定规则）、tools/list（默认 22 工具）、get_course_rules（核对版本 `2`、哈希与正文）、get_learning_preferences、临时数据库注册/读取、带证据的 update_learning 和重启后持久化。服务器读取偏好文件不证明客户端自身具有本地文件访问能力。
+配置完成后依次验证初始化（确认完整固定规则）、tools/list（默认 22 工具）、get_course_rules（核对版本 `3`、哈希与正文）、get_learning_preferences、临时数据库注册/读取、带证据的 update_learning 和重启后持久化。服务器读取偏好文件不证明客户端自身具有本地文件访问能力。
 
 出现错误时检查解释器绝对路径、运行依赖、客户端支持版本、服务器标准错误与正常审批流程。不要降低安全策略，也不要用连接成功代替实际工具调用。未取得官方配置细节和真实客户端结果前，本页仅为待验证入口。
 

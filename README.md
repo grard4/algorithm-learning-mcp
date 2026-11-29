@@ -1,8 +1,6 @@
 # 算法学习 MCP 服务器
 
-正式版本 **v0.2.2**（2026-11-29）修复 A12/A13/A14 及真实课程验收发现的同步、分页、时间戳和 Windows worker 输出问题。发布范围仅为受信任的本机单用户；验收结论 **CONDITIONALLY_READY**，A04 仍为 PARTIAL，不支持公网或多租户部署。见 [最终发布门禁报告](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。
-
-运行代码 `e59d58e9f31c41ea953a449252a532b483798887` 已通过 Actions [46210607947](https://github.com/grard4/algorithm-learning-mcp/actions/runs/46210607947)：13 个作业全部通过，12 组系统/Python 环境各 257 项回归、14 项独立门禁，无失败或跳过。Windows 本机升级、真实平衡树课程及完整 Codex 重启后只读验收已完成。最终发布提交还包含说明更新，其自身完整 CI 与准确 SHA 见 GitHub Release 的发布证据；旧提交的 CI 不替代该检查。安装请固定到 `v0.2.2` 标签，main 未随本次发布合并。
+v0.2.3 将中文授课与 GPT 续课约定纳入内置规则版本 `3`，同时收录 F-01 发现目录边界修复。仅支持受信任的本机单用户。升级无需数据库迁移；旧版发现快照不自动转换。先备份，按[发现与同步指南](docs/SYNC_AND_DISCOVERY.md)核验目录；旧快照不影响安全目录中已登记课程的同步。A04 资源限制仍不完整，无公网或多租户保证。
 
 简体中文（默认） | [English](README.en.md)
 
@@ -20,7 +18,7 @@
 - L0 索引、L1 本专题摘要、L2 相关知识、L3 指定历史分页读取，支持版本游标与增量读取。
 - 学习更新要求来源证据，支持原子事务、幂等请求、乐观版本检查与审计历史。
 - 可选 Codex 会话日志导入，只有主动执行才启用；其他 Agent 使用标准注册和更新工具。详见 [同步边界](docs/SYNC_AND_DISCOVERY.md)。
-- 固定课程规则版本 `2` 随初始化下发；按需读取可编辑的个人学习偏好，两者独立。
+- 固定课程规则版本 `3` 随初始化下发；按需读取可编辑的个人学习偏好，两者独立。
 - 数据库备份、恢复与完整性验证。
 - 支持 stdio 和 Streamable HTTP；当前不实现 MCP Resources 或 Prompts。
 
@@ -33,7 +31,7 @@
 ```powershell
 git clone https://github.com/grard4/algorithm-learning-mcp.git
 cd algorithm-learning-mcp
-git checkout --detach v0.2.2
+git checkout --detach v0.2.3
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt

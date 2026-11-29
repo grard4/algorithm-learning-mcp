@@ -1,8 +1,6 @@
 # Algorithm Learning MCP
 
-Stable release **v0.2.2** (2026-11-29) fixes A12/A13/A14 and synchronization, pagination, timestamp and Windows worker issues found during real-course acceptance. Decision: **CONDITIONALLY_READY**, for trusted local single-user operation only. A04 remains PARTIAL; public and multi-tenant deployment are unsupported. See the [final release gate report](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md).
-
-Runtime commit `e59d58e9f31c41ea953a449252a532b483798887` passed all 13 jobs in Actions [46210607947](https://github.com/grard4/algorithm-learning-mcp/actions/runs/46210607947). Each of 12 OS/Python environments passed 257 regression tests and 14 independent checks, without failures or skips. Windows installation, a user-generated balanced-tree course and native reads after a full Codex restart passed. The release commit also includes documentation updates; its own complete CI and exact SHA are recorded in the GitHub Release evidence, rather than inferred from older CI. Install the `v0.2.2` tag; this release does not merge the candidate into main.
+Release **v0.2.3** ships Chinese course instruction and comments, GPT course handoff rules, and F-01 discovery hardening. Trusted local single-user use only. No database migration; legacy discovery snapshots require manual verification before automatic discovery resumes. Existing registered courses can still sync from verified directories. See the [release notes](docs/V0_2_3_RELEASE.md).
 
 [简体中文（默认）](README.md) | English
 
@@ -18,7 +16,7 @@ A model-independent MCP server for algorithm and programming-contest learning. O
 - Layered context reads (manifest, current topic, relevant search, targeted history) and versioned deltas.
 - Evidence-backed, idempotent learning updates with optimistic version checks and audit history.
 - Incremental import of Codex rollout files as an optional Codex-specific adapter; it is disabled unless explicitly invoked. Other agents use the standard registration and update tools. See [sync and discovery limits](docs/SYNC_AND_DISCOVERY.md).
-- Built-in course rules, version `2`, delivered at initialization, separately from user-editable preferences read on demand.
+- Built-in course rules, version `3`, delivered at initialization, separately from user-editable preferences read on demand.
 - SQLite backup/restore/verification commands.
 - Standard MCP tools over stdio and Streamable HTTP; no model provider is required by the server.
 
@@ -33,7 +31,7 @@ A model-independent MCP server for algorithm and programming-contest learning. O
 ```powershell
 git clone https://github.com/grard4/algorithm-learning-mcp.git
 cd algorithm-learning-mcp
-git checkout --detach v0.2.2
+git checkout --detach v0.2.3
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt

@@ -16,7 +16,7 @@ are shipped in code and delivered separately; do not copy them into this file.
 
 ## Code
 - Language/version: C++17
-- Comment language: the learner's preferred language
+- Comment language: Simplified Chinese, consistent with the built-in course rules
 
 ## Practice and review
 - Describe preferred difficulty, hint policy, review cadence, and progress-recording preferences.

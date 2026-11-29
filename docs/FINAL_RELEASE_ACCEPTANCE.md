@@ -1,6 +1,8 @@
 # 正式发布验收
 
-当前版本：**v0.2.2**，2026-11-29。结论 **CONDITIONALLY_READY**，范围仅限受信任本机单用户。代码与独立门禁、运行代码完整 CI、本机升级、真实平衡树课程、完整 Codex 重启后原生读取及生产完整性检查通过。准确运行 SHA、各项状态与未验证边界见 [最终门禁报告](V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。最终发布提交的完整 CI 和精确 SHA 另随 Release 提供。
+当前版本见 [v0.2.3](V0_2_3_RELEASE.md)；下列已完成的实机验收与测试计数仅对应各自注明的提交。
+
+历史版本：**v0.2.2**，2026-11-29。结论 **CONDITIONALLY_READY**，范围仅限受信任本机单用户。代码与独立门禁、运行代码完整 CI、本机升级、真实平衡树课程、完整 Codex 重启后原生读取及生产完整性检查通过。准确运行 SHA、各项状态与未验证边界见 [最终门禁报告](V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。最终发布提交的完整 CI 和精确 SHA 另随 Release 提供。
 
 A04 仍 PARTIAL；无公网/多租户保证、跨文件系统原子提交保证或总体 Token 降耗结论。其他客户端未实机认证，路径投影的歧义文本仍可能保守遮蔽。使用固定 `v0.2.2` 标签；本次不合并 main。
 
@@ -19,7 +21,7 @@ A04 仍 PARTIAL；无公网/多租户保证、跨文件系统原子提交保证�
 仓库已于 2026-11-27 公开：[grard4/algorithm-learning-mcp](https://github.com/grard4/algorithm-learning-mcp)。默认分支为 `main`。首次公开提交为 `b007bf9527eade9e04b227bf28f17cd4afde53e5`，91 个文件的远程 Git 对象及文件模式已与本地逐项核对一致。版本列表见 [GitHub Releases](https://github.com/grard4/algorithm-learning-mcp/releases)。
 
 - 首次发布阶段的 Codex CLI 用户批准、拒绝及合成知识创建、读取、更新和审计已实测；临时知识已清理，审计证据保留。
-- 当前规则版本 `2`、默认 22 工具；最新功能提交 `85527e9` 在 Windows Python 3.14 通过 88 项，工作流 `45972017756` 的 13 个作业全部成功。当前范围见 [测试矩阵](../TEST_MATRIX.md) 与 [发布准备](../RELEASE_READINESS.md)。兼容性仍为部分验证，不将 SDK 测试等同于真实客户端测试。
+- 当前规则版本 `2`、默认 22 工具；当时的功能提交 `85527e9` 在 Windows Python 3.14 通过 88 项，工作流 `45972017756` 的 13 个作业全部成功。当前范围见 [测试矩阵](../TEST_MATRIX.md) 与 [发布准备](../RELEASE_READINESS.md)。兼容性仍为部分验证，不将 SDK 测试等同于真实客户端测试。
 - Desktop 全场景、偏好工具真实调用、其他 Agent 运行及操作系统级隔离未完整验证。管理员沙箱运行时故障按用户要求保留为已知限制。
 - PolyForm Noncommercial 1.0.0 及署名已发布；这是非商业源码公开项目。
 - 私人数据库、凭据、偏好、原始日志和临时环境不在 Git 提交中。原业务数据库未访问，不声称已进行原库前后哈希验证。
