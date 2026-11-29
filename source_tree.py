@@ -4,11 +4,32 @@ import os
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 import stat
+import time
 
 from kb import KBError, digest
 
 ROOTS = ('sessions', 'archived_sessions')
 MAX_FILES = 50000
+MAX_ENTRIES = 250000
+MAX_DEPTH = 64
+SCAN_SECONDS = 120
+
+
+class ScanBudget:
+    def __init__(self, clock=None):
+        self.clock = clock or time.monotonic
+        self.deadline = self.clock() + SCAN_SECONDS
+        self.entries = 0
+
+    def checkpoint(self):
+        if self.clock() >= self.deadline:
+            raise KBError('SCAN_TIMEOUT', '来源目录扫描超时')
+
+    def entry(self):
+        self.checkpoint()
+        self.entries += 1
+        if self.entries > MAX_ENTRIES:
+            raise KBError('TOO_LARGE', '来源目录项超过总预算')
 
 
 def denied():
@@ -72,8 +93,10 @@ def opened(path, parent, directory, expected=None):
 class SourceTree(list):
     """Sorted paths for compatibility; trusted identities stay within this scan."""
 
-    def __init__(self, home):
+    def __init__(self, home, budget=None):
         super().__init__()
+        self.budget = budget if budget is not None else ScanBudget()
+        self.budget.checkpoint()
         home = Path(home)
         if '..' in home.parts:
             raise denied()
@@ -112,6 +135,7 @@ class SourceTree(list):
                 self.walk((name,))
         self.sort(key=lambda p: (p.name.casefold(), str(p).casefold()))
         self.validate_roots()
+        self.budget.checkpoint()
 
     @staticmethod
     def inspect(base, parent, name):
@@ -157,13 +181,21 @@ class SourceTree(list):
     def walk(self, root):
         pending = [root]
         while pending:
+            self.budget.checkpoint()
             parts = pending.pop()
             with self.chain(parts) as (base, parent):
                 with os.scandir(base if os.name == 'nt' else parent) as entries:
-                    for entry in entries:
+                    while True:
+                        self.budget.checkpoint()
+                        entry = next(entries, None)
+                        if entry is None:
+                            break
+                        self.budget.entry()
                         name = entry.name
                         s = self.inspect(base, parent, name)
                         if ordinary(s, True):
+                            if len(parts) > MAX_DEPTH:
+                                raise KBError('TOO_LARGE', '来源目录超过深度预算')
                             child = (*parts, name)
                             if len(self.dirs) >= MAX_FILES:
                                 raise KBError('TOO_LARGE', '发现目录清单超过预算')

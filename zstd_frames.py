@@ -9,7 +9,7 @@ import input_limits as limits
 
 
 def frames(raw):
-    pos = count = 0
+    pos = count = total_blocks = 0
 
     def require(end):
         if end > len(raw):
@@ -36,13 +36,28 @@ def frames(raw):
             single = bool(descriptor & 0x20)
             size_flag = descriptor >> 6
             size_bytes = (1 if single else 0, 2, 4, 8)[size_flag]
+            window_pos = pos + 1
             pos += 1 + (not single) + (0, 1, 2, 4)[descriptor & 3] + size_bytes
             require(pos)
+            if single:
+                window = int.from_bytes(raw[pos-size_bytes:pos], 'little') + (256 if size_bytes == 2 else 0)
+            else:
+                wd = raw[window_pos]
+                base = 1 << (10 + (wd >> 3))
+                window = base + (base >> 3) * (wd & 7)
+            block_max = min(window, 128 * 1024)
+            frame_blocks = 0
             while True:
                 require(pos + 3)
+                if frame_blocks >= limits.BLOCKS_PER_FRAME:
+                    limits.too_large('单帧压缩块超过数量预算')
+                if total_blocks >= limits.BLOCKS_PER_INPUT:
+                    limits.too_large('输入压缩块超过总数预算')
+                frame_blocks += 1
+                total_blocks += 1
                 header = int.from_bytes(raw[pos:pos + 3], 'little')
                 last, kind, size = header & 1, (header >> 1) & 3, header >> 3
-                if kind == 3 or size > 128 * 1024:
+                if kind == 3 or size > block_max:
                     raise KBError('INVALID_LOG', '压缩日志块无效')
                 pos += 3 + (1 if kind == 1 else size)
                 require(pos)

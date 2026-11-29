@@ -36,7 +36,7 @@ def decode(raw):
     return json.loads(raw, object_pairs_hook=unique)
 
 
-def publish(path, raw):
+def publish(path, raw, checkpoint=None):
     if len(raw) > MAX_BYTES:
         raise invalid()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -47,6 +47,8 @@ def publish(path, raw):
             stream.flush()
             os.fsync(stream.fileno())
         try:
+            if checkpoint is not None:
+                checkpoint()
             os.link(temp, path)
         except FileExistsError:
             pass
@@ -139,6 +141,7 @@ def audit_legacy(raw):
 def inventory(tree):
     files = []
     for p in tree:
+        tree.budget.checkpoint()
         s = tree.check(p)
         files.append((tree.parts(p), identity(s), generation(s)))
     dirs = [(parts, key, tree.generations[parts]) for parts,key in tree.dirs.items()]
@@ -160,6 +163,7 @@ def migration(config, home, confirm=None):
     raw = read(legacy)
     plan = proposal(tree, raw)
     token = digest(plan)
+    tree.budget.checkpoint()
     if confirm is None:
         return dict(plan=plan, confirmation=token)
     if token != confirm:

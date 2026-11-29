@@ -56,14 +56,8 @@ def read_bytes(path, tree=None, expected_id=None):
     raw=bytearray()
     with (tree.reader(path) if tree is not None else path.open('rb')) as source:
         if os.fstat(source.fileno()).st_size>limits.SOURCE_BYTES: limits.too_large('源文件超过字节预算')
-        if expected_id is not None:
-            if path.suffix == '.zst':
-                with zstandard.ZstdDecompressor(max_window_size=limits.WINDOW_BYTES).stream_reader(
-                        source, closefd=False) as decoder:
-                    with io.BufferedReader(decoder) as header:
-                        line = header.readline(limits.LINE_BYTES + 1)
-            else:
-                line = source.readline(limits.LINE_BYTES + 1)
+        if expected_id is not None and path.suffix != '.zst':
+            line = source.readline(limits.LINE_BYTES + 1)
             if parse(line)[0][1]['payload'].get('id') != expected_id:
                 raise KBError('INVALID_DISCOVERY_BOUNDARY','来源声明的会话与登记项不一致')
             source.seek(0)
@@ -77,17 +71,32 @@ def read_bytes(path, tree=None, expected_id=None):
         if not raw: raise KBError('INVALID_LOG','压缩日志为空')
         budget=min(limits.DECOMPRESSED_BYTES,max(limits.RATIO_ALLOWANCE,len(raw)*limits.COMPRESSION_RATIO))
         output=bytearray()
+        def check_header():
+            if parse(bytes(output))[0][1]['payload'].get('id') != expected_id:
+                raise KBError('INVALID_DISCOVERY_BOUNDARY','来源声明的会话与登记项不一致')
         try:
             # Check framing/count before decoding each frame. stream_reader bounds
             # output allocation; the slicer rejects incomplete frames at EOF.
             factory=zstandard.ZstdDecompressor(max_window_size=limits.WINDOW_BYTES)
             for frame in frames(raw):
                 with factory.stream_reader(io.BytesIO(frame),read_across_frames=False) as reader:
-                    while True:
-                        part=reader.read(min(limits.CHUNK_BYTES,budget-len(output)+1))
-                        if not part: break
-                        output.extend(part)
-                        if len(output)>budget: limits.too_large('解压结果超过大小或压缩比预算')
+                    with io.BufferedReader(reader) as stream:
+                        while True:
+                            size = min(limits.CHUNK_BYTES, budget-len(output)+1)
+                            if expected_id is None:
+                                part = stream.read(size)
+                            else:
+                                part = stream.readline(min(size, limits.LINE_BYTES-len(output)+1))
+                            if not part: break
+                            output.extend(part)
+                            if len(output)>budget: limits.too_large('解压结果超过大小或压缩比预算')
+                            if expected_id is not None:
+                                if len(output)>limits.LINE_BYTES: limits.too_large('日志行超过字节预算')
+                                if part.endswith(b'\n'):
+                                    check_header()
+                                    expected_id = None
+            if expected_id is not None:
+                check_header()
         except zstandard.ZstdError as exc:
             raise KBError('INVALID_LOG','压缩日志损坏或窗口超过预算') from exc
         return bytes(output)

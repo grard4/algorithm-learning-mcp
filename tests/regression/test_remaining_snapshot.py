@@ -53,14 +53,40 @@ def test_inventory_order_and_identity(case, monkeypatch):
     (p.parent/'rollout-y.jsonl').touch()
     token = snap.migration(c,h)['confirmation']
     original = SourceTree.__init__
-    def reverse(tree, home):
-        original(tree,home)
+    def reverse(tree, home, budget=None):
+        original(tree,home,budget)
         tree.reverse()
     monkeypatch.setattr(SourceTree,'__init__',reverse)
     assert snap.migration(c,h,token)['confirmation'] == token
     monkeypatch.setattr(SourceTree,'check',lambda *args: SimpleNamespace(st_ino=0,st_dev=1))
     with pytest.raises(KBError):
         snap.migration(c,h)
+
+
+def test_confirmation_rescan_shares_entry_budget(case, monkeypatch):
+    import source_tree
+    h, c, _, old, new, _ = case
+    monkeypatch.setattr(source_tree, 'MAX_ENTRIES', 1)
+    token = snap.migration(c, h)['confirmation']
+    original = old.read_bytes()
+    with pytest.raises(KBError, match='目录项'):
+        snap.migration(c, h, token)
+    assert not new.exists() and old.read_bytes() == original
+    monkeypatch.setattr(source_tree, 'MAX_ENTRIES', 2)
+    assert snap.migration(c, h, token)['confirmation'] == token
+
+
+def test_expired_proposal_cannot_return_token(case, monkeypatch):
+    h, c, _, old, new, _ = case
+    original = snap.proposal
+    def expire(tree, raw):
+        plan = original(tree, raw)
+        tree.budget.clock = lambda: tree.budget.deadline
+        return plan
+    monkeypatch.setattr(snap, 'proposal', expire)
+    with pytest.raises(KBError) as exc:
+        snap.migration(c, h)
+    assert exc.value.code == 'SCAN_TIMEOUT' and old.exists() and not new.exists()
 
 
 @pytest.mark.parametrize('field,value', [('paths',['bad']),('identities',['b'*64,'bad']),

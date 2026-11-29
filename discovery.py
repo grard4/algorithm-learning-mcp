@@ -42,6 +42,7 @@ class Boundary:
             started = time.time()
             names, identities = set(), set()
             for p in self.tree:
+                self.tree.budget.checkpoint()
                 if len(names) >= MAX_FILES:
                     raise KBError('TOO_LARGE', '发现文件清单超过预算')
                 names.add(self.path_key(p))
@@ -64,9 +65,9 @@ class Boundary:
             raw = json.dumps({'version': 3, 'identity': observed, 'receipt': receipt,
                               'roots': self.tree.roots, 'root': root_id, 'since': max(cutoff, started),
                               'paths': sorted(names), 'identities': sorted(identities)}).encode()
-            if legacy_plan is not None and proposal(SourceTree(home), read(legacy)) != legacy_plan:
+            if legacy_plan is not None and proposal(SourceTree(home, self.tree.budget), read(legacy)) != legacy_plan:
                 raise invalid()
-            publish(self.path, raw)
+            publish(self.path, raw, self.tree.budget.checkpoint)
         try:
             data = decode(read(self.path))
             if (type(data['version']) is not int or data['version'] != 3 or

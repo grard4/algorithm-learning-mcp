@@ -5,6 +5,60 @@ import input_limits as limits
 from kb import KBError
 
 
+# Single-segment frame with two one-byte blocks (raw and RLE).
+TWO_BLOCKS = bytes.fromhex('28 b5 2f fd 20 02 08 00 00 61 0b 00 00 62')
+
+
+@pytest.mark.parametrize('expected_id', [None, 'registered'])
+def test_block_gate_before_decoder(tmp_path, monkeypatch, expected_id):
+    path = tmp_path/'source.zst'
+    path.write_bytes(TWO_BLOCKS)
+    monkeypatch.setattr(limits, 'BLOCKS_PER_FRAME', 1)
+    class Guard:
+        def __init__(self, **kwargs): pass
+        def stream_reader(self, *args, **kwargs):
+            pytest.fail('over-budget frame reached decoder')
+    monkeypatch.setattr(sync.zstandard, 'ZstdDecompressor', Guard)
+    with pytest.raises(KBError, match='单帧') as exc:
+        sync.read_bytes(path, expected_id=expected_id)
+    assert exc.value.code == 'TOO_LARGE'
+
+
+def test_shared_input_block_limit(tmp_path, monkeypatch):
+    path = tmp_path/'source.zst'
+    skip = bytes.fromhex('50 2a 4d 18 00 00 00 00')
+    path.write_bytes(TWO_BLOCKS + skip + TWO_BLOCKS)
+    monkeypatch.setattr(limits, 'BLOCKS_PER_FRAME', 2)
+    monkeypatch.setattr(limits, 'BLOCKS_PER_INPUT', 4)
+    assert sync.read_bytes(path) == b'abab'
+    monkeypatch.setattr(limits, 'BLOCKS_PER_INPUT', 3)
+    with pytest.raises(KBError, match='总数'):
+        sync.read_bytes(path)
+    monkeypatch.setattr(limits, 'EVENTS', 2)
+    with pytest.raises(KBError, match='帧超过数量'):
+        sync.read_bytes(path)
+
+
+@pytest.mark.parametrize('tail', ['','01','07 00 00','19 00 00 61 62 63','08 00 00 61'])
+def test_invalid_block_boundaries(tmp_path, tail):
+    path = tmp_path/'source.zst'
+    path.write_bytes(TWO_BLOCKS[:6] + bytes.fromhex(tail))
+    with pytest.raises(KBError) as exc:
+        sync.read_bytes(path)
+    assert exc.value.code == 'INVALID_LOG'
+
+
+def test_registered_header_across_frames(tmp_path):
+    path = tmp_path/'registered.zst'
+    encoder = zstandard.ZstdCompressor()
+    line = b'{"type":"session_meta","payload":{"id":"ok"}}\n'
+    path.write_bytes(encoder.compress(line[:7]) + encoder.compress(line[7:] + b'body'))
+    assert sync.read_bytes(path, expected_id='ok') == line + b'body'
+    with pytest.raises(KBError) as exc:
+        sync.read_bytes(path, expected_id='other')
+    assert exc.value.code == 'INVALID_DISCOVERY_BOUNDARY'
+
+
 @pytest.mark.parametrize('content', [b'', b'x'])
 def test_stops_before_decoding_excess_frames(tmp_path, monkeypatch, content):
     frame = zstandard.ZstdCompressor().compress(content)
