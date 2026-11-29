@@ -40,7 +40,8 @@ class Boundary:
             if legacy_plan is not None and receipt != dict(plan=legacy_plan, confirmation=digest(legacy_plan)):
                 raise invalid()
             started = time.time()
-            names, identities = set(), set()
+            names: set[str] = set()
+            identities: set[str] = set()
             for p in self.tree:
                 self.tree.budget.checkpoint()
                 if len(names) >= MAX_FILES:

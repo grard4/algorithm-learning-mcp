@@ -1,8 +1,6 @@
 import sqlite3
 import contextlib
-from pathlib import Path
 import pytest
-import kb as module
 import notifications
 from kb import KB, KBError
 

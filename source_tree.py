@@ -4,6 +4,7 @@ import os
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 import stat
+import sys
 import time
 
 from kb import KBError, digest
@@ -66,7 +67,7 @@ def component(name):
 @contextmanager
 def opened(path, parent, directory, expected=None):
     """Parent is still pinned. Never dereference the last component."""
-    if os.name == 'nt':
+    if sys.platform == 'win32':
         import _winapi
         import msvcrt
         # OPEN_REPARSE_POINT | BACKUP_SEMANTICS. Deny delete sharing for
@@ -103,7 +104,7 @@ class SourceTree(list):
         self.home = home.absolute()
         if os.name == 'nt' and (not self.home.drive or self.home.drive.startswith('\\')):
             raise denied()
-        if os.name == 'nt':
+        if sys.platform == 'win32':
             import ctypes
             if ctypes.windll.kernel32.GetDriveTypeW(self.home.anchor) != 3:
                 raise denied()
@@ -111,10 +112,10 @@ class SourceTree(list):
         # Resolve the trusted parent, never either scan root or the home itself.
         self.anchor = (self.home if os.name == 'nt' else
                        self.home.parent.resolve(strict=True) / self.home.name)
-        self.dirs = {}
+        self.dirs: dict[tuple[str, ...], str] = {}
         self.generations = {}
         self.files = {}
-        self.roots = {}
+        self.roots: dict[str, str | None] = {}
         with self.chain(()) as (base, parent):
             self.home_id = self.dirs[()]
             self.canonical = self.home.resolve(strict=True)

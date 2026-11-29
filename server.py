@@ -9,7 +9,7 @@ from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 
-from kb import KB, KBError, ROOT, dump, digest, now, uid
+from kb import KB, KBError, digest, now
 
 from sync import sync_file, intent
 
@@ -473,4 +473,4 @@ if __name__=='__main__':
         if not local:
             raise SystemExit('UNSAFE_HTTP_BIND: HTTP requires a loopback host; use an authenticated SSH tunnel for remote access. Direct remote and multi-tenant deployment are unsupported.')
         mcp.settings.port=int(os.environ.get('ALGORITHM_MCP_PORT','8000'))
-    mcp.run(transport=transport)
+    mcp.run(transport='streamable-http' if transport == 'streamable-http' else 'stdio')

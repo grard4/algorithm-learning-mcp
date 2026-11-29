@@ -135,7 +135,7 @@ class KB:
         sql+=' ORDER BY k.updated_at DESC LIMIT ?'; args.append(limit)
         return [dict(r,data=json.loads(r['data'])) for r in self.rows(sql,args)]
     def conflicts(self):
-        items=self.rows('SELECT id,topic_id,data FROM knowledge_items'); groups={}
+        items=self.rows('SELECT id,topic_id,data FROM knowledge_items'); groups: dict[str, list[dict[str, object]]] = {}
         for r in items:
             d=json.loads(r['data']); key=d.get('claim_key')
             if key: groups.setdefault(key,[]).append(dict(id=r['id'],topic_id=r['topic_id'],claim_value=d.get('claim_value'),status=d.get('status'),evidence=d.get('evidence',[])))

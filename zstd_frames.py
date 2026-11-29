@@ -4,14 +4,15 @@ Wire format: facebook/zstd doc/zstd_compression_format.md (RFC 8878 section 3).
 The zstandard 0.25.0 decoder remains authoritative for block contents/checksums.
 Only one complete, counted frame is ever handed to stream_reader.
 """
+from collections.abc import Iterator
 from kb import KBError
 import input_limits as limits
 
 
-def frames(raw):
+def frames(raw: bytes) -> Iterator[memoryview]:
     pos = count = total_blocks = 0
 
-    def require(end):
+    def require(end: int) -> None:
         if end > len(raw):
             raise KBError('INVALID_LOG', '压缩日志帧不完整')
 

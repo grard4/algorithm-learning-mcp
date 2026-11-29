@@ -20,7 +20,7 @@ def test_knowledge_cap_is_disclosed_and_topic_filter_recovers(tmp_path):
 
 def test_history_cap_disclosed_and_batch_limits_are_independent(tmp_path):
     kb=KB(tmp_path/'search.sqlite3');ctx=Context(kb)
-    tid=ctx.register('Alpha','','a')['topic_id']
+    ctx.register('Alpha','','a')
     with kb.connect() as c:
         c.execute('INSERT INTO archives VALUES(?,?,?,?,?,?)',('archive','a','synthetic','synthetic',1,now()))
         c.executemany('INSERT INTO messages VALUES(?,?,?,?,?,?,?,?)',[(str(i),'a',i+1,'user',now(),'needle other','archive',i+1) for i in range(2001)])

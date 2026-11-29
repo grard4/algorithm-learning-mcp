@@ -1,8 +1,9 @@
 """只读适配本机 Codex rollout；格式变化时停止该文件并记录错误。"""
-import argparse, hashlib, io, json, os, re, time, math
+import argparse, io, json, os, re, time, math
 from pathlib import Path
 import zstandard
-from kb import KB, KBError, ROOT, digest, dump, now, uid
+import sys
+from kb import KB, KBError, ROOT, digest, dump, now
 from archive_io import archive_path, publish
 from sync_identity import source_key
 from errors import error_response
@@ -36,7 +37,7 @@ def configured_aliases():
     except (OSError,ValueError): return []
     rows=data.get('aliases',[]) if isinstance(data,dict) else []
     return [row for row in rows if isinstance(row,dict) and isinstance(row.get('name'),str) and isinstance(row.get('canonical'),str) and isinstance(row.get('aliases',[]),list)]
-_scanned={}
+_scanned: dict[str, tuple[str, int, int, bool]] = {}
 
 def discovery_exclusions():
     """Explicit local exclusions affect discovery only, never registered courses."""
@@ -53,7 +54,7 @@ def discovery_exclusions():
 
 def read_bytes(path, tree=None, expected_id=None):
     path=Path(path)
-    raw=bytearray()
+    buffer=bytearray()
     with (tree.reader(path) if tree is not None else path.open('rb')) as source:
         if os.fstat(source.fileno()).st_size>limits.SOURCE_BYTES: limits.too_large('源文件超过字节预算')
         if expected_id is not None and path.suffix != '.zst':
@@ -62,11 +63,11 @@ def read_bytes(path, tree=None, expected_id=None):
                 raise KBError('INVALID_DISCOVERY_BOUNDARY','来源声明的会话与登记项不一致')
             source.seek(0)
         while True:
-            part=source.read(min(limits.CHUNK_BYTES,limits.SOURCE_BYTES-len(raw)+1))
+            part=source.read(min(limits.CHUNK_BYTES,limits.SOURCE_BYTES-len(buffer)+1))
             if not part: break
-            raw.extend(part)
-            if len(raw)>limits.SOURCE_BYTES: limits.too_large('源文件超过字节预算')
-    raw=bytes(raw)
+            buffer.extend(part)
+            if len(buffer)>limits.SOURCE_BYTES: limits.too_large('源文件超过字节预算')
+    raw=bytes(buffer)
     if str(path).endswith('.zst'):
         if not raw: raise KBError('INVALID_LOG','压缩日志为空')
         budget=min(limits.DECOMPRESSED_BYTES,max(limits.RATIO_ALLOWANCE,len(raw)*limits.COMPRESSION_RATIO))
@@ -133,7 +134,7 @@ def visible(events):
             if (not isinstance(content,list) or any(not isinstance(x,dict) or
                 ('text' in x and not isinstance(x['text'],str)) for x in content)):
                 raise KBError('INVALID_LOG',f'第 {line} 行消息内容结构无效')
-            parts=[];size=0
+            parts: list[str]=[];size=0
             for x in content:
                 if x.get('type') in ('input_text','output_text','text'):
                     text=x.get('text','')
@@ -215,7 +216,7 @@ def sync_file(kb,path,title=None,name=None,canonical=None,allow_new=False,tree=N
         reg=kb.register(name,canonical or '',cid,title or name,meta.get('cwd',''),str(path)); tid=reg['topic_id']
     else:
         tid=known[0]['topic_id']
-    state=kb.rows('SELECT * FROM sync_state WHERE conversation_id=?',(cid,))
+    kb.rows('SELECT * FROM sync_state WHERE conversation_id=?',(cid,))
     key=source_key(path)
     shard=kb.rows('SELECT * FROM sync_sources WHERE conversation_id=? AND source_key=?',(cid,key))
     if shard and shard[0]['source_hash']!=sha:
@@ -348,7 +349,7 @@ def run(kb,home,discover=False,initial=False):
         except Exception as e:
             # Opaque correlation key: diagnose a failed source without exposing its path.
             results.append({**error_response(e),'source_id':digest(str(p))})
-    if ambiguous_exclusions:
+    if ambiguous_exclusions and boundary is not None:
         results.append({'scope':'discovery', 'identity_status':boundary.identity_status,
                         'historical_matches':ambiguous_exclusions})
     report(kb); return results
@@ -356,7 +357,7 @@ def acquire_worker_lock(path):
     """One worker per database, using the platform's native advisory lock."""
     lock=Path(path).open('a+b')
     try:
-        if os.name=='nt':
+        if sys.platform=='win32':
             import msvcrt
             if lock.seek(0,os.SEEK_END)==0:
                 lock.write(b'0');lock.flush()

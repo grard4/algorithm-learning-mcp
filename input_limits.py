@@ -1,5 +1,4 @@
 """Central, non-configurable resource budgets for untrusted archive inputs."""
-import json
 import re
 from datetime import datetime
 from typing import Annotated, Any

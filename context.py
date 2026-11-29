@@ -4,7 +4,6 @@ import json
 
 import os
 
-import re
 
 from kb import KBError, digest, dump, now
 

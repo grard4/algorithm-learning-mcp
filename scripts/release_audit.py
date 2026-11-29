@@ -1,7 +1,6 @@
 """离线发布检查：仅输出相对路径和命中类型，不打印秘密内容。"""
 from pathlib import Path
 import collections
-import hashlib
 import json
 import os
 import re

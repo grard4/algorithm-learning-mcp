@@ -19,7 +19,7 @@ def tag(value):
 
 def resolve(prefs, requested=None, confirmed=None, comments=None):
     saved = {}
-    legacy = {'course': set(), 'comment': set()}
+    legacy: dict[str, set[str]] = {'course': set(), 'comment': set()}
     unresolved = set()
     for line in prefs.get('text', '').splitlines():
         # Unambiguous standalone declarations only. Never classify arbitrary prose.

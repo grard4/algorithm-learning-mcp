@@ -62,7 +62,7 @@ def test_lru_capacity_and_bytes(linked):
     kb,_,_=linked
     cache=ReadCache(compact_api.search,notifications.health,ReadError,'test',max_entries=2,max_bytes=2000)
     for name in ['one','two','three']:
-        query(kb,lambda c:cache.query(c,[name]))
+        query(kb,lambda c, name=name:cache.query(c,[name]))
     assert len(cache.entries)<=2 and cache.bytes<=2000
     assert cache.bytes==sum(item[2] for item in cache.entries.values())
 

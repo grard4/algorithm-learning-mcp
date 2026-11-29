@@ -69,7 +69,7 @@ def locations(config, tree):
 
 
 def observation(tree):
-    roles = {}
+    roles: dict[str, dict[str, str | int | None] | None] = {}
     for name in ('home', *ROOTS):
         parts = () if name == 'home' else (name,)
         if parts not in tree.dirs:
@@ -107,7 +107,7 @@ def audit_legacy(raw):
     if type(version) is not int or version not in (1,2) or not valid_hash(data.get('root')):
         counts['invalid'] += 1
     since = data.get('since')
-    if type(since) not in (int,float) or not 0 <= since <= sys.float_info.max or not math.isfinite(since):
+    if not isinstance(since, (int,float)) or type(since) not in (int,float) or not 0 <= since <= sys.float_info.max or not math.isfinite(since):
         counts['invalid'] += 1
     if version == 2:
         roots = data.get('roots')
