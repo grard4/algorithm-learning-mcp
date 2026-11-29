@@ -10,11 +10,12 @@ from kb import digest, dump
 _PRIVATE = {'cwd', 'source_path', 'archive_path', 'file_path', 'filename',
             'directory', 'working_directory', 'home'}
 # Preserve web links, but remove file URIs, drive paths, UNC and POSIX paths.
-# Spaces within directory components are allowed; trailing prose is not consumed.
+# Spaces within directory components are allowed. Sentence/clause punctuation
+# terminates unquoted path candidates, even when a later clause contains '/'.
 _PATH = re.compile(
     r'https?://[^\s<>"`]+|'
     r'(?:file://[\\/]*|[A-Za-z]:[\\/]+|\\\\(?=[^\s\\/])|(?<![A-Za-z0-9_:/\\])/+)'
-    r'(?=[^\s\\/])(?:[^\r\n<>"`|]*[\\/])?[^\s<>"`|,;\\/]+'
+    r'(?=[^\s\\/])(?:[^\r\n<>"`|,;，。；！？、]*[\\/])?[^\s<>"`|,;，。；！？、\\/]+'
 )
 
 

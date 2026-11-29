@@ -21,13 +21,14 @@ JSON_DEPTH = 32
 JSON_NODES = 250000
 CHUNK_BYTES = 64 * 1024
 
-TIMESTAMP_PATTERN = r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$'
+TIMESTAMP_PATTERN = r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$'
+TIMESTAMP_CHARS = 35
 NORMALIZED_SCHEMA = {'type':'array','minItems':1,'maxItems':NORMALIZED_MESSAGES,
     'description':'Strict messages; each content <=256 KiB UTF-8, total request <=2 MiB serialized UTF-8.',
     'items':{'type':'object','additionalProperties':False,'required':['role','content','timestamp'],
         'properties':{'role':{'enum':['user','assistant']},
             'content':{'type':'string','minLength':1,'maxLength':MESSAGE_BYTES},
-            'timestamp':{'type':'string','maxLength':32,'pattern':TIMESTAMP_PATTERN}}}}
+            'timestamp':{'type':'string','maxLength':TIMESTAMP_CHARS,'pattern':TIMESTAMP_PATTERN}}}}
 NormalizedMessages = Annotated[Any, WithJsonSchema(NORMALIZED_SCHEMA)]
 
 
@@ -47,10 +48,11 @@ def utf8_size(value, maximum, field):
 
 
 def timestamp(value):
-    if not isinstance(value,str) or len(value)>32 or not re.fullmatch(TIMESTAMP_PATTERN,value):
-        raise KBError('INVALID_TIMESTAMP','timestamp 需带时区的 RFC3339 日期时间（最多六位小数秒）')
+    if not isinstance(value,str) or len(value)>TIMESTAMP_CHARS or not re.fullmatch(TIMESTAMP_PATTERN,value):
+        raise KBError('INVALID_TIMESTAMP','timestamp 需带时区的 RFC3339 日期时间（最多九位小数秒）')
     try:
-        # datetime rejects impossible dates, years, leap seconds and offsets >=24h.
+        # datetime validates the calendar/offset, not stored precision. Its
+        # microsecond truncation is never written back: retain the caller's text.
         parsed=datetime.fromisoformat(value.replace('Z','+00:00'))
         offset=value[-6:] if not value.endswith('Z') else None
         if offset and (int(offset[1:3])>23 or int(offset[4:6])>59): raise ValueError('offset')

@@ -18,12 +18,25 @@ def test_prose_adjacent_posix_path(prefix):
     assert 'gate-private' not in public_response(text)
 
 
+@pytest.mark.parametrize('separator',['，','。','；','！','？','、',',',';'])
+def test_inline_slash_cannot_consume_later_clauses(separator):
+    # Deliberately retain conservative masking of the ambiguous first slash.
+    # A later slash must not make it swallow intervening, unrelated prose.
+    text='排名/严格前驱后继'+separator+'查询结果保持不变'+separator+'官方/补充样例通过'
+    projected=public_response(text)
+    assert separator+'查询结果保持不变'+separator in projected
+    assert projected.count('[local-path:')==2
+    assert 'secret' not in public_response('文件位于/home/secret.txt'+separator+'摘要保持完整')
+    assert public_response('文件位于/home/secret.txt'+separator+'摘要保持完整').endswith(separator+'摘要保持完整')
+
+
 def test_real_stdio_pages_equal_full_projection(linked, tmp_path):
     kb, _, _ = linked
     samples = ['文件位于/home/gate-private/secret.txt',
                'https://example.org/one/two?q=value',
                json.dumps({'body': '路径/Users/gate-private/course.md', 'safe': 'kept'}),
-               'prefix "quoted" /opt/gate-private/x suffix']
+               'prefix "quoted" /opt/gate-private/x suffix',
+               '排名/严格前驱后继，查询结果保持不变；官方/补充样例通过']
     prefs = tmp_path/'prefs.md'
     prefs.write_text(samples[0], encoding='utf-8')
 
@@ -35,6 +48,14 @@ def test_real_stdio_pages_equal_full_projection(linked, tmp_path):
                 await session.initialize()
                 pref = await session.call_tool('get_learning_preferences', {})
                 assert 'gate-private' not in pref.content[0].text
+                stamp='2026-11-29T00:36:50.3173215+00:00'
+                imported=await session.call_tool('record_conversation_update',{
+                    'conversation_id':'chat','messages':[{
+                        'role':'user','content':'synthetic precision check','timestamp':stamp}],
+                    'request_id':'seven-digit-stdio'})
+                assert not imported.isError and json.loads(imported.content[0].text)['ok']
+                assert kb.rows('SELECT timestamp FROM messages WHERE content=?',
+                    ('synthetic precision check',))[0]['timestamp']==stamp
                 for value in samples:
                     with kb.connect() as c:
                         c.execute('UPDATE messages SET content=?', (value,))

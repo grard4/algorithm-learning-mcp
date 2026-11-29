@@ -39,6 +39,38 @@ def test_rejected_input_is_atomic(service,kind,monkeypatch):
 def test_invalid_timestamps(stamp):
     with pytest.raises(Exception):lim.timestamp(stamp)
 
+
+@pytest.mark.parametrize('fraction',['123456','3173215','12345678','123456789'])
+@pytest.mark.parametrize('zone',['Z','+00:00','-08:30'])
+def test_submicrosecond_timestamp_preserved(service,fraction,zone):
+    import json
+    from jsonschema import validate
+    s,k=service
+    stamp='2026-11-29T00:36:50.'+fraction+zone
+    messages=[msg(stamp=stamp)]
+    validate(messages,lim.NORMALIZED_SCHEMA)
+    result=s.record_conversation_update('chat',messages,'precision')
+    assert result['ok']
+    assert k.rows('SELECT timestamp FROM messages')[0]['timestamp']==stamp
+    from pathlib import Path
+    archive=Path(k.rows('SELECT path FROM archives')[0]['path'])
+    assert json.loads(archive.read_text(encoding='utf-8'))['messages'][0]['timestamp']==stamp
+    assert s.record_conversation_update('chat',messages,'precision')==result
+
+
+@pytest.mark.parametrize('stamp',[
+    '2026-11-29T00:36:50.1234567890+00:00',
+    '2026-11-29T00:36:50.+00:00',
+    '2026-11-29T00:36:50.1234567',
+    '2026-02-30T00:36:50.123456789+00:00',
+    '2026-11-29T00:36:50.123456789+00:60',
+])
+def test_extended_timestamp_rejection_is_atomic(service,stamp):
+    s,k=service
+    before=snapshot(k)
+    assert s.record_conversation_update('chat',[msg(stamp=stamp)],'bad-precision')['error']['code']=='INVALID_TIMESTAMP'
+    assert snapshot(k)==before
+
 def test_valid_boundaries_and_idempotency(service):
     s,k=service
     for i,messages in enumerate(([msg('中'*(lim.MESSAGE_BYTES//3)+'a')],[msg()]*lim.NORMALIZED_MESSAGES)):
