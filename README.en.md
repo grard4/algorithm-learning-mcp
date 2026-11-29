@@ -159,4 +159,4 @@ See [installation](docs/INSTALLATION.md), [configuration](docs/CONFIGURATION.md)
 
 ## Second audit round
 
-See the [final v0.2.2 report](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md) for current evidence. Earlier PR and audit reports retain their historical scope and failures; their CI results do not substitute for release-commit CI.
+See the [v0.2.3 release notes](docs/V0_2_3_RELEASE.md) for current evidence. Earlier PR and audit reports retain their historical scope and failures; their CI results do not substitute for release-commit CI.

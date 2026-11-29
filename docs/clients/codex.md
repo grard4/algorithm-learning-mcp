@@ -1,6 +1,8 @@
 # OpenAI Codex setup
 
-**客户端状态：部分验证（2026-11-29，v0.2.2）。** Windows Codex 已完成真实课程登记、同步和知识关联验收，偏好读取、完整重启后原生读取与分页通过。早期 CLI 批准/取消和合成读写保留为历史证据；Desktop 全场景与 OS 隔离仍未完整验证。见 [最终门禁报告](../V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。
+v0.2.3 的内置规则包含中文授课与续课交接；重新连接后读取 `get_course_rules` 核对版本 `3`。
+
+**历史客户端状态：部分验证（2026-11-29，v0.2.2）。** Windows Codex 已完成真实课程登记、同步和知识关联验收，偏好读取、完整重启后原生读取与分页通过。早期 CLI 批准/取消和合成读写保留为历史证据；Desktop 全场景与 OS 隔离仍未完整验证。见 [最终门禁报告](../V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。
 
 ## Requirements
 

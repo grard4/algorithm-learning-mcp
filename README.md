@@ -171,4 +171,4 @@ python cli.py restore backups\backup-2026-01-01.sqlite3 data\restored.sqlite3
 
 ## 发布验收与更多文档
 
-当前验收见 [最终发布门禁报告](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。PR #1/#2、第二至四轮审计及早期客户端失败均为历史证据，保留在对应报告中；不作为 v0.2.2 最终 SHA 的 CI 或完整客户端覆盖证明。
+当前验收见 [v0.2.3 发布说明](docs/V0_2_3_RELEASE.md)。PR #1/#2、第二至四轮审计及早期客户端失败均为历史证据，保留在对应报告中；不作为 v0.2.3 最终 SHA 的 CI 或完整客户端覆盖证明。
