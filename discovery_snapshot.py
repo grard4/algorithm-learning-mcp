@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -9,7 +10,7 @@ import tempfile
 import time
 
 from kb import KBError, digest
-from source_tree import ROOTS, SourceTree
+from source_tree import ROOTS, SourceTree, MAX_FILES, generation, identity
 
 MAX_BYTES = 8 * 1024 * 1024
 
@@ -82,15 +83,74 @@ def observation(tree):
                 home=str(tree.canonical), roles=roles)
 
 
-def proposal(tree, raw):
+def audit_legacy(raw):
+    counts = dict(valid=0, invalid=0, missing=0, duplicate=0)
     try:
-        version = decode(raw)['version']
-        if type(version) is not int:
-            version = None
-    except (KeyError, TypeError, ValueError, RecursionError):
-        version = None
-    return dict(old_version=version, new_version=3, original_sha256=hashlib.sha256(raw).hexdigest(),
-                identity=observation(tree))
+        data = decode(raw)
+    except (ValueError, RecursionError):
+        data = None
+    if not isinstance(data, dict):
+        counts['invalid'] += 1
+        data = {}
+    version = data.get('version')
+    required = {'version','root','since','paths','identities'}
+    if version == 2:
+        required.add('roots')
+    counts['missing'] = len(required - data.keys())
+    counts['invalid'] += len(data.keys() - required)
+
+    def valid_hash(x):
+        return isinstance(x,str) and len(x)==64 and all(c in '0123456789abcdef' for c in x)
+
+    if type(version) is not int or version not in (1,2) or not valid_hash(data.get('root')):
+        counts['invalid'] += 1
+    since = data.get('since')
+    if type(since) not in (int,float) or not 0 <= since <= sys.float_info.max or not math.isfinite(since):
+        counts['invalid'] += 1
+    if version == 2:
+        roots = data.get('roots')
+        if (not isinstance(roots,dict) or set(roots)!=set(ROOTS)
+                or any(v is not None and not valid_hash(v) for v in roots.values())):
+            counts['invalid'] += 1
+    sizes = {}
+    for field in ('paths','identities'):
+        values = data.get(field)
+        if not isinstance(values,list) or len(values)>MAX_FILES:
+            counts['invalid'] += int(field in data)
+            continue
+        seen = set()
+        for value in values:
+            if not valid_hash(value):
+                counts['invalid'] += 1
+            elif value in seen:
+                counts['duplicate'] += 1
+            else:
+                counts['valid'] += 1
+                seen.add(value)
+        sizes[field] = len(seen)
+    # Vanished paths and hard links can legitimately leave fewer distinct IDs.
+    if sizes.get('identities',0) > sizes.get('paths',0):
+        counts['invalid'] += 1
+    if any(counts[k] for k in ('invalid','missing','duplicate')):
+        raise KBError('INVALID_LEGACY_INVENTORY', json.dumps(counts,sort_keys=True))
+    return data, counts
+
+
+def inventory(tree):
+    files = []
+    for p in tree:
+        s = tree.check(p)
+        files.append((tree.parts(p), identity(s), generation(s)))
+    dirs = [(parts, key, tree.generations[parts]) for parts,key in tree.dirs.items()]
+    tree.validate_roots()
+    return dict(format=1, files=len(files), directories=len(dirs), strength='weak',
+                sha256=digest([sorted(dirs), sorted(files)]))
+
+
+def proposal(tree, raw):
+    old, audit = audit_legacy(raw)
+    return dict(old_version=old['version'], new_version=3, original_sha256=hashlib.sha256(raw).hexdigest(),
+                identity=observation(tree), audit=audit, inventory=inventory(tree))
 
 
 def migration(config, home, confirm=None):

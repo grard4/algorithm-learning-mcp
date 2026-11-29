@@ -295,6 +295,7 @@ def run(kb,home,discover=False,initial=False):
             # Fail closed for unknown sources without stopping registered chats.
             # Preserve the broken snapshot and emit a visible discovery error.
             results.append({**error_response(exc), 'scope':'discovery'})
+    ambiguous_exclusions = 0
     for p in paths:
         # 未来发现只处理系统安装之后的新文件；不扩大到其他历史聊天。
         match = re.fullmatch(r'rollout-(?:\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d-)?(.+?)\.jsonl(?:\.zst)?', p.name)
@@ -308,8 +309,12 @@ def run(kb,home,discover=False,initial=False):
         try:
             # A witnessed historical object can be rejected before re-opening
             # its directory chain. Positive decisions still require a fresh check.
-            if not is_known and (boundary is None or boundary.excluded(p,paths.files[p])):
-                continue
+            if not is_known:
+                if boundary is None:
+                    continue
+                if boundary.excluded(p,paths.files[p]):
+                    ambiguous_exclusions += 1
+                    continue
             stat=paths.check(p); signature=(identity(stat),stat.st_size,stat.st_mtime_ns,is_known)
             if not is_known and (boundary is None or not boundary.allows(p,stat)): continue
             if _scanned.get(str(p))==signature:continue
@@ -334,6 +339,9 @@ def run(kb,home,discover=False,initial=False):
         except Exception as e:
             # Opaque correlation key: diagnose a failed source without exposing its path.
             results.append({**error_response(e),'source_id':digest(str(p))})
+    if ambiguous_exclusions:
+        results.append({'scope':'discovery', 'identity_status':boundary.identity_status,
+                        'historical_matches':ambiguous_exclusions})
     report(kb); return results
 def acquire_worker_lock(path):
     """One worker per database, using the platform's native advisory lock."""

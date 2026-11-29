@@ -3,6 +3,12 @@ import re
 
 from kb import KBError
 
+LEGACY_NAMES = {
+    'english': 'en', '英文': 'en', '英语': 'en', '简体中文': 'zh-Hans',
+    '中文': 'zh-Hans', 'simplified chinese': 'zh-Hans', 'japanese': 'ja',
+    '日本語': 'ja', '日语': 'ja', 'french': 'fr', '法语': 'fr',
+}
+
 
 def tag(value):
     if not isinstance(value, str) or len(value) > 63 or not re.fullmatch(
@@ -13,24 +19,37 @@ def tag(value):
 
 def resolve(prefs, requested=None, confirmed=None, comments=None):
     saved = {}
-    legacy = set()
+    legacy = {'course': set(), 'comment': set()}
+    unresolved = set()
     for line in prefs.get('text', '').splitlines():
         # Unambiguous standalone declarations only. Never classify arbitrary prose.
-        old = re.fullmatch(r'[-*]?\s*(?:Teaching language|授课语言)\s*[:：]\s*(English|英文|英语|简体中文|中文|Japanese|日本語|日语|French|法语)\s*[.。]?',
+        old = re.fullmatch(r'[-*]?\s*(Teaching language|授课语言|Comment language|注释语言)\s*[:：]\s*(.*?)[.。]?',
                            line.strip(), re.I)
         if old:
-            value = old[1].lower()
-            legacy.add('en' if value in ('english','英文','英语') else
-                       'ja' if value in ('japanese','日本語','日语') else
-                       'fr' if value in ('french','法语') else 'zh-Hans')
+            key = 'course' if old[1].lower() in ('teaching language', '授课语言') else 'comment'
+            value = LEGACY_NAMES.get(old[2].strip().lower())
+            if value:
+                legacy[key].add(value)
+            elif old[2].strip().lower() not in (
+                    'simplified chinese, consistent with the built-in course rules',
+                    'same as the selected teaching language unless explicitly specified'):
+                unresolved.add(key)
         marker = re.fullmatch(r'<!-- (course|comment)-language:\s*(.*?)\s*-->', line.strip())
         if marker:
             key, value = marker.groups()
             if key in saved:
                 raise KBError('INVALID_LANGUAGE', '同类语言标记只能出现一次')
             saved[key] = tag(value)
-    if 'course' not in saved and len(legacy) == 1:
-        saved['course'] = legacy.pop()
+    for key, values in legacy.items():
+        override = requested or confirmed if key == 'course' else comments
+        if key in saved or override:
+            continue
+        if len(values) > 1:
+            raise KBError('LANGUAGE_CONFLICT', f'{key} 语言声明冲突，请确认语言')
+        if len(values) == 1:
+            saved.setdefault(key, next(iter(values)))
+        elif key in unresolved:
+            raise KBError('UNRESOLVED_LANGUAGE', f'{key} 语言声明无法解析，请确认语言')
     for value in (requested, confirmed, comments):
         if value is not None:
             tag(value)

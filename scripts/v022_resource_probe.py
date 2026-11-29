@@ -75,7 +75,8 @@ def probe(case):
             reads = []
             for _ in range(5):
                 tick = time.perf_counter()
-                assert sync.run(kb, home, discover=True) == []
+                assert sync.run(kb, home, discover=True) == [
+                    dict(scope='discovery', identity_status='RECONFIRM_REQUIRED', historical_matches=units)]
                 reads.append({'seconds': time.perf_counter()-tick, 'peak_rss_bytes': peak_rss()})
             size = sum(p.stat().st_size for p in (root/'config').glob('*'))
         else:

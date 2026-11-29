@@ -24,10 +24,15 @@ def layout(tmp_path):
     return home, config
 
 
-@pytest.mark.parametrize('raw', [b'{"version":1}', b'{"version":2}', b'{broken'])
-def test_explicit_upgrade_retries_after_interruption(layout, raw, monkeypatch):
+@pytest.mark.parametrize('version', [1,2])
+def test_explicit_upgrade_retries_after_interruption(layout, version, monkeypatch):
     home, config = layout
-    legacy, current = snapshots.locations(config, SourceTree(home))
+    tree = SourceTree(home)
+    legacy, current = snapshots.locations(config, tree)
+    data = dict(version=version,root=tree.home_id,since=0,paths=[],identities=[])
+    if version==2:
+        data['roots']=tree.roots
+    raw=json.dumps(data).encode()
     legacy.write_bytes(raw)
     with pytest.raises(KBError):
         discovery.Boundary(config, home, [], 0)
@@ -76,10 +81,12 @@ def test_injected_weak_collision_never_opens_unknown(layout, monkeypatch, role):
     home, config = layout
     monkeypatch.setattr(sync, 'ROOT', config.parent)
     db = KB(config.parent/'synthetic.db')
+    (home/role/'rollout-unknown.jsonl').touch()
     first = SourceTree(home)
     original = snapshots.observation(first)
     discovery.Boundary(config, home, first, 0)
     folder = home/role
+    (folder/'rollout-unknown.jsonl').unlink()
     folder.rmdir()
     folder.mkdir()
     (folder/'rollout-unknown.jsonl').write_bytes(b'fixture')
@@ -90,7 +97,8 @@ def test_injected_weak_collision_never_opens_unknown(layout, monkeypatch, role):
     monkeypatch.setattr(sync, 'sources', lambda _: tree)
     monkeypatch.setattr(sync, 'read_bytes', lambda *args: pytest.fail('opened unknown body'))
     results = sync.run(db, home, discover=True)
-    assert results and all(r.get('needs_registration') for r in results)
+    assert discovery.Boundary(config,home,tree,0).identity_status == 'RECONFIRM_REQUIRED'
+    assert results == [dict(scope='discovery',identity_status='RECONFIRM_REQUIRED',historical_matches=1)]
     assert db.rows('SELECT * FROM conversations') == []
 
 
@@ -98,9 +106,12 @@ def test_real_inode_reuse_sample(layout, monkeypatch):
     home, config = layout
     role = home/'sessions'
     initial = role.stat()
+    original_path = role/'rollout-unknown.jsonl'
+    original_path.touch()
     db = KB(config.parent/'sample.db')
     monkeypatch.setattr(sync, 'ROOT', config.parent)
     sync.run(db, home, discover=True)
+    original_path.unlink()
     for _ in range(1024):
         role.rmdir()
         role.mkdir()
@@ -111,5 +122,9 @@ def test_real_inode_reuse_sample(layout, monkeypatch):
         pytest.skip('actual sampled root ID was not reused in 1024 attempts')
     (role/'rollout-unknown.jsonl').write_bytes(b'synthetic')
     monkeypatch.setattr(sync, 'read_bytes', lambda *a: pytest.fail('opened after actual reuse'))
-    sync.run(db, home, discover=True)
+    result = sync.run(db, home, discover=True)
+    if snapshots.observation(SourceTree(home))['roles']['sessions']['birth_ns'] != getattr(initial,'st_birthtime_ns',None) or getattr(current,'st_gen',None) != getattr(initial,'st_gen',None):
+        assert result[0]['error']['code'] == 'INVALID_DISCOVERY_BOUNDARY'
+    else:
+        assert result == [dict(scope='discovery',identity_status='RECONFIRM_REQUIRED',historical_matches=1)]
     assert not db.rows('SELECT id FROM conversations')

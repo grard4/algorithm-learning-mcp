@@ -13,7 +13,7 @@ import time
 from kb import KBError, digest
 from source_tree import SourceTree, MAX_FILES
 
-from discovery_snapshot import decode, invalid, locations, observation, proposal, publish, read
+from discovery_snapshot import audit_legacy, decode, invalid, locations, observation, proposal, publish, read
 
 
 def identity(stat):
@@ -34,8 +34,9 @@ class Boundary:
             raise KBError('INVALID_DISCOVERY_BOUNDARY', '无法确认发现目录身份；需显式登记')
         legacy, self.path = locations(config, self.tree)
         observed = observation(self.tree)
-        legacy_plan = proposal(self.tree, read(legacy)) if legacy.exists() else None
+        legacy_raw = read(legacy) if legacy.exists() else None
         if not self.path.exists():
+            legacy_plan = proposal(self.tree, legacy_raw) if legacy_raw is not None else None
             if legacy_plan is not None and receipt != dict(plan=legacy_plan, confirmation=digest(legacy_plan)):
                 raise invalid()
             started = time.time()
@@ -55,17 +56,16 @@ class Boundary:
                     identities.add(key)
             self.tree.validate_roots()
             if legacy_plan is not None and legacy_plan['old_version'] in (1, 2):
-                old = decode(read(legacy))
+                old, _ = audit_legacy(legacy_raw)
                 for key, target in [('paths', names), ('identities', identities)]:
-                    values = old.get(key)
-                    if isinstance(values, list):
-                        target.update(x for x in values if isinstance(x, str) and len(x) == 64
-                                      and all(c in '0123456789abcdef' for c in x))
+                    target.update(old[key])
                     if len(target) > MAX_FILES:
                         raise invalid()
             raw = json.dumps({'version': 3, 'identity': observed, 'receipt': receipt,
                               'roots': self.tree.roots, 'root': root_id, 'since': max(cutoff, started),
                               'paths': sorted(names), 'identities': sorted(identities)}).encode()
+            if legacy_plan is not None and proposal(SourceTree(home), read(legacy)) != legacy_plan:
+                raise invalid()
             publish(self.path, raw)
         try:
             data = decode(read(self.path))
@@ -74,13 +74,20 @@ class Boundary:
                     data['root'] != root_id or data['roots'] != self.tree.roots):
                 raise ValueError('identity')
             self.receipt = data['receipt']
-            expected = None if legacy_plan is None else dict(plan=legacy_plan, confirmation=digest(legacy_plan))
-            if self.receipt != expected:
-                raise ValueError('confirmation')
-            if legacy_plan is not None:
-                backup = config/(legacy.name + '.' + legacy_plan['original_sha256'] + '.bak')
-                if read(backup) != read(legacy):
+            if legacy_raw is not None:
+                plan = self.receipt['plan']
+                old, counts = audit_legacy(legacy_raw)
+                if (plan['original_sha256'] != digest(legacy_raw) or plan['identity'] != observed
+                        or plan.get('audit') != counts or plan['old_version'] != old['version']
+                        or plan['new_version'] != 3 or not isinstance(plan.get('inventory'),dict)
+                        or self.receipt['confirmation'] != digest(plan)):
+                    raise ValueError('confirmation')
+                backup = config/(legacy.name + '.' + plan['original_sha256'] + '.bak')
+                if read(backup) != legacy_raw:
                     raise ValueError('backup')
+            elif self.receipt is not None:
+                raise ValueError('missing original')
+            self.identity_status = 'RECONFIRM_REQUIRED'
             self.since = data['since']
             if not math.isfinite(self.since) or self.since < 0:
                 raise ValueError('timestamp')
