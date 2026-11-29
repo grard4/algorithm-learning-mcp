@@ -1,8 +1,8 @@
 # Algorithm Learning MCP
 
-The current stable release is **v0.2.1** (2026-11-28, `df6c340`), published and merged into main. Its 12 Windows/Linux/macOS × Python 3.11–3.14 test jobs and dependency audit passed (Actions 46150934512). This branch is the **v0.2.2 release candidate**, addressing A12/A13/A14; see the [candidate report](V0_2_2_REMEDIATION_REPORT.md) for validation status. Supported scope is trusted local single-user operation only. A04 remains PARTIAL; public multi-tenant deployment is unsupported. See the [round-three report](THIRD_ROUND_REMEDIATION_REPORT.md) for historical conclusions.
+Stable release **v0.2.2** (2026-11-29) fixes A12/A13/A14 and synchronization, pagination, timestamp and Windows worker issues found during real-course acceptance. Decision: **CONDITIONALLY_READY**, for trusted local single-user operation only. A04 remains PARTIAL; public and multi-tenant deployment are unsupported. See the [final release gate report](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md).
 
-Candidate implementation `d45773d` passed all 13 jobs in Actions `46155676605`: each of 12 native runner environments passed 221 tests with no failures/skips, plus resource and upgrade probes. A04 still lacks process memory limits, aggregate concurrency quotas, whole-task deadlines, cumulative disk quotas and guaranteed cleanup after forced termination. This candidate masks local paths in MCP responses; new sources without reliable birthtime require explicit registration. The user production installation and real-course acceptance have not been upgraded/tested for v0.2.2.
+Runtime commit `e59d58e9f31c41ea953a449252a532b483798887` passed all 13 jobs in Actions [46210607947](https://github.com/grard4/algorithm-learning-mcp/actions/runs/46210607947). Each of 12 OS/Python environments passed 257 regression tests and 14 independent checks, without failures or skips. Windows installation, a user-generated balanced-tree course and native reads after a full Codex restart passed. The release commit also includes documentation updates; its own complete CI and exact SHA are recorded in the GitHub Release evidence, rather than inferred from older CI. Install the `v0.2.2` tag; this release does not merge the candidate into main.
 
 [简体中文（默认）](README.md) | English
 
@@ -33,6 +33,7 @@ A model-independent MCP server for algorithm and programming-contest learning. O
 ```powershell
 git clone https://github.com/grard4/algorithm-learning-mcp.git
 cd algorithm-learning-mcp
+git checkout --detach v0.2.2
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -92,7 +93,7 @@ Full schemas and examples are discoverable through MCP `tools/list`; the server 
 
 | Agent | Compatibility status | Real client test |
 |---|---|---|
-| OpenAI Codex | Partially verified | CLI approval/cancellation and knowledge read/write tested; other capabilities remain partial |
+| OpenAI Codex | Partially verified | Real-course, preference reads and post-restart native reads tested; full coverage remains partial |
 | Claude Desktop | Theoretically compatible; unverified | Not run |
 | Claude Code | Theoretically compatible; unverified | Not run |
 | Cursor | Theoretically compatible; unverified | Not run |
@@ -118,7 +119,7 @@ Full schemas and examples are discoverable through MCP `tools/list`; the server 
 | Gemini Code Assist | Theoretically compatible; unverified | Not run |
 | AnythingLLM | Theoretically compatible; unverified | Not run |
 
-Configuration samples are references, not guarantees. Where current official config details could not be confirmed, no fields or paths are guessed. **Connection or tool discovery alone does not mean full compatibility.** See [the evidence report](docs/AGENT_COMPATIBILITY.md) and [client references](docs/clients/README.md).
+Configuration samples are references, not guarantees. For the dated configuration research, where official config details could not be confirmed, no fields or paths are guessed. **Connection or tool discovery alone does not mean full compatibility.** See [the evidence report](docs/AGENT_COMPATIBILITY.md) and [client references](docs/clients/README.md).
 
 The server protocol implementation is shared; there is no per-agent server fork. New conversation detection and transcript ingestion remain client-specific; the server does not listen to every Agent chat in real time. The advanced C2.3 concept API is read-only; this derivative does not yet ship the reviewed concept-link import/admin workflow, so a blank database reports `not_indexed` until links are imported through a separately reviewed path.
 
@@ -154,10 +155,10 @@ LICENSE contains the unchanged official English terms. Explanatory summaries do 
 
 On 2026-11-27, PR #1 audit fixes were merged; PR #2 delivers built-in course rules version `2`. That PR #2 functional commit passed 88 local tests and all 13 CI jobs (historical evidence). See [test matrix](TEST_MATRIX.md), [rule verification](docs/COURSE_RULES_VERIFICATION.md), and [release readiness](RELEASE_READINESS.md) for exact commits and scope. The existing `v0.1.1` tag predates these code changes. Earlier client and test results below retain their historical scope and do not validate the new rules in real clients.
 
-On 2026-11-27, 16 isolated tests passed. Real Codex CLI approval, cancellation, creation, reads, update and audit were tested with synthetic data. Preference-tool execution, full Desktop coverage and OS isolation remain unverified. The Windows sandbox runtime issue is a disclosed limitation, not a successful isolation test. Third-party dependencies are installed separately, not bundled. See docs/CODEX_INTEGRATION_TEST.md.
+On 2026-11-27, 16 isolated tests passed. Real Codex CLI approval, cancellation, creation, reads, update and audit were tested with synthetic data. Full Desktop coverage and OS isolation remain unverified; preference reads and the scoped real-course workflow now pass. The Windows sandbox runtime issue is a disclosed limitation, not a successful isolation test. Third-party dependencies are installed separately, not bundled. See docs/CODEX_INTEGRATION_TEST.md.
 
 See [installation](docs/INSTALLATION.md), [configuration](docs/CONFIGURATION.md), [usage](docs/USER_GUIDE.md), [security](docs/SECURITY.md), [third-party dependencies](docs/THIRD_PARTY.md), and [release acceptance](docs/FINAL_RELEASE_ACCEPTANCE.md). These reports are maintained in Simplified Chinese.
 
 ## Second audit round
 
-The isolated second-round branch retires unsafe legacy writes, sanitizes system errors, bounds imports and sync resources, and preserves archive recovery. Windows Python 3.12 and 3.14 each passed 154 tests; ten isolated resource probes behaved as expected. Course-rule text and current migration SQL remain unchanged. See [round-two test matrix](ROUND2_TEST_MATRIX.md) for current CI evidence and unverified scope. This remains a trusted single-user local service, not an authenticated public or multi-tenant deployment.
+See the [final v0.2.2 report](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md) for current evidence. Earlier PR and audit reports retain their historical scope and failures; their CI results do not substitute for release-commit CI.

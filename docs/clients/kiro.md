@@ -1,5 +1,7 @@
 # Kiro setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** not installed. Kiro documents local stdio and remote HTTP/SSE MCP surfaces, but this project has not run in Kiro.
 
 Open Kiro: Open user MCP config (JSON) or workspace MCP config, then add:

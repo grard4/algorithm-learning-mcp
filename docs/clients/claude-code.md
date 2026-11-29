@@ -1,5 +1,7 @@
 # Claude Code 接入说明
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 状态：理论兼容，待验证。本机未安装 Claude Code，版本、握手、工具调用、进度写入与偏好读取均未实测。
 
 官方入口：https://code.claude.com/docs/en/mcp

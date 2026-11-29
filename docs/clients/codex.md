@@ -1,10 +1,10 @@
 # OpenAI Codex setup
 
-**客户端状态：部分验证。** Windows 上的真实 Codex CLI 已完成初始化、工具发现、用户批准/取消，以及合成知识创建、读取、更新和审计。早期非交互调用失败已由独立交互会话验证闭环；不代表 Desktop 全场景、偏好工具或 OS 隔离已验证。详见 [真实调用验收](../CODEX_INTEGRATION_TEST.md)。
+**客户端状态：部分验证（2026-11-29，v0.2.2）。** Windows Codex 已完成真实课程登记、同步和知识关联验收，偏好读取、完整重启后原生读取与分页通过。早期 CLI 批准/取消和合成读写保留为历史证据；Desktop 全场景与 OS 隔离仍未完整验证。见 [最终门禁报告](../V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。
 
 ## Requirements
 
-- Codex CLI/Desktop with MCP support (this environment reported CLI 0.171.0-alpha.13.2 on Windows 11).
+- Codex CLI/Desktop with MCP support (historical CLI testing reported 0.171.0-alpha.13.2 on Windows 11; this is not a latest-version claim).
 - Python environment with the project requirements installed.
 - Writable, learner-owned SQLite and preferences paths.
 

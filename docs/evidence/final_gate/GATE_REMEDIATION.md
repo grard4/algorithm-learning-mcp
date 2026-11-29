@@ -1,5 +1,7 @@
 # 2026-11-29 最终门禁补修
 
+> 历史证据：以下结果和待办仅描述记录时点。v0.2.2 当前结论见 [最终门禁报告](../../V0_2_2_FINAL_RELEASE_GATE_REPORT.md)；最终标签提交的 CI 见 Release 发布证据。
+
 独立门禁在 `ab15fa4abddae7467b414c7033979fceb08ca148` 得到 NOT_READY。此目录原始 `ci-final.json`、`summary.json`、`independent.xml`、复现 JSON 和校验清单描述该历史候选，保留作为红灯证据；不要将它们误认作后续修复的最终 CI。
 
 ## 修复与回归

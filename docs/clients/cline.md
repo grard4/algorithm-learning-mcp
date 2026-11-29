@@ -1,5 +1,7 @@
 # Cline setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** not installed. An authoritative current Cline MCP configuration reference and exact file path were not confirmed during this release audit, so no client-specific config is asserted here.
 
 Requirements to confirm before use: current Cline version, its MCP settings interface/schema, whether it supports local stdio on the selected OS, and how it handles server environment variables. Use the same `server.py` and dedicated `ALGORITHM_KB` once confirmed. Verify discovery, `get_learning_preferences`, a read, and a disposable evidence-backed update. Example: not provided pending official schema confirmation.

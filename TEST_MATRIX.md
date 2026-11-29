@@ -1,5 +1,7 @@
 # 测试矩阵
 
+> 当前 v0.2.2（2026-11-29）：运行代码 `e59d58e` 的 [Actions 46210607947](https://github.com/grard4/algorithm-learning-mcp/actions/runs/46210607947) 已下载核对全部 13 份产物；12 组 Windows/Ubuntu/macOS × Python 3.11–3.14 各 257 回归 + 14 独立门禁，0 failures/errors/skipped；每组 17 资源场景、真实 v0.2.1 升级通过，依赖审计 62 项 0 已知漏洞。最终标签提交的独立完整 CI 见 Release 证据。本机真实课程和重启后只读验收单独记录在 [最终门禁报告](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。以下旧计数、待办及 CI 为对应阶段历史，不替代本轮结果。
+
 > 本文保留PR #1/#2的验收历史。第二轮当前结果见 [第二轮测试矩阵](ROUND2_TEST_MATRIX.md)。
 
 > 当前结果见下节“PR #2 当前验证”。后文“PR #1 审计基线”保留当时的 79 项、21 工具及覆盖率，不能作为当前版本的计数。所有工程测试使用隔离合成数据。

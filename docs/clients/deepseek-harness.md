@@ -1,5 +1,7 @@
 # DeepSeek Harness setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** not installed. An authoritative MCP server configuration reference for a product named “DeepSeek Harness” could not be confirmed in this audit. Do not infer support from DeepSeek models or API compatibility.
 
 Status: theoretical MCP connection only if the specific harness implements the standard client-side MCP handshake and tool calls. Exact config path/schema: pending official documentation. No example is supplied to avoid inventing fields.

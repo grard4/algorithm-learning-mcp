@@ -1,5 +1,7 @@
 # Zed setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** not installed. Zed's official docs list MCP Tools and Prompts support; full MCP feature parity is not claimed.
 
 Add a server in Settings > AI > MCP Servers. The JSON schema/path must follow the installed Zed version's settings UI; this guide does not assume a configuration file shape. Choose local stdio and enter the Python venv executable and `server.py`, then set `ALGORITHM_KB` and `ALGORITHM_PREFERENCES` in the server's supported environment field if offered. Verify tool discovery and call preferences plus a read/write test.

@@ -1,5 +1,7 @@
 # Gemini Code Assist 接入状态
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 状态：理论兼容，待验证。本机未安装，客户端版本、MCP 支持范围、传输方式、配置路径和字段尚未完成官方文档核实，不提供猜测配置。
 
 官方文档入口（本轮未完成页面内容核验）：https://cloud.google.com/gemini/docs/codeassist/

@@ -1,29 +1,35 @@
 # 变更记录
 
-## v0.2.2 candidate — 2026-11-28
+## v0.2.2 — 2026-11-29
+
+- 正式发布范围：受信任本机单用户；CONDITIONALLY_READY，A04 仍 PARTIAL。运行代码完成三平台 × Python 3.11–3.14 CI，各 257 回归 + 14 独立门禁。已完成本机升级、用户真实课程及完整 Codex 重启后原生读取；边界见 [最终门禁报告](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。
 
 - 真实课程验收补修：导入与同步接受最多九位小数秒，兼容 PowerShell 七位时间戳，保留原文精度及幂等语义。
 - 未加引号路径候选在中英文分句标点处结束，避免斜杠短语连带遮挡后续多句摘要；歧义斜杠片段仍保守脱敏，不宣称自然语言与路径可完全区分。新增精度、原子拒绝、摘要边界及真实 MCP 分页回归。
 
 - 2026-11-29 最终门禁补修：中文紧邻 POSIX 路径也脱敏；完整投影后再分页，避免公共包装器再次解释 URL/JSON 片段而改变内容与 offset/total_chars。
 - 发现快照损坏、源根身份变化或快照发布失败时，记录 scope=discovery 错误并停止未知来源发现，已登记聊天仍可同步。文件名命中不是登记授权，解析出的未知聊天不会借此导入。
-- 新增 11 项持续回归与 14 项独立门禁检查，均纳入三平台 CI；本机真实课程验收仍须由用户生成课程后完成。
+- 新增 11 项持续回归与 14 项独立门禁检查，均纳入三平台 CI；本机真实课程验收及补修后完整重启复读已完成，详见最终门禁报告。
 - 三平台独立验收额外发现并修复 Windows 非 UTF-8 输出编码下 worker 错误 JSON 无法输出的问题；使用 JSON Unicode 转义保留内容和退出语义，并增加强制 ASCII 输出回归。
 
 - A14: public MCP projections redact internal paths (including nested audit JSON and paginated text); framework validation errors no longer echo arguments. Original internal evidence is retained.
 - A12: count and delimit each Zstandard frame before bounded decoding; remove the second decompression pass. Preserve byte/output/window/ratio limits and valid multi-frame input.
 - A13: replace ctime-based discovery with a persistent inventory and birthtime checks. Sources without reliable birthtime require explicit registration. Keep registered-course priority and exclusions; reject incomplete inventories.
-- A15: distinguish the published v0.2.1 release from this unmerged candidate; retain historical audit results. Add cross-platform resource and actual v0.2.1 upgrade smoke checks.
-- A04 remains PARTIAL. Scope: trusted local single-user only; no public multi-tenant support. Candidate results: V0_2_2_REMEDIATION_REPORT.md.
+- A15: distinguish v0.2.1 from v0.2.2 and keep main separate from the tagged candidate; retain historical audit results. Add cross-platform resource and actual v0.2.1 upgrade smoke checks.
+- A04 remains PARTIAL. Scope: trusted local single-user only; no public multi-tenant support. Final results: docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md.
 
 
-## Unreleased — 续课输入与发现范围（2026-11-28）
+## v0.2.1 — 2026-11-28
+
+发布提交 `df6c3401d5829cbf99b2734120b9440397acc633`；以下为已纳入该版本的阶段记录，其当时的“未发布/未推送”及计数不代表当前状态。
+
+### 续课输入与发现范围（2026-11-28）
 
 - 初始化指引要求按名称发现工具、按需展开单个定义，普通续课优先专题摘要；新增短交接记录流程，明确不能自动压缩客户端历史。
 - 自动发现支持本机 UUID 排除清单，已登记课程优先；资源限制、手动同步和原始归档不变。扫描错误增加不透明源标识，不泄露绝对路径。
 - 新增 4 项发现边界测试；全量 186 项回归、静态及依赖一致性检查通过。重启后真实 Codex 续课调用和同步通过；未缓存输入降低但总量基本持平，跨课程差异不能直接归因于改动。
 
-## Unreleased — 第四阶段发布候选验收（2026-11-28）
+### 第四阶段发布候选验收（2026-11-28）
 
 - 独立复核第三轮 A09/A10/A11 修复，并在 Windows Python 3.14.7 隔离环境重跑质量门禁：176 项通过；静态检查、依赖一致性和漏洞扫描通过。
 - 增加 A04 接近预算样本、拒绝路径及四个并发独立会话的实测结果；A04 仍为 `PARTIAL`，没有添加进程级资源上限或修改同步代码。
@@ -33,14 +39,14 @@
 - 新增 `sync-sources-v1` 加法迁移及旧 `core-v1` 游标映射回填；冻结的 `core-v1` SQL/checksum 未修改。全量门禁 182 项通过，专项 24 项通过，资源探针 10/10。
 - 本候选包含数据库迁移；生产升级前需要备份和副本演练，迁移后不能只回退到不认识该账本的旧代码。
 
-## Unreleased — 第三轮复核（2026-11-27）
+### 第三轮复核（2026-11-27）
 
 - A09 单位错误未复现：0.25.0 C 后端按字节限制窗口，保留 8 MiB；增加真实帧边界、直接解码对照、拒绝无写入与重试测试。
 - A10 CLI 错误字典退出码改为 1；命令参数与服务初始化失败输出结构化 JSON；成功的旧形状结果仍退出 0。
 - A11 修复不存在 ID、自定义字段名及 Schema 非法值的错误回显；保留标准字段定位、约束类别和安全诊断。
 - 本地双 Python 各 176 项通过，10 个资源探针通过。A04 保持 PARTIAL；远程 CI、第三方实机及本轮生产升级未验证。
 
-## 先前源码交付 — 第二轮审计修复（2026-11-27）
+### 先前源码交付 — 第二轮审计修复（2026-11-27）
 
 - 完成本机备份、升级与真实Codex课程验收，补充验收范围及课程文件修正记录；不将其他客户端或视觉渲染标记为已验证。
 
@@ -50,7 +56,7 @@
 - 逻辑拒绝先于归档发布，保留幂等重试、缺失文件恢复及损坏拒绝；修复首次同步未提供可选canonical时报错。
 - 新增安全回归、跨平台资源探针、成本测量与Schema演进设计；未修改固定规则正文或生产Schema。
 
-## 先前源码交付 — 内置课程规则与审计修复（2026-11-27，未新增标签）
+### 先前源码交付 — 内置课程规则与审计修复（2026-11-27，未新增标签）
 
 以下变更通过 PR #1（审计修复）及 PR #2（固定课程规则）交付源码，尚未单独创建新版本标签或 Release；既有 v0.1.1 不包含这些代码变更。
 

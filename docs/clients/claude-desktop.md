@@ -1,5 +1,7 @@
 # Claude Desktop setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** not installed here. Current Anthropic guidance recommends Desktop Extensions / MCP Bundles (`.mcpb`) for local MCP servers; the simpler user flow installs a bundle from Settings > Desktop app > Extensions. Custom bundles are installed with Settings > Desktop app > Manage Extensions > Advanced settings > Install Extension.
 
 This repository currently ships a Python MCP server but does not yet ship a validated MCPB manifest/bundle. Do not use a guessed manual JSON path. To make a tested/portable Desktop package, the project needs an MCPB manifest with declared Python runtime/dependencies and user-configurable database/preferences paths, then `mcpb pack`; this packaging step is not complete.

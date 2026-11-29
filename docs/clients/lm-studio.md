@@ -1,5 +1,7 @@
 # LM Studio setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** the client is not installed in this test environment. Exact official MCP configuration schema, configuration path, transport support, and supported version were not confirmed in this audit.
 
 This server can be tested with the client only if its official documentation confirms an MCP client that supports local stdio or Streamable HTTP. Use the same `server.py` and a dedicated learner database; do not copy another client's config syntax. No configuration example is provided while the official schema is unconfirmed.

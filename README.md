@@ -1,8 +1,8 @@
 # 算法学习 MCP 服务器
 
-当前正式版本为 **v0.2.1**（2026-11-28，`df6c340`），已发布并合入 main；该提交的 Windows、Linux、macOS × Python 3.11–3.14 共 12 个测试作业及依赖审计均通过（Actions 46150934512）。本分支为 **v0.2.2 发布候选**，修复 A12/A13/A14；候选验收状态见 [报告](V0_2_2_REMEDIATION_REPORT.md)。适用范围仅为受信任的本机单用户，A04 仍为 PARTIAL，不支持公网多租户服务。历史结论见 [第三轮报告](THIRD_ROUND_REMEDIATION_REPORT.md)。
+正式版本 **v0.2.2**（2026-11-29）修复 A12/A13/A14 及真实课程验收发现的同步、分页、时间戳和 Windows worker 输出问题。发布范围仅为受信任的本机单用户；验收结论 **CONDITIONALLY_READY**，A04 仍为 PARTIAL，不支持公网或多租户部署。见 [最终发布门禁报告](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。
 
-候选实现 `d45773d` 的 Actions `46155676605` 已通过全部 13 个作业；12 组实机环境各 221 项测试，0 失败/跳过，并完成资源和升级验收。A04 仍缺少进程内存硬限制、聚合并发配额、整体超时、累计磁盘配额和强杀后清理保证。候选会遮蔽 MCP 中的本机路径；缺少可靠创建时间的新来源需显式登记。尚未升级用户生产安装或开展 v0.2.2 真实课程验收。
+运行代码 `e59d58e9f31c41ea953a449252a532b483798887` 已通过 Actions [46210607947](https://github.com/grard4/algorithm-learning-mcp/actions/runs/46210607947)：13 个作业全部通过，12 组系统/Python 环境各 257 项回归、14 项独立门禁，无失败或跳过。Windows 本机升级、真实平衡树课程及完整 Codex 重启后只读验收已完成。最终发布提交还包含说明更新，其自身完整 CI 与准确 SHA 见 GitHub Release 的发布证据；旧提交的 CI 不替代该检查。安装请固定到 `v0.2.2` 标签，main 未随本次发布合并。
 
 简体中文（默认） | [English](README.en.md)
 
@@ -33,6 +33,7 @@
 ```powershell
 git clone https://github.com/grard4/algorithm-learning-mcp.git
 cd algorithm-learning-mcp
+git checkout --detach v0.2.2
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -96,11 +97,11 @@ ALGORITHM_PREFERENCES = "C:\\Users\\you\\AppData\\Local\\algorithm-learning\\lea
 
 ## 兼容性与测试状态
 
-本机只安装 Codex。独立 Codex CLI 已真实验证用户批准、拒绝及合成知识创建、读取、更新和审计；Desktop 全部场景、偏好工具和 OS 隔离仍未完整验证，因此整体标记为部分验证。其他客户端的说明依据协议或文档，未完成对应客户端运行验证。
+Windows Codex 已验证真实课程工作流、个人偏好读取、完整重启后原生读取与分页；早期 CLI 批准/拒绝和合成读写证据另行保留。Desktop 全场景及 OS 隔离仍未完整验证，整体兼容性保持部分验证。其他客户端仍未实机验证，历史配置调研不代表其最新版本已获认证。
 
 | Agent | 适配状态 | 真实客户端测试 |
 |---|---|---|
-| OpenAI Codex | 部分验证 | CLI 批准/拒绝及知识读写已实测；其他能力见验收报告 |
+| OpenAI Codex | 部分验证 | 真实课程、偏好读取、重启后原生读取已实测；完整覆盖见验收报告 |
 | Claude Desktop | 理论兼容，待验证 | 未运行 |
 | Claude Code | 理论兼容，待验证 | 未运行 |
 | Cursor | 理论兼容，待验证 | 未运行 |
@@ -147,7 +148,7 @@ python cli.py verify
 python cli.py restore backups\backup-2026-01-01.sqlite3 data\restored.sqlite3
 ```
 
-恢复写入新目标，拒绝覆盖。切换 `ALGORITHM_KB` 到经过验证的恢复数据库前停止服务。原数据库的只读访问记录不能代替前后哈希验证；本次开源任务没有原业务数据库的前后哈希对照。
+恢复写入新目标，拒绝覆盖。切换 `ALGORITHM_KB` 到经过验证的恢复数据库前停止服务。除数据库备份外，还应保存归档、配置、偏好与发现快照。v0.2.2 隔离升级/恢复及本机更新前后完整性已核验；备份仍须在自己的环境中验证可读性并演练恢复。不要用只读调用成功代替数据与归档哈希检查。
 
 ## 测试、常见问题与贡献
 
@@ -172,15 +173,4 @@ python cli.py restore backups\backup-2026-01-01.sqlite3 data\restored.sqlite3
 
 ## 发布验收与更多文档
 
-第二轮审计修复在独立分支完成：Windows Python3.12/3.14各154项通过，10个隔离资源探针符合预期；旧写停用、错误脱敏、导入和同步预算及恢复已验证。固定规则内容不变，Schema演进仅作设计。当前CI及未验证事项见 [第二轮测试矩阵](ROUND2_TEST_MATRIX.md) 和 [发布准备](RELEASE_READINESS.md)；不宣称支持公网部署。下段为PR #2历史交付。
-
-2026-11-27：PR #1 审计修复已合并；PR #2 交付内置课程规则版本 `2`，最新功能提交通过本地 88 项测试与 13 个 CI 作业。当前安全边界、兼容性和验证范围见 [测试矩阵](TEST_MATRIX.md)、[规则验收](docs/COURSE_RULES_VERIFICATION.md) 与 [发布准备](RELEASE_READINESS.md)。既有 `v0.1.1` 标签不包含这些后续代码变更；下述 16 项及真实客户端记录属于早期发布验收。
-
-首次发布阶段（2026-11-27）的隔离测试当时为 16 项通过，当前结果见页首第三轮报告；真实 Codex CLI 已通过用户控制的批准、拒绝及五步合成知识读写验收。第三方依赖不捆绑分发。偏好工具、Desktop 全部场景及 OS 隔离不在已验证范围；Windows 管理员沙箱运行时故障按用户决定保留为已知限制。详见 docs/CODEX_INTEGRATION_TEST.md。
-
-- [安装与初始化](docs/INSTALLATION.md)
-- [配置说明](docs/CONFIGURATION.md)
-- [使用流程](docs/USER_GUIDE.md)
-- [安全边界](docs/SECURITY.md)
-- [第三方依赖](docs/THIRD_PARTY.md)
-- [最终发布验收](docs/FINAL_RELEASE_ACCEPTANCE.md)
+当前验收见 [最终发布门禁报告](docs/V0_2_2_FINAL_RELEASE_GATE_REPORT.md)。PR #1/#2、第二至四轮审计及早期客户端失败均为历史证据，保留在对应报告中；不作为 v0.2.2 最终 SHA 的 CI 或完整客户端覆盖证明。

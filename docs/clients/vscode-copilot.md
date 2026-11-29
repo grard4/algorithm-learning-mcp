@@ -1,5 +1,7 @@
 # Visual Studio Code + GitHub Copilot setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** not installed. Use native Copilot configuration, not the deprecated editor-managed Local `servers` format.
 
 Open Chat: Open Customizations > MCP Servers, or edit `$COPILOT_HOME/mcp-config.json` (default `~/.copilot/mcp-config.json`). Workspace-root `.mcp.json` is available when the documented workspace setting is enabled. Both use top-level `mcpServers`:

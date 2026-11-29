@@ -1,5 +1,7 @@
 # Cursor setup
 
+> Reference scope: configuration research dated 2026-11-27; this client has not been tested locally for v0.2.2. Examples are not a claim of compatibility with the latest vendor release. See the [current client matrix](../AGENT_COMPATIBILITY.md).
+
 **Actual client test:** not installed in this environment. Cursor's official documentation confirms an MCP feature area, but the current configuration schema/file path could not be confirmed from an accessible official configuration reference during this audit.
 
 Open Cursor's MCP settings and use the installed version's official UI to add a local `stdio` server if the UI documents that option. Point it to the venv Python executable and `server.py`; give it a learner-owned `ALGORITHM_KB` path and optional preferences path. This guide intentionally does not provide a JSON block or file path until those fields are confirmed from the current official schema.
