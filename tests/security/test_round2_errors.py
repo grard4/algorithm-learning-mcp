@@ -49,8 +49,9 @@ def test_sync_worker_errors_hide_source_path(tmp_path,monkeypatch,caplog):
     import sync
     from kb import KB
     k=KB(tmp_path/'db.sqlite3');k.register('Test','','chat','Test')
-    (tmp_path/'sessions').mkdir()
-    p=tmp_path/'sessions'/'rollout-chat-private-location.jsonl';p.write_bytes(b'')
+    folder = tmp_path/'sessions'/'private-location'
+    folder.mkdir(parents=True)
+    p=folder/'rollout-chat.jsonl';p.write_bytes(b'')
     monkeypatch.setattr(sync,'report',lambda kb:None)
     def fail(*a,**kw):raise PermissionError(13,'private-location')
     monkeypatch.setattr(sync,'sync_file',fail)

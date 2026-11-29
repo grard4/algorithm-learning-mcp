@@ -45,21 +45,17 @@ def test_native_old_metadata_changes_new_file_and_restart(tmp_path, monkeypatch)
     assert called == [], 'old metadata change must not admit historical chat'
     new = log(home, 'new')
     result = sync.run(kb, home, discover=True)
-    has_birth = hasattr(new.stat(), 'st_birthtime')
-    expected = [new.name] if has_birth else []
-    assert called == expected
-    if not has_birth:
-        assert result[0]['needs_registration']
-        assert kb.rows('SELECT source_path FROM discovery_candidates') == [{'source_path': str(new)}]
+    assert called == []
+    assert result[0]['needs_registration']
+    assert kb.rows('SELECT source_path FROM discovery_candidates') == [{'source_path': str(new)}]
     sync.run(kb, home, discover=True)
-    assert called == expected, 'unchanged scan should be cached'
+    assert called == [], 'unchanged scan should be cached'
     monkeypatch.setattr(sync, '_scanned', {})
     sync.run(kb, home, discover=True)
-    assert called == expected * 2, 'persistent boundary must survive worker restart'
-    if not has_birth:
-        kb.register('Synthetic', '', 'new', 'Synthetic')
-        sync.run(kb, home, discover=True)
-        assert called == [new.name], 'explicit registration enables known-source import'
+    assert called == [], 'persistent boundary must survive worker restart'
+    kb.register('Synthetic', '', 'new', 'Synthetic')
+    sync.run(kb, home, discover=True)
+    assert called == [new.name], 'explicit registration enables known-source import'
 
 
 def test_simulated_new_without_birthtime_requires_registration(tmp_path, monkeypatch):

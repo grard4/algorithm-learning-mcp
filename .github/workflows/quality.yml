@@ -29,6 +29,31 @@ jobs:
       - run: python scripts/round2_resource_probe.py --output resource-probe.json
       - run: python scripts/v022_resource_probe.py --output v022-resource-probe.json
       - run: python scripts/v022_upgrade_smoke.py --output v022-upgrade-smoke.json
+      - id: counts
+        if: always()
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          rows = []
+          for name in ('test-results', 'independent-results'):
+              path = Path(name + '.xml')
+              if path.exists():
+                  cases = ET.parse(path).findall('.//testcase')
+                  skipped = sum(c.find('skipped') is not None for c in cases)
+                  failed = sum(c.find('failure') is not None or c.find('error') is not None for c in cases)
+                  rows.append(f'{len(cases)-skipped-failed}/{failed}/{skipped}')
+                  for c in cases:
+                      if c.get('name') == 'test_real_inode_reuse_sample':
+                          reuse = 'skipped' if c.find('skipped') is not None else ('failed' if c.find('failure') is not None or c.find('error') is not None else 'observed')
+              else:
+                  rows.append('missing')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('result=' + ', '.join(rows) + ', reuse=' + locals().get('reuse', 'missing'), file=out)
+      - name: Test counts ${{ steps.counts.outputs.result }}
+        if: always()
+        run: python -V
       - uses: actions/upload-artifact@v4
         if: always()
         with:

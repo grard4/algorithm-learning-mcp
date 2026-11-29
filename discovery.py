@@ -8,13 +8,12 @@ Existing paths and identities remain excluded even after rename/replacement.
 import json
 import math
 import os
-import tempfile
 import time
 
 from kb import KBError, digest
 from source_tree import SourceTree, MAX_FILES
 
-MAX_BYTES = 8 * 1024 * 1024
+from discovery_snapshot import decode, invalid, locations, observation, proposal, publish, read
 
 
 def identity(stat):
@@ -25,7 +24,7 @@ def identity(stat):
 
 
 class Boundary:
-    def __init__(self, config, home, paths, cutoff):
+    def __init__(self, config, home, paths, cutoff, *, receipt=None):
         self.tree = paths if isinstance(paths, SourceTree) else SourceTree(home)
         if self.tree.home != home.absolute():
             raise KBError('INVALID_DISCOVERY_BOUNDARY', '清单不属于配置的发现目录')
@@ -33,8 +32,12 @@ class Boundary:
         root_id = self.tree.home_id
         if not root_id:
             raise KBError('INVALID_DISCOVERY_BOUNDARY', '无法确认发现目录身份；需显式登记')
-        self.path = config / ('discovery-baseline-' + digest(str(home)) + '.json')
+        legacy, self.path = locations(config, self.tree)
+        observed = observation(self.tree)
+        legacy_plan = proposal(self.tree, read(legacy)) if legacy.exists() else None
         if not self.path.exists():
+            if legacy_plan is not None and receipt != dict(plan=legacy_plan, confirmation=digest(legacy_plan)):
+                raise invalid()
             started = time.time()
             names, identities = set(), set()
             for p in self.tree:
@@ -51,31 +54,33 @@ class Boundary:
                 if key:
                     identities.add(key)
             self.tree.validate_roots()
-            raw = json.dumps({'version': 2, 'roots': self.tree.roots, 'root': root_id, 'since': max(cutoff, started),
+            if legacy_plan is not None and legacy_plan['old_version'] in (1, 2):
+                old = decode(read(legacy))
+                for key, target in [('paths', names), ('identities', identities)]:
+                    values = old.get(key)
+                    if isinstance(values, list):
+                        target.update(x for x in values if isinstance(x, str) and len(x) == 64
+                                      and all(c in '0123456789abcdef' for c in x))
+                    if len(target) > MAX_FILES:
+                        raise invalid()
+            raw = json.dumps({'version': 3, 'identity': observed, 'receipt': receipt,
+                              'roots': self.tree.roots, 'root': root_id, 'since': max(cutoff, started),
                               'paths': sorted(names), 'identities': sorted(identities)}).encode()
-            if len(raw) > MAX_BYTES:
-                raise KBError('TOO_LARGE', '发现清单超过字节预算')
-            config.mkdir(parents=True, exist_ok=True)
-            fd, temp = tempfile.mkstemp(prefix='.discovery-', dir=config)
-            try:
-                with os.fdopen(fd, 'wb') as stream:
-                    stream.write(raw)
-                    stream.flush()
-                    os.fsync(stream.fileno())
-                try:
-                    os.link(temp, self.path)
-                except FileExistsError:
-                    pass  # Concurrent initializer wins; read its complete snapshot.
-            finally:
-                os.unlink(temp)
+            publish(self.path, raw)
         try:
-            with self.path.open('rb') as stream:
-                raw = stream.read(MAX_BYTES + 1)
-            if len(raw) > MAX_BYTES:
-                raise ValueError('oversized')
-            data = json.loads(raw)
-            if data['version'] != 2 or data['root'] != root_id or data['roots'] != self.tree.roots:
+            data = decode(read(self.path))
+            if (type(data['version']) is not int or data['version'] != 3 or
+                    digest(data['identity']) != digest(observed) or
+                    data['root'] != root_id or data['roots'] != self.tree.roots):
                 raise ValueError('identity')
+            self.receipt = data['receipt']
+            expected = None if legacy_plan is None else dict(plan=legacy_plan, confirmation=digest(legacy_plan))
+            if self.receipt != expected:
+                raise ValueError('confirmation')
+            if legacy_plan is not None:
+                backup = config/(legacy.name + '.' + legacy_plan['original_sha256'] + '.bak')
+                if read(backup) != read(legacy):
+                    raise ValueError('backup')
             self.since = data['since']
             if not math.isfinite(self.since) or self.since < 0:
                 raise ValueError('timestamp')

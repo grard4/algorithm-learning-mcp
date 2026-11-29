@@ -51,11 +51,22 @@ def discovery_exclusions():
         raise KBError('INVALID_DISCOVERY_EXCLUSIONS','发现排除清单必须为聊天 UUID 字符串数组') from exc
     return set(data)
 
-def read_bytes(path, tree=None):
+def read_bytes(path, tree=None, expected_id=None):
     path=Path(path)
     raw=bytearray()
     with (tree.reader(path) if tree is not None else path.open('rb')) as source:
         if os.fstat(source.fileno()).st_size>limits.SOURCE_BYTES: limits.too_large('源文件超过字节预算')
+        if expected_id is not None:
+            if path.suffix == '.zst':
+                with zstandard.ZstdDecompressor(max_window_size=limits.WINDOW_BYTES).stream_reader(
+                        source, closefd=False) as decoder:
+                    with io.BufferedReader(decoder) as header:
+                        line = header.readline(limits.LINE_BYTES + 1)
+            else:
+                line = source.readline(limits.LINE_BYTES + 1)
+            if parse(line)[0][1]['payload'].get('id') != expected_id:
+                raise KBError('INVALID_DISCOVERY_BOUNDARY','来源声明的会话与登记项不一致')
+            source.seek(0)
         while True:
             part=source.read(min(limits.CHUNK_BYTES,limits.SOURCE_BYTES-len(raw)+1))
             if not part: break
@@ -177,9 +188,13 @@ def finish_extraction(kb,tid,cid):
         if not kb.rows('SELECT id FROM updates WHERE request_id=?',('extract:'+ident,)): candidates(kb,tid,cid,[m])
         with kb.connect() as c:
             c.execute('INSERT OR IGNORE INTO extraction_seen VALUES(?,?)',(m['id'],now()))
-def sync_file(kb,path,title=None,name=None,canonical=None,allow_new=False,tree=None):
-    raw=read_bytes(path) if tree is None else read_bytes(path,tree)
+def sync_file(kb,path,title=None,name=None,canonical=None,allow_new=False,tree=None,expected_id=None):
+    if allow_new:
+        raise KBError('INVALID_DISCOVERY_BOUNDARY','未知来源必须显式登记')
+    raw=read_bytes(path) if tree is None else read_bytes(path,tree,expected_id)
     events=parse(raw); meta=events[0][1]['payload']; cid=meta.get('id'); messages=visible(events)
+    if expected_id is not None and cid != expected_id:
+        raise KBError('INVALID_DISCOVERY_BOUNDARY','来源声明的会话与登记项不一致')
     if tree is not None:
         tree.check(path)
     sha=digest(raw)
@@ -187,13 +202,7 @@ def sync_file(kb,path,title=None,name=None,canonical=None,allow_new=False,tree=N
     known=kb.rows('SELECT * FROM conversations WHERE id=?',(cid,))
     if not known:
         if not name:
-            found=intent(messages) if allow_new else None
-            if not found: return {'ignored':cid}
-            name,canonical=found
-            if canonical=='ambiguous':
-                with kb.connect() as c: c.execute('INSERT OR REPLACE INTO discovery_candidates VALUES(?,?,?,?)',(cid,str(path),'多个领域或课程范围不明确，需课程代理确认',now()))
-                return {'candidate':cid}
-            name+='算法学习'
+            return {'ignored':cid}
         reg=kb.register(name,canonical or '',cid,title or name,meta.get('cwd',''),str(path)); tid=reg['topic_id']
     else:
         tid=known[0]['topic_id']
@@ -275,7 +284,7 @@ def run(kb,home,discover=False,initial=False):
         matches=[p for p in paths if t['id'] in p.name]
         if len(matches)!=1: raise KBError('SOURCE_AMBIGUOUS',t['id'])
         name=t.get('name') or t['title']
-        results.append(sync_file(kb,matches[0],t['title'],name,t.get('canonical'),tree=paths))
+        results.append(sync_file(kb,matches[0],t['title'],name,t.get('canonical'),tree=paths,expected_id=t['id']))
     known={r['id'] for r in kb.rows('SELECT id FROM conversations')}
     excluded=set(); boundary=None
     if discover:
@@ -288,7 +297,9 @@ def run(kb,home,discover=False,initial=False):
             results.append({**error_response(exc), 'scope':'discovery'})
     for p in paths:
         # 未来发现只处理系统安装之后的新文件；不扩大到其他历史聊天。
-        is_known=any(cid in p.name for cid in known)
+        match = re.fullmatch(r'rollout-(?:\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d-)?(.+?)\.jsonl(?:\.zst)?', p.name)
+        source_id = match[1] if match else None
+        is_known = source_id in known
         excluded_id=next((cid for cid in sorted(excluded) if cid in p.name),None)
         if not is_known and excluded_id:
             results.append({'excluded':excluded_id})
@@ -302,20 +313,18 @@ def run(kb,home,discover=False,initial=False):
             stat=paths.check(p); signature=(identity(stat),stat.st_size,stat.st_mtime_ns,is_known)
             if not is_known and (boundary is None or not boundary.allows(p,stat)): continue
             if _scanned.get(str(p))==signature:continue
-            if not is_known and not hasattr(stat,'st_birthtime'):
-                # A new inode might be an old file moved from outside the initial
-                # inventory. Never read/import its contents without registration.
+            if not is_known:
                 match=re.search(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',p.name)
                 candidate=match[0] if match else 'source:'+digest(str(p))
                 with kb.connect() as c:
                     c.execute('INSERT OR IGNORE INTO discovery_candidates VALUES(?,?,?,?)',
-                        (candidate,str(p),'缺少可靠创建时间；新到达来源需显式登记后导入',now()))
+                        (candidate,str(p),'新到达来源需显式登记后导入',now()))
                 results.append({'source_id':digest(str(p)),'needs_registration':True})
                 _scanned[str(p)]=signature
                 continue
             # Filename matching is only a scan hint. The parsed session must
             # already be registered when taking the known-source bypass.
-            result=sync_file(kb,p,allow_new=discover and not is_known and boundary is not None,tree=paths)
+            result=sync_file(kb,p,tree=paths,expected_id=source_id)
             results.append(result)
             if result.get('conversation_id'):
                 with kb.connect() as c:

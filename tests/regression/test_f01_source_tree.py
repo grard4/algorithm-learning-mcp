@@ -1,9 +1,12 @@
 import json
 import os
+import shutil
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+import source_tree
 import sync
 from discovery import Boundary
 from kb import KB, KBError
@@ -61,6 +64,20 @@ def test_T04_simulated_reparse_and_missing_attributes(layout):
             assert not ordinary(SimpleNamespace(st_mode=mode, st_file_attributes=1024,
                                                 st_reparse_tag=tag), directory)
         assert not ordinary(SimpleNamespace(st_mode=mode), directory)
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Windows Overlay Filter')
+def test_native_wof_file_excluded(layout):
+    """Inventory must omit a WOF-compressed rollout."""
+    compact = shutil.which('compact.exe')
+    if not compact:
+        pytest.skip('compact.exe unavailable')
+    path = layout/'sessions'/'rollout-compressed.jsonl'
+    path.write_bytes(b'synthetic fixture\n' * 16384)
+    run = subprocess.run([compact, '/C', '/EXE:LZX', str(path)], capture_output=True)
+    if run.returncode or path.lstat().st_reparse_tag != 0x80000017:
+        pytest.skip('volume or OS did not expose an actual WOF reparse tag')
+    assert path not in SourceTree(layout)
 
 
 @pytest.mark.parametrize('directory', [True, False], ids=['T05', 'T06'])
@@ -133,11 +150,20 @@ def test_reader_revalidates_after_successful_first_check(layout, tmp_path, monke
         return observed
 
     monkeypatch.setattr(tree, 'check', checkpoint)
+    original_open = source_tree.opened
+    leaf_attempts = []
+
+    def observe_open(path, parent, directory, expected=None):
+        if not directory:
+            leaf_attempts.append(path)
+        return original_open(path, parent, directory, expected)
+
+    monkeypatch.setattr(source_tree, 'opened', observe_open)
     entered = False
     with pytest.raises((KBError, OSError)):
         with tree.reader(path):
             entered = True
-    assert len(checks) == 1 and not entered
+    assert len(checks) == 1 and not entered and not leaf_attempts
     # The ticket works again once the original directory is restored.
     folder.rename(replacement)
     (tmp_path/'original-directory').rename(folder)
