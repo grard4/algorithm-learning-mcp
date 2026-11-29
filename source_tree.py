@@ -88,7 +88,9 @@ class SourceTree(list):
         with self.chain(()) as (base, parent):
             self.home_id = self.dirs[()]
             self.canonical = self.home.resolve(strict=True)
-            if self.canonical != self.anchor:
+            # Windows may expand a short (8.3) name. The snapshot filename
+            # uses the canonical spelling; trust is established by identity.
+            if identity(self.canonical.stat()) != self.home_id:
                 raise denied()
             for name in ROOTS:
                 try:

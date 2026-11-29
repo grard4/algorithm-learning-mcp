@@ -27,6 +27,8 @@ def identity(stat):
 class Boundary:
     def __init__(self, config, home, paths, cutoff):
         self.tree = paths if isinstance(paths, SourceTree) else SourceTree(home)
+        if self.tree.home != home.absolute():
+            raise KBError('INVALID_DISCOVERY_BOUNDARY', '清单不属于配置的发现目录')
         home = self.tree.canonical
         root_id = self.tree.home_id
         if not root_id:
@@ -38,7 +40,7 @@ class Boundary:
             for p in self.tree:
                 if len(names) >= MAX_FILES:
                     raise KBError('TOO_LARGE', '发现文件清单超过预算')
-                names.add(digest(str(p)))
+                names.add(self.path_key(p))
                 try:
                     key = identity(self.tree.check(p))
                 except FileNotFoundError:
@@ -87,6 +89,13 @@ class Boundary:
         except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
             raise KBError('INVALID_DISCOVERY_BOUNDARY', '发现快照无效；保留现场并显式登记') from exc
 
+    def path_key(self, path):
+        relative = self.tree.parts(path)
+        return digest(os.path.normcase(str(self.tree.canonical.joinpath(*relative))))
+
+    def excluded(self, path, stat):
+        return identity(stat) in self.identities or self.path_key(path) in self.paths
+
     def allows(self, path, stat):
         """Allow inspection of a new arrival; absent birthtime still needs consent."""
         key = identity(stat)
@@ -94,7 +103,7 @@ class Boundary:
             current = self.tree.check(path)
         except (KBError, OSError, ValueError):
             return False
-        if not key or key != identity(current) or digest(str(path)) in self.paths or key in self.identities:
+        if not key or key != identity(current) or self.excluded(path, stat):
             return False
         if hasattr(stat, 'st_birthtime'):
             birth = stat.st_birthtime

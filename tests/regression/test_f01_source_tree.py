@@ -123,14 +123,26 @@ def test_changed_root_preserves_snapshot(layout, tmp_path, name):
 
 def test_T16_untrusted_names(layout, tmp_path):
     p = layout/'sessions'/'rollout-file.jsonl'
+    Boundary(tmp_path/'config', layout, SourceTree(layout), 0)
     p.touch()
     b = Boundary(tmp_path/'config', layout, SourceTree(layout), 0)
+    current = p.stat()
+    no_birth = SimpleNamespace(st_dev=current.st_dev, st_ino=current.st_ino)
+    assert b.allows(p, no_birth)
     variants = [Path('sessions')/p.name, layout/'sessions'/'..'/'sessions'/p.name,
                 layout.parent/'home-other'/'sessions'/p.name, layout/'SESSIONS'/p.name]
     if os.name == 'nt':
         variants.extend([Path(r'\\invalid.invalid\share')/p.name, Path('Z:')/p.name])
     for v in variants:
-        assert not b.allows(v, p.stat())
+        assert not b.allows(v, no_birth)
+
+
+def test_inventory_must_match_configured_home(layout, tmp_path):
+    other = tmp_path/'other'
+    other.mkdir()
+    with pytest.raises(KBError):
+        Boundary(tmp_path/'config', other, SourceTree(layout), 0)
+    assert not (tmp_path/'config').exists()
 
 
 def test_T17_missing_root_never_auto_enrolled(layout, tmp_path):

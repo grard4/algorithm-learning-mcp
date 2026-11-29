@@ -295,6 +295,10 @@ def run(kb,home,discover=False,initial=False):
             continue
         if not is_known and not discover: continue
         try:
+            # A witnessed historical object can be rejected before re-opening
+            # its directory chain. Positive decisions still require a fresh check.
+            if not is_known and (boundary is None or boundary.excluded(p,paths.files[p])):
+                continue
             stat=paths.check(p); signature=(identity(stat),stat.st_size,stat.st_mtime_ns,is_known)
             if not is_known and (boundary is None or not boundary.allows(p,stat)): continue
             if _scanned.get(str(p))==signature:continue
