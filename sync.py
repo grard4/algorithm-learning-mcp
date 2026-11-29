@@ -8,7 +8,8 @@ from sync_identity import source_key
 from errors import error_response
 import input_limits as limits
 from zstd_frames import frames
-from discovery import Boundary, MAX_FILES
+from discovery import Boundary
+from source_tree import SourceTree, identity
 
 def discovery_cutoff():
     """Persist a one-time discovery boundary so watch mode does not reset per poll."""
@@ -50,11 +51,11 @@ def discovery_exclusions():
         raise KBError('INVALID_DISCOVERY_EXCLUSIONS','发现排除清单必须为聊天 UUID 字符串数组') from exc
     return set(data)
 
-def read_bytes(path):
+def read_bytes(path, tree=None):
     path=Path(path)
-    if path.stat().st_size>limits.SOURCE_BYTES: limits.too_large('源文件超过字节预算')
     raw=bytearray()
-    with path.open('rb') as source:
+    with (tree.reader(path) if tree is not None else path.open('rb')) as source:
+        if os.fstat(source.fileno()).st_size>limits.SOURCE_BYTES: limits.too_large('源文件超过字节预算')
         while True:
             part=source.read(min(limits.CHUNK_BYTES,limits.SOURCE_BYTES-len(raw)+1))
             if not part: break
@@ -176,8 +177,11 @@ def finish_extraction(kb,tid,cid):
         if not kb.rows('SELECT id FROM updates WHERE request_id=?',('extract:'+ident,)): candidates(kb,tid,cid,[m])
         with kb.connect() as c:
             c.execute('INSERT OR IGNORE INTO extraction_seen VALUES(?,?)',(m['id'],now()))
-def sync_file(kb,path,title=None,name=None,canonical=None,allow_new=False):
-    raw=read_bytes(path); events=parse(raw); meta=events[0][1]['payload']; cid=meta.get('id'); messages=visible(events)
+def sync_file(kb,path,title=None,name=None,canonical=None,allow_new=False,tree=None):
+    raw=read_bytes(path) if tree is None else read_bytes(path,tree)
+    events=parse(raw); meta=events[0][1]['payload']; cid=meta.get('id'); messages=visible(events)
+    if tree is not None:
+        tree.check(path)
     sha=digest(raw)
     archive=archive_path(kb,cid,sha,'.jsonl')
     known=kb.rows('SELECT * FROM conversations WHERE id=?',(cid,))
@@ -248,23 +252,7 @@ def sync_file(kb,path,title=None,name=None,canonical=None,allow_new=False):
     finish_extraction(kb,tid,cid)
     return result
 def sources(home):
-    import fnmatch
-    paths=[]
-    def scan_error(exc):
-        raise exc  # A partial inventory must not become a trusted baseline.
-    for folder in ('sessions','archived_sessions'):
-        base=home/folder
-        try: base.stat()
-        except FileNotFoundError: continue
-        for directory, _, names in os.walk(base,onerror=scan_error,followlinks=False):
-            for name in names:
-                p=Path(directory)/name
-                if fnmatch.fnmatchcase(name,'rollout-*.jsonl*') and p.suffix in ('.jsonl','.zst'):
-                    if len(paths)>=MAX_FILES: limits.too_large('发现文件清单超过预算')
-                    paths.append(p)
-    # Rollout names carry their start time; chronological order keeps the
-    # conversation cursor and shard sequence ranges deterministic on rescans.
-    return sorted(paths,key=lambda p:(p.name.casefold(),str(p).casefold()))
+    return SourceTree(home)
 def report(kb):
     out=kb.path.parent/'reports'; out.mkdir(exist_ok=True)
     fingerprint=digest([kb.rows('SELECT MAX(change_id) v FROM context_events'),kb.rows('SELECT MAX(rowid) v FROM archives'),now()[:10]])
@@ -287,7 +275,7 @@ def run(kb,home,discover=False,initial=False):
         matches=[p for p in paths if t['id'] in p.name]
         if len(matches)!=1: raise KBError('SOURCE_AMBIGUOUS',t['id'])
         name=t.get('name') or t['title']
-        results.append(sync_file(kb,matches[0],t['title'],name,t.get('canonical')))
+        results.append(sync_file(kb,matches[0],t['title'],name,t.get('canonical'),tree=paths))
     known={r['id'] for r in kb.rows('SELECT id FROM conversations')}
     excluded=set(); boundary=None
     if discover:
@@ -307,7 +295,7 @@ def run(kb,home,discover=False,initial=False):
             continue
         if not is_known and not discover: continue
         try:
-            stat=p.stat(); signature=(stat.st_size,stat.st_mtime_ns,is_known)
+            stat=paths.check(p); signature=(identity(stat),stat.st_size,stat.st_mtime_ns,is_known)
             if not is_known and (boundary is None or not boundary.allows(p,stat)): continue
             if _scanned.get(str(p))==signature:continue
             if not is_known and not hasattr(stat,'st_birthtime'):
@@ -323,7 +311,7 @@ def run(kb,home,discover=False,initial=False):
                 continue
             # Filename matching is only a scan hint. The parsed session must
             # already be registered when taking the known-source bypass.
-            result=sync_file(kb,p,allow_new=discover and not is_known and boundary is not None)
+            result=sync_file(kb,p,allow_new=discover and not is_known and boundary is not None,tree=paths)
             results.append(result)
             if result.get('conversation_id'):
                 with kb.connect() as c:

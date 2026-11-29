@@ -1,0 +1,197 @@
+"""A scan ticket binds each name to the objects observed beneath the configured home."""
+import fnmatch
+import os
+from contextlib import ExitStack, contextmanager
+from pathlib import Path
+import stat
+
+from kb import KBError, digest
+
+ROOTS = ('sessions', 'archived_sessions')
+MAX_FILES = 50000
+
+
+def denied():
+    return KBError('INVALID_DISCOVERY_BOUNDARY', '无法确认来源目录或文件身份')
+
+
+def identity(s):
+    if not isinstance(s.st_dev, int) or not isinstance(s.st_ino, int) or s.st_ino <= 0:
+        raise denied()
+    return digest([s.st_dev, s.st_ino])
+
+
+def ordinary(s, directory):
+    if os.name == 'nt':
+        attrs = getattr(s, 'st_file_attributes', None)
+        if attrs is None or attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            return False
+    return (stat.S_ISDIR if directory else stat.S_ISREG)(s.st_mode)
+
+
+def component(name):
+    if name in ('.', '..') or (os.name == 'nt' and
+            (':' in name or name.endswith((' ', '.')) or
+             (os.path.isreserved(name) if hasattr(os.path, 'isreserved') else Path(name).is_reserved()))):
+        raise denied()
+
+
+@contextmanager
+def opened(path, parent, directory, expected=None):
+    """Parent is still pinned. Never dereference the last component."""
+    if os.name == 'nt':
+        import _winapi
+        import msvcrt
+        # OPEN_REPARSE_POINT | BACKUP_SEMANTICS. Deny delete sharing for
+        # every component; deny write sharing for directories while enumerating.
+        handle = _winapi.CreateFile(str(path), 128 if directory else 0x80000000,
+                                    1 if directory else 3, 0, 3, 0x02200000, 0)
+        try:
+            fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+        except BaseException:
+            _winapi.CloseHandle(handle)
+            raise
+    else:
+        flags = os.O_RDONLY | os.O_NOFOLLOW | (os.O_DIRECTORY if directory else os.O_NONBLOCK)
+        fd = os.open(path if parent is None else path.name, flags, dir_fd=parent)
+    try:
+        s = os.fstat(fd)
+        if not ordinary(s, directory) or (expected is not None and identity(s) != expected):
+            raise denied()
+        yield fd, s
+    finally:
+        os.close(fd)
+
+
+class SourceTree(list):
+    """Sorted paths for compatibility; trusted identities stay within this scan."""
+
+    def __init__(self, home):
+        super().__init__()
+        home = Path(home)
+        if '..' in home.parts:
+            raise denied()
+        self.home = home.absolute()
+        if os.name == 'nt' and (not self.home.drive or self.home.drive.startswith('\\')):
+            raise denied()
+        if os.name == 'nt':
+            import ctypes
+            if ctypes.windll.kernel32.GetDriveTypeW(self.home.anchor) != 3:
+                raise denied()
+        # POSIX systems may provide a configured temp/home ancestor via /var.
+        # Resolve the trusted parent, never either scan root or the home itself.
+        self.anchor = (self.home if os.name == 'nt' else
+                       self.home.parent.resolve(strict=True) / self.home.name)
+        self.dirs = {}
+        self.files = {}
+        self.roots = {}
+        with self.chain(()) as (base, parent):
+            self.home_id = self.dirs[()]
+            self.canonical = self.home.resolve(strict=True)
+            if self.canonical != self.anchor:
+                raise denied()
+            for name in ROOTS:
+                try:
+                    s = self.inspect(base, parent, name)
+                except FileNotFoundError:
+                    self.roots[name] = None
+                    continue
+                if not ordinary(s, True):
+                    raise denied()
+                self.roots[name] = self.dirs[(name,)] = identity(s)
+                self.walk((name,))
+        self.sort(key=lambda p: (p.name.casefold(), str(p).casefold()))
+        self.validate_roots()
+
+    @staticmethod
+    def inspect(base, parent, name):
+        component(name)
+        if os.name == 'nt':
+            return (base / name).lstat()
+        return os.stat(name, dir_fd=parent, follow_symlinks=False)
+
+    @contextmanager
+    def chain(self, parts):
+        with ExitStack() as stack:
+            base = Path(self.anchor.anchor)
+            fd, s = stack.enter_context(opened(base, None, True))
+            for name in self.anchor.parts[1:]:
+                component(name)
+                base = base / name
+                fd, s = stack.enter_context(opened(base, fd, True))
+            home_id = identity(s)
+            if self.dirs.setdefault((), home_id) != home_id:
+                raise denied()
+            for i, name in enumerate(parts, 1):
+                component(name)
+                base = base / name
+                fd, _ = stack.enter_context(opened(base, fd, True, self.dirs[parts[:i]]))
+            yield base, fd
+
+    def validate_roots(self):
+        with self.chain(()) as (base, parent):
+            for name, expected in self.roots.items():
+                try:
+                    s = self.inspect(base, parent, name)
+                except FileNotFoundError:
+                    if expected is None:
+                        continue
+                    raise denied()
+                if not ordinary(s, True) or identity(s) != expected:
+                    raise denied()
+
+    def walk(self, root):
+        pending = [root]
+        while pending:
+            parts = pending.pop()
+            with self.chain(parts) as (base, parent):
+                with os.scandir(base if os.name == 'nt' else parent) as entries:
+                    for entry in entries:
+                        name = entry.name
+                        s = self.inspect(base, parent, name)
+                        if ordinary(s, True):
+                            child = (*parts, name)
+                            if len(self.dirs) >= MAX_FILES:
+                                raise KBError('TOO_LARGE', '发现目录清单超过预算')
+                            self.dirs[child] = identity(s)
+                            pending.append(child)
+                        elif ordinary(s, False) and fnmatch.fnmatchcase(name, 'rollout-*.jsonl*'):
+                            p = self.home.joinpath(*parts, name)
+                            if p.suffix not in ('.jsonl', '.zst'):
+                                continue
+                            if len(self) >= MAX_FILES:
+                                raise KBError('TOO_LARGE', '发现文件清单超过预算')
+                            if p in self.files:
+                                raise denied()
+                            self.files[p] = s
+                            self.append(p)
+
+    def parts(self, path):
+        path = Path(path)
+        if not path.is_absolute() or '..' in path.parts:
+            raise denied()
+        parts = path.relative_to(self.home).parts
+        if len(parts) < 2 or parts[0] not in ROOTS:
+            raise denied()
+        return parts
+
+    def check(self, path):
+        parts = self.parts(path)
+        expected = self.files.get(path)
+        if expected is None:
+            raise denied()
+        with self.chain(parts[:-1]) as (base, parent):
+            current = self.inspect(base, parent, parts[-1])
+            if not ordinary(current, False) or identity(current) != identity(expected):
+                raise denied()
+            return current
+
+    @contextmanager
+    def reader(self, path):
+        parts = self.parts(path)
+        expected = self.check(path)
+        with self.chain(parts[:-1]) as (base, parent):
+            with opened(base / parts[-1], parent, False, identity(expected)) as (fd, _):
+                with os.fdopen(fd, 'rb', closefd=False) as stream:
+                    yield stream
+                    self.check(path)

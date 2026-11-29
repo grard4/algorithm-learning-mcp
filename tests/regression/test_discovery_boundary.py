@@ -84,7 +84,9 @@ def test_simulated_new_without_birthtime_requires_registration(tmp_path, monkeyp
             return SimpleNamespace(st_dev=s.st_dev, st_ino=s.st_ino,
                 st_size=s.st_size, st_mtime_ns=s.st_mtime_ns)
 
-    monkeypatch.setattr(sync, 'sources', lambda home: [NoBirth()])
+    original = sync.SourceTree.check
+    monkeypatch.setattr(sync.SourceTree, 'check', lambda tree, path:
+        NoBirth().stat() if original(tree, path) and path == p else original(tree, path))
     calls = []
     monkeypatch.setattr(sync, 'sync_file', lambda *args, **kw: calls.append(1) or {})
     assert sync.run(kb, home, discover=True)[0]['needs_registration']
@@ -97,15 +99,16 @@ def test_simulated_new_without_birthtime_requires_registration(tmp_path, monkeyp
 def test_simulated_no_birthtime_old_rename_and_uncertain_identity(tmp_path, monkeypatch):
     from discovery import Boundary
     home = tmp_path/'home'
-    home.mkdir()
-    old = home/'old'
+    folder = home/'sessions'
+    folder.mkdir(parents=True)
+    old = folder/'rollout-old.jsonl'
     old.write_text('old')
     boundary = Boundary(tmp_path/'config', home, [old], 0)
-    old.rename(home/'renamed')
-    assert not boundary.allows(home/'renamed', SimpleNamespace(st_dev=old.parent.stat().st_dev,
-        st_ino=(home/'renamed').stat().st_ino))
-    new = home/'new'
+    renamed = old.rename(folder/'rollout-renamed.jsonl')
+    new = folder/'rollout-new.jsonl'
     new.write_text('new')
+    boundary = Boundary(tmp_path/'config', home, sync.sources(home), 0)
+    assert not boundary.allows(renamed, renamed.stat())
     s = new.stat()
     assert boundary.allows(new, SimpleNamespace(st_dev=s.st_dev, st_ino=s.st_ino))
     assert not boundary.allows(new, SimpleNamespace(st_dev=s.st_dev, st_ino=0))
@@ -115,10 +118,11 @@ def test_simulated_no_birthtime_old_rename_and_uncertain_identity(tmp_path, monk
 def test_simulated_birthtime_rejects_old_or_future(tmp_path):
     from discovery import Boundary
     home = tmp_path/'home'
-    home.mkdir()
+    (home/'sessions').mkdir(parents=True)
     b = Boundary(tmp_path/'config', home, [], 0)
-    p = home/'new'
+    p = home/'sessions'/'rollout-new.jsonl'
     p.write_text('new')
+    b = Boundary(tmp_path/'config', home, sync.sources(home), 0)
     s = p.stat()
     for birth in (0, -1, float('inf'), time.time() + 1000):
         assert not b.allows(p, SimpleNamespace(st_dev=s.st_dev, st_ino=s.st_ino, st_birthtime=birth))
@@ -155,7 +159,9 @@ def test_simulated_posix_ctime_change_does_not_discover_old(tmp_path, monkeypatc
             return SimpleNamespace(st_ctime=time.time() + 1, st_size=s.st_size,
                 st_mtime_ns=s.st_mtime_ns, st_dev=s.st_dev, st_ino=s.st_ino)
 
-    monkeypatch.setattr(sync, 'sources', lambda home: [MetadataChanged()])
+    original = sync.SourceTree.check
+    monkeypatch.setattr(sync.SourceTree, 'check', lambda tree, path:
+        MetadataChanged().stat() if original(tree,path) and path == p else original(tree,path))
     sync.run(kb, home, discover=True)
     assert calls == []
 
@@ -174,11 +180,10 @@ def test_corrupt_snapshot_fails_closed(tmp_path):
 def test_incomplete_inventory_fails_closed(tmp_path, monkeypatch):
     kb, home = setup(tmp_path, monkeypatch)
 
-    def failed_walk(base, onerror, **kwargs):
-        onerror(PermissionError('synthetic unreadable directory'))
-        return iter(())
+    def failed_scan(base):
+        raise PermissionError('synthetic unreadable directory')
 
-    monkeypatch.setattr(sync.os, 'walk', failed_walk)
+    monkeypatch.setattr(sync.os, 'scandir', failed_scan)
     with pytest.raises(PermissionError):
         sync.run(kb, home, discover=True)
     assert not list((tmp_path/'config').glob('discovery-baseline-*'))

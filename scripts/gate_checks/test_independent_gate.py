@@ -122,14 +122,16 @@ def test_a13_atomic_failure_retry_and_concurrent_publish(tmp_path):
 
 def test_a13_native_rename_hardlink_root_replacement(tmp_path):
     home = tmp_path/'home'
-    home.mkdir()
-    old = home/'old'
+    folder = home/'sessions'
+    folder.mkdir(parents=True)
+    old = folder/'rollout-old.jsonl'
     old.write_text('synthetic')
     b = discovery.Boundary(tmp_path/'config', home, [old], 0)
-    renamed = home/'renamed'
+    renamed = folder/'rollout-renamed.jsonl'
     old.rename(renamed)
-    alias = home/'alias'
+    alias = folder/'rollout-alias.jsonl'
     os.link(renamed, alias)
+    b = discovery.Boundary(tmp_path/'config', home, sync.sources(home), 0)
     assert not b.allows(renamed, renamed.stat())
     assert not b.allows(alias, alias.stat())
     home.rename(tmp_path/'previous')
@@ -141,13 +143,15 @@ def test_a13_native_rename_hardlink_root_replacement(tmp_path):
 
 def test_a13_simulated_inode_reuse_is_conservative(tmp_path):
     home = tmp_path/'home'
-    home.mkdir()
-    old = home/'old'
+    folder = home/'sessions'
+    folder.mkdir(parents=True)
+    old = folder/'rollout-old.jsonl'
     old.write_text('old')
     st = old.stat()
     b = discovery.Boundary(tmp_path/'config', home, [old], 0)
-    new = home/'new'
+    new = folder/'rollout-new.jsonl'
     new.write_text('new')
+    b = discovery.Boundary(tmp_path/'config', home, sync.sources(home), 0)
     reused = SimpleNamespace(st_dev=st.st_dev, st_ino=st.st_ino, st_birthtime=time.time())
     assert not b.allows(new, reused)
 
@@ -167,11 +171,13 @@ def test_a13_manual_registration_clears_candidate(tmp_path, monkeypatch):
         def stat(self):
             s=p.stat()
             return SimpleNamespace(st_dev=s.st_dev,st_ino=s.st_ino,st_size=s.st_size,st_mtime_ns=s.st_mtime_ns)
-    monkeypatch.setattr(sync,'sources',lambda _: [NoBirth()])
+    original=sync.SourceTree.check
+    monkeypatch.setattr(sync.SourceTree,'check',lambda tree,path:
+        NoBirth().stat() if original(tree,path) and path==p else original(tree,path))
     assert sync.run(kb,home,discover=True)[0]['needs_registration']
     assert len(kb.rows('SELECT * FROM discovery_candidates'))==1
     kb.register('Manual','','manual','Manual')
-    monkeypatch.setattr(sync,'sources',lambda _: [p])
+    monkeypatch.setattr(sync.SourceTree,'check',original)
     assert sync.run(kb,home,discover=True)[0]['conversation_id']=='manual'
     assert not kb.rows('SELECT * FROM discovery_candidates')
 

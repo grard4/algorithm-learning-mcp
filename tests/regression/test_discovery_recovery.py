@@ -55,20 +55,21 @@ def test_registered_sync_survives_discovery_failure(tmp_path, monkeypatch, fault
 
 def test_native_snapshot_rename_hardlink_and_concurrent_initializers(tmp_path):
     home = tmp_path/'home'
-    home.mkdir()
-    old = home/'old'
+    folder = home/'sessions'
+    folder.mkdir(parents=True)
+    old = folder/'rollout-old.jsonl'
     old.write_text('synthetic')
     def create(_): return Boundary(tmp_path/'config', home, [old], 0)
     with ThreadPoolExecutor(max_workers=8) as pool:
         boundaries = list(pool.map(create, range(24)))
     assert len({b.path.read_bytes() for b in boundaries}) == 1
-    renamed = home/'renamed'
+    renamed = folder/'rollout-renamed.jsonl'
     old.rename(renamed)
-    alias = home/'alias'
+    alias = folder/'rollout-alias.jsonl'
     os.link(renamed, alias)
-    for b in boundaries:
-        assert not b.allows(renamed, renamed.stat())
-        assert not b.allows(alias, alias.stat())
+    b = Boundary(tmp_path/'config', home, sync.sources(home), 0)
+    assert not b.allows(renamed, renamed.stat())
+    assert not b.allows(alias, alias.stat())
 
 
 def test_worker_error_json_survives_ascii_stdout(tmp_path):

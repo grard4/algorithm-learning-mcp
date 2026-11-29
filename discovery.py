@@ -12,8 +12,8 @@ import tempfile
 import time
 
 from kb import KBError, digest
+from source_tree import SourceTree, MAX_FILES
 
-MAX_FILES = 50000
 MAX_BYTES = 8 * 1024 * 1024
 
 
@@ -26,20 +26,21 @@ def identity(stat):
 
 class Boundary:
     def __init__(self, config, home, paths, cutoff):
-        home = home.resolve()
-        root_id = identity(home.stat())
+        self.tree = paths if isinstance(paths, SourceTree) else SourceTree(home)
+        home = self.tree.canonical
+        root_id = self.tree.home_id
         if not root_id:
             raise KBError('INVALID_DISCOVERY_BOUNDARY', '无法确认发现目录身份；需显式登记')
         self.path = config / ('discovery-baseline-' + digest(str(home)) + '.json')
         if not self.path.exists():
             started = time.time()
             names, identities = set(), set()
-            for p in paths:
+            for p in self.tree:
                 if len(names) >= MAX_FILES:
                     raise KBError('TOO_LARGE', '发现文件清单超过预算')
-                names.add(digest(str(p.resolve())))
+                names.add(digest(str(p)))
                 try:
-                    key = identity(p.stat())
+                    key = identity(self.tree.check(p))
                 except FileNotFoundError:
                     key = None  # Retain the name tombstone for a vanished source.
                 except OSError as exc:
@@ -47,7 +48,8 @@ class Boundary:
                     raise KBError('INVALID_DISCOVERY_BOUNDARY', '初始发现清单不可完整读取') from exc
                 if key:
                     identities.add(key)
-            raw = json.dumps({'version': 1, 'root': root_id, 'since': max(cutoff, started),
+            self.tree.validate_roots()
+            raw = json.dumps({'version': 2, 'roots': self.tree.roots, 'root': root_id, 'since': max(cutoff, started),
                               'paths': sorted(names), 'identities': sorted(identities)}).encode()
             if len(raw) > MAX_BYTES:
                 raise KBError('TOO_LARGE', '发现清单超过字节预算')
@@ -70,7 +72,7 @@ class Boundary:
             if len(raw) > MAX_BYTES:
                 raise ValueError('oversized')
             data = json.loads(raw)
-            if data['version'] != 1 or data['root'] != root_id:
+            if data['version'] != 2 or data['root'] != root_id or data['roots'] != self.tree.roots:
                 raise ValueError('identity')
             self.since = data['since']
             if not math.isfinite(self.since) or self.since < 0:
@@ -88,7 +90,11 @@ class Boundary:
     def allows(self, path, stat):
         """Allow inspection of a new arrival; absent birthtime still needs consent."""
         key = identity(stat)
-        if not key or path.is_symlink() or digest(str(path.resolve())) in self.paths or key in self.identities:
+        try:
+            current = self.tree.check(path)
+        except (KBError, OSError, ValueError):
+            return False
+        if not key or key != identity(current) or digest(str(path)) in self.paths or key in self.identities:
             return False
         if hasattr(stat, 'st_birthtime'):
             birth = stat.st_birthtime

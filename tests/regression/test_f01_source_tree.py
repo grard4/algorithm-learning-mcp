@@ -1,0 +1,164 @@
+import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import sync
+from discovery import Boundary
+from kb import KB, KBError
+from source_tree import ROOTS, SourceTree, ordinary
+
+
+@pytest.fixture
+def layout(tmp_path):
+    home = tmp_path / 'home'
+    for name in ROOTS:
+        (home/name).mkdir(parents=True)
+    return home
+
+
+def link(path, target, directory):
+    try:
+        path.symlink_to(target, target_is_directory=directory)
+    except OSError as exc:
+        if getattr(exc, 'winerror', None) == 1314:
+            pytest.skip('Windows symlink privilege unavailable')
+        raise
+
+
+@pytest.mark.parametrize('name', ROOTS, ids=['T01', 'T02'])
+def test_root_link_denied(layout, tmp_path, name):
+    base = layout/name
+    base.rmdir()
+    link(base, tmp_path, True)
+    with pytest.raises((KBError, OSError)):
+        SourceTree(layout)
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Windows junction')
+def test_T03_native_junction(layout, tmp_path):
+    import _winapi
+    base = layout/'archived_sessions'
+    base.rmdir()
+    _winapi.CreateJunction(str(tmp_path), str(base))
+    try:
+        assert base.lstat().st_reparse_tag == 0xA0000003
+        with pytest.raises((KBError, OSError)):
+            SourceTree(layout)
+    finally:
+        base.rmdir()
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Windows attribute policy')
+def test_T04_simulated_reparse_and_missing_attributes(layout):
+    import stat
+    for directory, mode in ((True, stat.S_IFDIR), (False, stat.S_IFREG)):
+        for tag in (0x9000001A, 0x80000013, 0x80000000):
+            assert not ordinary(SimpleNamespace(st_mode=mode, st_file_attributes=1024,
+                                                st_reparse_tag=tag), directory)
+        assert not ordinary(SimpleNamespace(st_mode=mode), directory)
+
+
+@pytest.mark.parametrize('directory', [True, False], ids=['T05', 'T06'])
+def test_child_link_not_in_inventory(layout, tmp_path, directory):
+    target = tmp_path/'outside'
+    target.mkdir()
+    source = target/'rollout-synthetic.jsonl'
+    source.touch()
+    link(layout/'sessions'/('sub' if directory else source.name), target if directory else source, directory)
+    assert SourceTree(layout) == []
+
+
+@pytest.mark.parametrize('stage', ['start', 'nested'], ids=['T07','T08'])
+def test_scan_detects_stale_directory_identity(layout, monkeypatch, stage):
+    folder = layout/'sessions'
+    if stage == 'nested':
+        folder = folder/'nested'
+        folder.mkdir()
+    original = SourceTree.chain
+    changed = False
+
+    def checkpoint(tree, parts):
+        nonlocal changed
+        if not changed and tuple(folder.relative_to(layout).parts) == parts:
+            folder.rename(layout/'retired')
+            folder.mkdir()
+            changed = True
+        return original(tree, parts)
+    monkeypatch.setattr(SourceTree, 'chain', checkpoint)
+    with pytest.raises((KBError, OSError)):
+        SourceTree(layout)
+    assert changed
+
+
+@pytest.mark.parametrize('parent', [True, False], ids=['T09', 'T10'])
+def test_read_rejects_stale_scan_ticket(layout, parent):
+    folder = layout/'sessions'/'sub'
+    folder.mkdir()
+    path = folder/'rollout-known.jsonl'
+    path.touch()
+    tree = SourceTree(layout)
+    if parent:
+        folder.rename(layout/'retired')
+        folder.mkdir()
+    else:
+        path.rename(folder/'retired')
+    path.touch()
+    with pytest.raises((KBError, OSError)):
+        sync.read_bytes(path, tree)
+
+
+@pytest.mark.parametrize('name', ROOTS, ids=['T15-T18-sessions', 'T15-T18-archive'])
+def test_changed_root_preserves_snapshot(layout, tmp_path, name):
+    config = tmp_path/'config'
+    b = Boundary(config, layout, SourceTree(layout), 0)
+    before = b.path.read_bytes()
+    (layout/name).rename(layout/'retired')
+    (layout/name).mkdir()
+    with pytest.raises(KBError, match='快照'):
+        Boundary(config, layout, SourceTree(layout), 0)
+    assert b.path.read_bytes() == before
+
+
+def test_T16_untrusted_names(layout, tmp_path):
+    p = layout/'sessions'/'rollout-file.jsonl'
+    p.touch()
+    b = Boundary(tmp_path/'config', layout, SourceTree(layout), 0)
+    variants = [Path('sessions')/p.name, layout/'sessions'/'..'/'sessions'/p.name,
+                layout.parent/'home-other'/'sessions'/p.name, layout/'SESSIONS'/p.name]
+    if os.name == 'nt':
+        variants.extend([Path(r'\\invalid.invalid\share')/p.name, Path('Z:')/p.name])
+    for v in variants:
+        assert not b.allows(v, p.stat())
+
+
+def test_T17_missing_root_never_auto_enrolled(layout, tmp_path):
+    base = layout/'archived_sessions'
+    base.rmdir()
+    b = Boundary(tmp_path/'config', layout, SourceTree(layout), 0)
+    assert json.loads(b.path.read_bytes())['roots']['archived_sessions'] is None
+    base.mkdir()
+    with pytest.raises(KBError):
+        Boundary(tmp_path/'config', layout, SourceTree(layout), 0)
+
+
+def test_v1_preserved_registered_source_continues(layout, tmp_path, monkeypatch):
+    monkeypatch.setattr(sync, 'ROOT', tmp_path)
+    monkeypatch.setattr(sync, '_scanned', {})
+    kb = KB(tmp_path/'db.sqlite3')
+    kb.register('Synthetic', '', 'known', 'Synthetic')
+    b = Boundary(tmp_path/'config', layout, SourceTree(layout), 0)
+    data = json.loads(b.path.read_bytes())
+    data['version'] = 1
+    del data['roots']
+    b.path.write_text(json.dumps(data))
+    before = b.path.read_bytes()
+    for cid in ('known', 'other'):
+        (layout/'sessions'/f'rollout-{cid}.jsonl').write_text(
+            json.dumps({'type':'session_meta','payload':{'id':cid}})+'\n')
+    result = sync.run(kb, layout, discover=True)
+    assert any(r.get('scope')=='discovery' for r in result)
+    assert any(r.get('conversation_id')=='known' for r in result)
+    assert kb.rows('SELECT id FROM conversations') == [{'id':'known'}]
+    assert b.path.read_bytes() == before
