@@ -139,6 +139,8 @@ jobs:
     if: success() && needs.release-eligibility.result == 'success' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected
     runs-on: ubuntu-latest
     environment: release-publish
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -149,7 +151,7 @@ jobs:
           name: release-receipt
       - name: Publish the approved immutable tag
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release_tag }}
           COMMIT: ${{ needs.release-eligibility.outputs.commit }}
           OID: ${{ needs.release-eligibility.outputs.tag_oid }}
