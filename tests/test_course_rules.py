@@ -38,7 +38,8 @@ def test_policy_is_versioned_and_return_values_are_detached():
 
 def test_explicit_conditions_survive_policy_extraction():
     text = course_rules.COURSE_RULES_TEXT
-    for condition in ('尽量采用简短', '中文标点保持自然', '长表按需拆分',
+    for condition in ('最终回复中一次性完整展示', '中途消息只报进度', '文件或链接不能替代正文',
+                      '尽量采用简短', '中文标点保持自然', '长表按需拆分',
                       '不无差别扩展到非课程文本', '程序语法说明',
                       '日期、版本、文件名', '不因此索要 GUI 授权',
                       '未做的验证不得声称完成'):
