@@ -38,7 +38,10 @@ def test_policy_is_versioned_and_return_values_are_detached():
 
 def test_explicit_conditions_survive_policy_extraction():
     text = course_rules.COURSE_RULES_TEXT
-    for condition in ('最终回复中一次性完整展示', '中途消息只报进度', '文件或链接不能替代正文',
+    for condition in ('先一次性备好全文', '正文只在聊天的最终回复中展示',
+                      '中途消息只报进度', '文件或链接不能替代正文', '能一次发完就不拆分',
+                      '仅当全文超出单次输出 Token 上限', '尽可能少的批次', '不删减内容',
+                      '等用户明确要求继续后只发送本讲下一批', '全部发完才算本讲完成',
                       '尽量采用简短', '中文标点保持自然', '长表按需拆分',
                       '不无差别扩展到非课程文本', '程序语法说明',
                       '日期、版本、文件名', '不因此索要 GUI 授权',
