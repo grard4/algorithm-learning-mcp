@@ -1,0 +1,6 @@
+interface:
+  display_name: "竞赛数据结构作图"
+  short_description: "根据算法题意和样例制作竞赛数据结构作图，保存步骤、核验结果与可编辑源图"
+  default_prompt: "请使用 $cp-data-structures 绘制线段树区间查询过程，标出选中的节点。"
+policy:
+  allow_implicit_invocation: true

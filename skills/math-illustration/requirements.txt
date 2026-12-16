@@ -1,0 +1,5 @@
+manim==0.22.1
+matplotlib==3.11.2
+imageio-ffmpeg==0.8.2
+av==19.1.0
+numpy==2.5.5

@@ -24,7 +24,14 @@ def test_stdio_initialization_discovery_preferences_and_updates(tmp_path):
                 assert init.serverInfo.name=="algorithm-learning"
                 listed = await session.list_tools()
                 names={t.name for t in listed.tools}
-                assert len(names) == 22
+                assert len(names) == 24
+                assert {"get_diagram_skill", "render_teaching_diagram"} <= names
+                assert "get_diagram_skill" in init.instructions
+                guide = data(await session.call_tool("get_diagram_skill", {}))
+                assert len(guide["data"]["skills"]) == 6
+                rendered = data(await session.call_tool("render_teaching_diagram", {
+                    "skill": "cp-data-structures", "data": {"kind":"segment","values":[1,2,3],"range":[2,3]}}))
+                assert rendered["data"]["frame"]["total"] == 5
                 from course_rules import COURSE_RULES_TEXT, read_course_rules
                 assert COURSE_RULES_TEXT in init.instructions
                 assert data(await session.call_tool('get_course_rules',{}))['data']==read_course_rules()

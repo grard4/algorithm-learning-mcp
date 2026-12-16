@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><title>GeoGebra</title><script src="https://www.geogebra.org/apps/deployggb.js"></script><div id="board"></div><script>
+const cmds=['A=(-3,0)','B=(3,0)','C=(1,4)','t=Polygon(A,B,C)','l=Line(A,B)','h=PerpendicularLine(C,l)','D=Intersect(h,l)','k=Circle(D,C)','a_1=Slider(-2,2,0.1)','f(x)=a_1*x^2','p=Curve(2*cos(u),sin(u),u,0,2*pi)','x^2+y^2=9'];
+new GGBApplet({appName:'classic',width:950,height:640,showToolBar:true,showAlgebraInput:true,appletOnLoad(g){g.setCoordSystem(-7,7,-4,6);g.setGridVisible(true);window.ok=cmds.map(x=>g.evalCommand(x));g.setColor('f',210,80,50);g.setValue('a_1',1);window.boardApi=g;}},true).inject('board');</script>

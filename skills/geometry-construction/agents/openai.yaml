@@ -1,0 +1,6 @@
+interface:
+  display_name: "平面几何构造"
+  short_description: "根据题意或截图还原几何关系，构造可拖动的图形并检查约束"
+  default_prompt: "请使用 $geometry-construction 绘制三角形 ABC 的三条高，标记垂心 H，导出可编辑图。"
+policy:
+  allow_implicit_invocation: true

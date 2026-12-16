@@ -39,6 +39,11 @@ def test_streamable_http_initialization_and_tools(tmp_path):
                                 value=json.loads(result.content[0].text)
                                 assert value['ok'],value
                                 return value['data']
+                            guides=await call('get_diagram_skill',{})
+                            assert len(guides['skills'])==6
+                            scene=await call('render_teaching_diagram',dict(skill='cp-computational-geometry',
+                                data={'kind':'orientation','points':[[0,0],[2,0],[1,3]]}))
+                            assert scene['frame']['cross']==6
                             reg=await call('register_conversation',dict(conversation_id='http-chat',name='Synthetic HTTP'))
                             archive=await call('record_conversation_update',dict(conversation_id='http-chat',request_id='http-source',
                                 messages=[dict(role='user',content='Synthetic HTTP source',timestamp='2026-01-01T00:00:00Z')]))

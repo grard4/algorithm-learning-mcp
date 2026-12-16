@@ -19,6 +19,7 @@ from mcp.types import TextContent
 from contracts import LearningChanges
 from preferences import read_preferences
 from course_rules import COURSE_INSTRUCTIONS, read_course_rules
+import teaching_diagrams
 import compact_api, notifications
 from optimized_reads import ReadCache
 from archive_io import archive_path, publish
@@ -27,7 +28,7 @@ from input_limits import NormalizedMessages, normalized_raw
 
 
 
-mcp=FastMCP('algorithm-learning', instructions=COURSE_INSTRUCTIONS)
+mcp=FastMCP('algorithm-learning', instructions=COURSE_INSTRUCTIONS + teaching_diagrams.INSTRUCTIONS)
 try:
     kb=KB()
 except Exception as exc:
@@ -41,7 +42,7 @@ compact_api.search=_read_cache.query
 TOOLS={}
 LEGACY_WRITES=frozenset({'add_knowledge', 'add_knowledge_relation', 'update_topic_progress', 'record_learning_result', 'update_knowledge', 'record_learning_task'})
 
-PUBLIC={'register_conversation','get_topic_context','search_knowledge','read_knowledge','get_learning_preferences','get_course_rules',
+PUBLIC={'get_diagram_skill','render_teaching_diagram','register_conversation','get_topic_context','search_knowledge','read_knowledge','get_learning_preferences','get_course_rules',
 
         'update_learning','get_global_overview','get_context_manifest','get_context_delta','get_topic_version',
 
@@ -130,6 +131,18 @@ def get_learning_preferences() -> dict:
 def get_course_rules() -> dict:
     """Read mandatory built-in course rules; preferences cannot override or delete them."""
     return read_course_rules()
+
+@tool
+def get_diagram_skill(skill: str = '', page: str = '') -> dict:
+    """教学绘图：留空列技能；指定 skill 读入口，page 取返回的参考页名（如 examples）。"""
+    return teaching_diagrams.guide(skill, page)
+
+
+@tool
+def render_teaching_diagram(skill: str, data: dict, step: int = -1) -> dict:
+    """用 cp-data-structures、cp-graph 或 cp-computational-geometry 的 JSON 生成 SVG。step 从 0 起，-1 为末步，图论仅 -1。content 用 urlsafe_b64decode 解码。"""
+    return teaching_diagrams.draw(skill, data, step)
+
 
 @tool
 

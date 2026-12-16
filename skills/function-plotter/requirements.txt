@@ -1,0 +1,4 @@
+playwright==1.66.0
+plotly==7.2.0
+kaleido==1.5.2
+numpy==2.5.5

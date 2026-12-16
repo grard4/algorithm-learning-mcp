@@ -1,5 +1,7 @@
 # 算法学习 MCP 服务器
 
+教学绘图：内置六个独立 Skill。用 `get_diagram_skill` 按需查看场景，`render_teaching_diagram` 可直接生成数据结构、图论与计算几何 SVG。见[案例、安装和接口](docs/TEACHING_DIAGRAMS.md)。
+
 2026-11-27 第三轮：CLI 失败退出码与动态业务错误脱敏已修复；8 MiB Zstandard 窗口按固定版本实测保留字节传参。Windows 双 Python 各 176 项通过，A04 仍为 PARTIAL；本轮未部署、未合并、未执行远程 CI。详见 [第三轮报告](THIRD_ROUND_REMEDIATION_REPORT.md)。
 
 简体中文（默认） | [English](README.en.md)
@@ -88,7 +90,7 @@ ALGORITHM_PREFERENCES = "C:\\Users\\you\\AppData\\Local\\algorithm-learning\\lea
 | `get_conversation_history` | 分页读取指定原始消息。 |
 | `rollback_update`、`get_update_history`、`detect_knowledge_conflicts` | 审计、回滚与冲突检查。 |
 
-默认提供 22 个工具，完整参数以 `tools/list` 返回的 Schema 为准。旧读取兼容工具可通过 `ALGORITHM_LEGACY_TOOLS=1` 暴露；六个不安全旧写接口在 MCP、CLI 和直接调用中均已停用，使用 `update_learning` 替代。兼容变化与导入上限见 [输入预算](docs/INPUT_BUDGETS.md)。
+默认提供 24 个工具，完整参数以 `tools/list` 返回的 Schema 为准。旧读取兼容工具可通过 `ALGORITHM_LEGACY_TOOLS=1` 暴露；六个不安全旧写接口在 MCP、CLI 和直接调用中均已停用，使用 `update_learning` 替代。兼容变化与导入上限见 [输入预算](docs/INPUT_BUDGETS.md)。
 
 使用顺序示例：先取得真实聊天 ID，通过 `get_context_manifest` 查询已有映射；需要时才注册。授课前按需读取专题上下文，遇到相关概念再搜索，形成持久成果后携带来源证据调用 `update_learning`。不能猜测聊天 ID 或把讲授自动等同于掌握。
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "竞赛图论作图"
+  short_description: "从题目样例绘制图论示意图，核对解并按步骤回放算法状态"
+  default_prompt: "使用 $cp-graph 根据我的题目样例绘制图论示意图，保留完整点边和原始编号。"

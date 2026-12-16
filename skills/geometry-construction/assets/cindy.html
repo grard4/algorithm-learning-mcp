@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><title>旋转与中点</title><script src="Cindy.js"></script><canvas width="900" height="600" id="CSCanvas"></canvas><script>
+const c=CindyJS({ports:[{id:'CSCanvas',width:900,height:600,transform:[{visibleRect:[-6,4,6,-4]}]}],geometry:[{name:'A',kind:'P',type:'Free',pos:[-3,-1,1]},{name:'B',kind:'P',type:'Free',pos:[2,1,1]},{name:'M',type:'Mid',args:['A','B']},{name:'l',type:'Join',args:['A','B']},{name:'k',type:'CircleMP',args:['M','A']}],scripts:{draw:`plot(sin(x),color->[0,0.5,0.6]); Q=M.xy+[[0,-1],[1,0]]*(A.xy-M.xy); drawpoly([A.xy,B.xy,Q],color->[0.9,0.4,0.2]); drawtext(M.xy," M");`}});
+</script>

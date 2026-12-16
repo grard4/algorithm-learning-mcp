@@ -1,0 +1,6 @@
+interface:
+  display_name: "函数与曲面绘图"
+  short_description: "绘制函数、圆锥曲线与三维曲面，核验交点和定义域并导出源图"
+  default_prompt: "请使用 $function-plotter 同轴绘制 y=x² 和 y=2x+3，标注两个交点并调整范围。"
+policy:
+  allow_implicit_invocation: true
