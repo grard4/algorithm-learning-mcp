@@ -1,0 +1,6 @@
+interface:
+  display_name: "数学插图与动画"
+  short_description: "用公式和关键帧呈现数学变化，生成可重渲染的教学插图和动画"
+  default_prompt: "请使用 $math-illustration 动态展示 y=ax² 随参数 a 变化的过程，输出视频和源文件。"
+policy:
+  allow_implicit_invocation: true

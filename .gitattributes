@@ -2,3 +2,6 @@
 *.png binary
 *.jpg binary
 *.sqlite3 binary
+# Keep upstream notices and minified distribution files byte-for-byte.
+skills/cp-graph/assets/graphviz-LICENSE.txt -text whitespace=-blank-at-eol
+skills/geometry-construction/assets/Cindy.js -text whitespace=-blank-at-eof

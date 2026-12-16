@@ -1,5 +1,7 @@
 # Algorithm Learning MCP
 
+Teaching diagrams: six bundled skills. Use `get_diagram_skill` for guides and `render_teaching_diagram` for data structure, graph and computational geometry SVGs. See [setup and examples](docs/TEACHING_DIAGRAMS.md).
+
 Round three (2026-11-27): fixed CLI failure exit status and reflected business-error data. The pinned Zstandard backend enforces the existing 8 MiB byte limit. Both local Windows Python environments passed 176 tests. A04 remains PARTIAL; this round is not deployed or merged, and remote CI has not run. See [the report](THIRD_ROUND_REMEDIATION_REPORT.md).
 
 [简体中文（默认）](README.md) | English
@@ -134,7 +136,7 @@ Restore writes a new destination and refuses overwrite. Stop the service before 
 
 ## Tests and support
 
-Run `python -m pytest`. The [current test matrix](TEST_MATRIX.md) records protocol-level results separately from client tests; `docs/TEST_REPORT.md` preserves the earlier release baseline. The default interface exposes 22 tools. To report a client test, submit client name/version, OS, transport, configuration with secrets redacted, `tools/list` output, representative read/write tool results, and logs. Compatibility statuses are updated only when evidence can be reproduced.
+Run `python -m pytest`. The [current test matrix](TEST_MATRIX.md) records protocol-level results separately from client tests; `docs/TEST_REPORT.md` preserves the earlier release baseline. The default interface exposes 24 tools. To report a client test, submit client name/version, OS, transport, configuration with secrets redacted, `tools/list` output, representative read/write tool results, and logs. Compatibility statuses are updated only when evidence can be reproduced.
 
 See [CHANGELOG.md](CHANGELOG.md). The selected license is PolyForm Noncommercial 1.0.0. The repository is public. Published versions and release notes are available on [GitHub Releases](https://github.com/grard4/algorithm-learning-mcp/releases).
 

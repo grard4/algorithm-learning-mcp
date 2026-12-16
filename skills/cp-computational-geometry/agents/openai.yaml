@@ -1,0 +1,6 @@
+interface:
+  display_name: "竞赛计算几何作图"
+  short_description: "根据算法题意和样例制作竞赛计算几何作图，保存步骤、核验结果与可编辑源图"
+  default_prompt: "请使用 $cp-computational-geometry 绘制单调链求凸包过程中入栈和出栈的变化。"
+policy:
+  allow_implicit_invocation: true

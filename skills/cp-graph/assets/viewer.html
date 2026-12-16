@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src blob: data:">
+<title>图论演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#163144;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1440px;margin:auto;padding:3vh 4vw}header,.bar,.controls,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}header svg{width:44px;height:44px}h1{font-size:clamp(20px,2vw,30px);line-height:1.3;margin:0 0 3px}
+small,.hint{color:#536c7a;font-size:13px}.end{margin-left:auto}.card{border:1px solid #d3dedf;border-radius:16px;background:white;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,27%);gap:18px}.bar,.controls,.pad{padding:15px 20px}
+.bar{border-bottom:1px solid #dce3e6;gap:8px}.controls{border-top:1px solid #dce3e6}
+button,input,select{font:inherit;font-size:14px;border:1px solid #cad7da;background:white;color:#153345;padding:7px 12px;border-radius:8px}
+input[type=search]{width:130px}button{cursor:pointer}button:hover{background:#e7f5f2}button:disabled{opacity:.4;cursor:default}
+#play{background:#006d63;color:white;border-color:#006d63;min-width:78px}
+#panels{display:flex;flex-wrap:wrap;background:radial-gradient(#dfe8e8 .8px, transparent .9px) 0 0/18px 18px}
+article{flex:1 1 320px;min-width:0;position:relative}article+article{border-left:1px solid #dce3e6}
+.view{height:clamp(345px,51vh,650px)}.caption{position:absolute;top:12px;left:16px;z-index:1;font-size:12px;color:#45616e;background:#fff9;pointer-events:none}
+.legend{padding:8px 20px 14px;font-size:13px;color:#526879}.legend b{display:inline-block;width:20px;height:3px;margin:0 6px 3px 0;background:#00766b}
+.legend b.hot{background:#bd5009;margin-left:18px}#slider{flex:1;min-width:110px;accent-color:#00766b;padding:0}
+#count,td,#msg{font-variant-numeric:tabular-nums}#count{font-size:13px;color:#466170}
+aside{max-height:80vh;overflow:auto}h2{font-size:15px;margin:0}#msg{font-size:18px;font-weight:600;margin:8px 0;overflow-wrap:anywhere}
+.pad:first-child{background:#e3f3ef;border-bottom:1px solid #c9e7df}#step{font-size:13px;color:#006257;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin-top:10px;text-align:left;font-size:13px}
+td,th{padding:7px 6px;border-bottom:1px solid #e5ecee;overflow-wrap:anywhere}th{color:#617987;font-weight:500}
+td:last-child{font-family:Consolas,monospace}.changed{background:#fff0d9;color:#934609}
+.var{padding:9px 0;border-bottom:1px solid #e5ecee;overflow-wrap:anywhere}.var strong{display:block;font-weight:500;color:#58707d;font-size:13px}
+details{margin-top:16px}summary{cursor:pointer}#status{min-height:1.5em;margin-top:10px}#manifest{overflow-wrap:anywhere}
+[hidden]{display:none!important}@media(max-width:900px){.grid{grid-template-columns:1fr}aside{max-height:none}main{padding:16px}.controls{gap:6px}.bar,.controls{padding:10px}.view{height:360px}}
+</style>
+<script>/*CY*/</script></head>
+<body><main><header>
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#006d63"/><path d="M12 31 22 12 36 28Z" stroke="white" stroke-width="2" fill="none"/><g fill="white"><circle cx="12" cy="31" r="4"/><circle cx="36" cy="28" r="4"/></g><circle cx="22" cy="12" r="5" fill="#ffcc86"/></svg>
+<div><h1 id="title"></h1><small id="info"></small></div>
+<button class="end" id="png">导出当前主图 PNG</button></header>
+<div class="grid"><section class="card">
+<div class="bar"><strong id="method"></strong><input class="end" type="search" id="search" placeholder="查找点或边" aria-label="查找点或边"><button id="fit">复位</button><select id="mode" aria-label="网络视图" hidden><option>残量网络</option><option>分层网络</option></select></div>
+<div id="panels"><article><span class="caption" id="caption"></span><div id="cy" class="view" aria-label="主图"></div></article><article id="aux" hidden><span class="caption" id="cap2"></span><div id="cy2" class="view" aria-label="派生图"></div></article></div>
+<div class="legend"><b></b>已选或已确定<b class="hot"></b><span id="hot">当前对象</span>　·　线旁为边号及数值</div>
+<div class="controls" id="controls"><button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button><input id="slider" aria-label="跳转到步骤" type="range" min="0" value="0"><span id="count"></span><select id="speed" aria-label="播放速度"><option value="1800">慢速</option><option value="1000" selected>常速</option><option value="450">快速</option></select></div>
+</section>
+<aside class="card"><div class="pad"><div id="step"></div><div id="msg" aria-live="polite"></div><small id="origin"></small></div>
+<div class="pad"><h2>状态记录</h2><div id="state"></div><details><summary>原始边表</summary><div id="elist"></div></details></div></aside></div>
+<div id="status" class="hint" aria-live="polite">选择节点查看邻域，拖动节点调整布局，使用方向键切换步骤。</div>
+<details class="hint"><summary>绘图信息</summary><div id="manifest"></div></details></main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), names={graph:'原图',shortest:'最短路',bellman:'Bellman–Ford',dijkstra:'Dijkstra',flow:'Dinic 最大流',mst:'Kruskal 生成森林',scc:'Tarjan 强连通分量',bridges:'桥与割点',matching:'二分图最大匹配',topo:'拓扑排序',bfs:'广度优先搜索',dfs:'深度优先搜索',replay:'轨迹回放'};
+names.prim='Prim 生成森林';
+const {graph:g,algorithm:alg,frames}=data,n=frames.length,flow=alg==='flow',scc=alg==='scc';
+const set=(id,s)=>$(id).textContent=s;
+document.title=data.title||names[alg];set('title',document.title);
+set('method',data.result.method||names[alg]);set('info',`${g.directed?'有向':'无向'}图　·　${g.nodes.length} 个点　·　${g.edges.length} 条边`);
+set('origin',data.source);set('manifest',[data.backend,data.engine,data.graphSha256,...data.warnings].join(' · '));
+$('aux').hidden=!(flow||scc);$('mode').hidden=!flow;$('controls').hidden=n<2;
+$('slider').max=n-1;set('caption',flow?'原图 · 流量 / 容量':scc?'原图 · 填色表示已归属分量':'');
+const style=directed=>[
+ {selector:'node',style:{shape:'ellipse',width:e=>Math.max(32,[...e.data('label')].reduce((w,c)=>w+(c.charCodeAt(0)>127?17:10),0)),height:32,padding:10,'min-zoomed-font-size':0,'background-color':'#f6fafc','border-color':'#547180','border-width':2,label:'data(label)','font-size':16,'font-weight':600,color:'#163144','text-valign':'center','text-halign':'center'}},
+ {selector:'edge',style:{width:2,'line-color':'#8195a3','target-arrow-color':'#8195a3','target-arrow-shape':directed?'triangle':'none','curve-style':'bezier','control-point-step-size':80,label:e=>e.data('caption')||e.id(),'font-size':13,color:'#324d5c','text-background-opacity':.95,'text-background-color':'white','text-background-padding':3,'loop-direction':'-40deg'}},
+ ...['chosen','focus'].flatMap((s,i)=>{
+   const c=i?'#bd5009':'#00766b';
+   return [{selector:'edge.'+s,style:{width:4,'line-color':c,'target-arrow-color':c,color:c,'font-weight':'bold'}},
+           {selector:'node.'+s,style:{'border-width':4,'border-color':c,'background-color':i?'#ffedd5':'#cff5ed'}}];
+ }),
+ {selector:'.found',style:{'overlay-color':'#3489ef','overlay-opacity':.22,'overlay-padding':9}},
+ {selector:'edge.rev',style:{'line-style':'dashed'}}
+];
+const make=(id,elements,directed)=>cytoscape({container:$(id),elements,style:style(directed),layout:{name:'preset',fit:false},minZoom:.01,maxZoom:6});
+const cy=make('cy',data.elements,g.directed),other=(flow||scc)?make('cy2',[],true):null;
+const coords=Object.fromEntries(data.elements.filter(x=>x.group==='nodes').map(x=>[x.data.id,x.position]));
+const fit=()=>{for(const c of [cy,other])if(c&&c.nodes().length){c.resize();c.fit(48);if(c.zoom()>1.6){c.zoom(1.6);c.center()}}};
+function extra(f){
+ if(!other)return;
+ const a=f.values,els=[];
+ if(flow){
+   const layers=$('mode').selectedIndex===1;
+   set('cap2',layers?'正残量且层数递增 1':'正残量 · 虚线表示撤销');
+   for(const v of g.nodes)els.push({data:{...v},position:cy.$id(v.id).position()});
+   for(const {u,v,id,cap} of g.edges){
+     const x=BigInt(a.flow?.[id]??0);
+     for(const [source,target,w,sign] of [[u,v,BigInt(cap)-x,'fwd'],[v,u,x,'rev']]){
+       if(w<=0n || (layers && a.level?.[target]!==a.level?.[source]+1))continue;
+       els.push({data:{id:id+'.'+sign,source,target,caption:id+(sign==='rev'?'⁻':'⁺')+' : '+w},classes:sign});
+     }
+   }
+ }else{
+   const c=a.component||{},groups=[...new Set(Object.values(c))];
+   set('cap2',groups.length?'已出栈的分量与分量间的边':'尚无分量出栈');
+   for(const i of groups)els.push({data:{id:'C'+i,label:'C'+i}});
+   for(const {u,v,id} of g.edges)if(c[u]&&c[v]&&c[u]!==c[v])els.push({data:{id:'arc_'+id,source:'C'+c[u],target:'C'+c[v],caption:id}});
+ }
+ const ids=new Set(els.map(x=>x.data.id));
+ other.batch(()=>{
+   other.elements().filter(e=>!ids.has(e.id())).remove();
+   for(const x of els){
+     const old=other.$id(x.data.id);
+     if(old.empty())other.add(x);
+     else{old.data(x.data);if(x.position)old.position(x.position)}
+   }
+ });
+ if(scc&&other.nodes().length){
+   other.nodes().forEach(v=>{v.style('background-color',data.colors[(Number(v.id().slice(1))-1)%data.colors.length])});
+   other.layout({name:'breadthfirst',directed:true,fit:false,spacingFactor:1.5}).run();
+   other.fit(56);if(other.zoom()>1.6){other.zoom(1.6);other.center()}
+ }
+ if(flow)other.viewport({zoom:cy.zoom(),pan:cy.pan()});
+}
+function el(tag,parent,txt){
+ const x=document.createElement(tag);parent.appendChild(x);if(txt!=null)x.textContent=txt;return x;
+}
+function table(parent,head,rows){
+ const t=el('table',parent),h=el('tr',t);
+ for(const k of head)el('th',h,k);
+ for(const row of rows){
+   const tr=el('tr',t);
+   for(const a of row)el('td',tr,a??'—');
+ }
+ return t;
+}
+const fmt=x=>Array.isArray(x)?x.map(fmt).join(' · '):x instanceof Object?JSON.stringify(x):String(x??'—');
+const keys={dist:'距离',pre:'前驱边',low:'low',dfn:'dfn',component:'分量',level:'层数',cur:'当前弧下标',indegree:'剩余入度',flow:'各边流量',total:'累计值',match:'匹配（右点 → 左点、边）',groups:'当前分量',order:'顺序',cuts:'割点',bridges:'桥',stack:'分量栈（底 → 顶）',cut:'割边',arcs:'本次增广'};
+function state(a,b){
+ const p=$('state');p.replaceChildren();
+ const fields=['dist','pre','dfn','low','component','level','cur','indegree'].filter(k=>a[k]&&typeof a[k]==='object');
+ if(fields.length){
+   const rows=g.nodes.map(v=>[v.id,...fields.map(k=>a[k][v.id])]);
+   const t=table(p,['点',...fields.map(k=>keys[k])],rows);
+   g.nodes.forEach((v,i)=>fields.forEach((k,j)=>{if(a[k][v.id]!==b[k]?.[v.id])t.rows[i+1].cells[j+1].className='changed'}));
+ }
+ for(const [k,x] of Object.entries(a))if(!fields.includes(k)){
+   const item=el('div',p);item.className='var';el('strong',item,keys[k]||k);
+   el('span',item,x&&typeof x==='object'&&!Array.isArray(x)?Object.entries(x).map(([key,v])=>key+' : '+fmt(v)).join('　')||'—':fmt(x)||'—');
+ }
+ if(!p.children.length)table(p,['编号','点名'],g.nodes.map(v=>[v.id,v.label]));
+}
+function caption(e,a){
+ const arr=[e.id];
+ if(e.w!=null)arr.push(e.w);
+ if(e.cap!=null)arr.push(flow?`${a.flow?.[e.id]??0}/${e.cap}`:e.cap);
+ if(e.cost!=null)arr.push('c='+e.cost);
+ return arr.join(' : ');
+}
+table($('elist'),['边号与数值','端点'],g.edges.map(e=>[caption(e,{}),e.u+(g.directed?' → ':' — ')+e.v]));
+let at=n===2?n-1:0,timer=null;
+function show(i){
+ at=Math.min(Math.max(0,i),n-1);
+ const f=frames[at],a=f.values;
+ cy.batch(()=>{
+   cy.elements().removeClass('chosen focus');cy.nodes().removeStyle('background-color');
+   for(const id of [...f.chosen,...f.marked])cy.$id(id).addClass('chosen');
+   for(const id of f.focus)cy.$id(id).addClass('focus');
+   for(const e of g.edges)cy.$id(e.id).data('caption',caption(e,a));
+   if(scc)for(const [id,c] of Object.entries(a.component||{}))cy.$id(id).style('background-color',data.colors[(c-1)%data.colors.length]);
+ });
+ extra(f);state(a,frames[at-1]?.values||{});
+ set('hot',flow&&at===n-1?'最小割边':'当前对象');
+ set('step',n<2?'图中信息':`第 ${at} 步 / 共 ${n-1} 步`);
+ set('msg',f.text);set('count',`${at} / ${n-1}`);$('slider').value=at;
+ $('prev').disabled=!at;$('next').disabled=at===n-1;
+ if(at===n-1)pause();
+}
+function pause(){clearTimeout(timer);timer=null;set('play',at===n-1?'重播':'播放')}
+function seek(i){show(i);pause()}
+function tick(){timer=setTimeout(()=>{show(at+1);if(at<n-1)tick()},Number($('speed').value))}
+$('prev').onclick=()=>seek(at-1);$('next').onclick=()=>seek(at+1);
+$('slider').oninput=e=>seek(Number(e.target.value));
+$('play').onclick=()=>{if(timer)return pause();if(at===n-1)show(0);set('play','暂停');tick()};
+$('mode').onchange=()=>extra(frames[at]);
+$('fit').onclick=()=>{cy.nodes().positions(v=>coords[v.id()]);extra(frames[at]);fit()};
+function clear(){cy.elements().removeClass('found');set('status','')}
+$('search').oninput=e=>{
+ clear();const s=e.target.value.trim().toLowerCase();if(!s)return;
+ const h=cy.elements().filter(x=>[x.id(),x.data('label')].some(a=>String(a||'').toLowerCase().includes(s)));
+ h.addClass('found');set('status',`找到 ${h.length} 个对象`);if(h.length===1)cy.center(h);
+};
+cy.on('tap',e=>{
+ clear();const x=e.target;if(x===cy)return;
+ if(x.isNode()){x.closedNeighborhood().addClass('found');set('status',`${x.id()} · ${x.data('label')} · 度数 ${x.degree()}`)}
+ else{x.addClass('found');set('status',x.data('caption')+'　'+x.source().id()+(g.directed?' → ':' — ')+x.target().id())}
+});
+if(flow){
+ cy.on('pan zoom',()=>other.viewport({zoom:cy.zoom(),pan:cy.pan()}));
+ cy.on('drag','node',e=>other.$id(e.target.id()).position(e.target.position()));
+ other.autoungrabify(true);other.userPanningEnabled(false);other.userZoomingEnabled(false);
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select'))return;
+ if(e.key==='ArrowRight')seek(at+1);
+ if(e.key==='ArrowLeft')seek(at-1);
+ if(e.key==='Escape')clear();
+});
+$('png').onclick=async()=>{
+ const blob=await cy.png({output:'blob-promise',bg:'white',scale:2,full:true});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`graph-${at}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+new ResizeObserver(()=>{cy.resize();other?.resize()}).observe($('panels'));
+show(at);fit();if(flow)extra(frames[at]);
+</script></body></html>
